@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>考研英语一 · 大作文工具</title>
+<style>
+:root{
+  --paper:#f2f0ea;
+  --card:#fffdf9;
+  --ink:#16211c;
+  --ink2:#4d564f;
+  --ink3:#8a8f88;
+  --rule:#e0dcd1;
+  --red:#b03a2e;
+  --red-w:#fbeee9;
+  --blue:#1f6389;
+  --blue-w:#e8f1f7;
+  --serif:Georgia,"Iowan Old Style","Songti SC","Source Han Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%;
+  padding-bottom:34px;
+}
+/* ---------- top bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;
+  padding:11px 14px;background:rgba(242,240,234,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.bar.hide{display:none}
+.back{
+  border:1px solid var(--rule);background:var(--card);color:var(--ink);
+  font-size:13px;padding:5px 11px 5px 9px;border-radius:20px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;font-family:var(--sans);
+}
+.back:active{background:#efece4}
+.bar-title{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--ink2)}
+/* ---------- layout ---------- */
+main{max-width:820px;margin:0 auto;padding:18px 15px 40px}
+.screen{display:none;animation:fade .22s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen{animation:none}}
+/* ---------- home ---------- */
+.hero{padding:14px 2px 20px}
+.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--ink3);text-transform:uppercase;margin:0 0 10px}
+h1{font-family:var(--serif);font-size:30px;line-height:1.22;font-weight:700;letter-spacing:-.012em;margin:0 0 10px;text-wrap:balance}
+.hero p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.7}
+.cards{display:grid;gap:11px;margin-top:6px}
+.card{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:15px 15px 15px 0;cursor:pointer;font-family:var(--sans);
+  transition:transform .14s ease,box-shadow .14s ease;
+  box-shadow:0 1px 0 rgba(22,33,28,.03);
+}
+.card:active{transform:scale(.987)}
+.card .stripe{width:4px;align-self:stretch;border-radius:0 3px 3px 0;margin-left:0}
+.card:nth-child(1) .stripe{background:var(--red)}
+.card:nth-child(2) .stripe{background:var(--blue)}
+.card:nth-child(3) .stripe{background:#7d6a3f}
+.card:nth-child(4) .stripe{background:#4c6b53}
+.card .body{flex:1;padding-left:14px;min-width:0}
+.card h2{font-family:var(--serif);font-size:17.5px;font-weight:600;margin:0 0 3px;letter-spacing:.005em;color:var(--ink)}
+.card p{margin:0;font-size:12.5px;color:var(--ink3);line-height:1.55}
+.card .arrow{color:#c3bdb0;font-size:17px;padding-right:2px}
+.legend{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px;font-size:12.5px;color:var(--ink2);line-height:1.9}
+.legend b.f{color:var(--red);background:var(--red-w);border-radius:3px;padding:0 4px}
+.legend b.t{color:var(--blue);background:var(--blue-w);border-radius:3px;padding:0 4px}
+/* ---------- shared text tokens ---------- */
+.f{color:var(--red);background:var(--red-w);border-radius:3px;padding:0 1px}
+.t{color:var(--blue);background:var(--blue-w);border-bottom:1px dashed var(--blue);border-radius:3px;padding:0 2px}
+/* ---------- essays ---------- */
+.tabs{display:flex;gap:8px;margin:4px 0 14px}
+.tab{
+  flex:1;padding:9px 6px;border-radius:10px;border:1px solid var(--rule);
+  background:var(--card);font-size:13px;color:var(--ink2);cursor:pointer;font-family:var(--sans);
+  font-weight:500;
+}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.note-top{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--blue);border-radius:9px;padding:10px 13px;font-size:13px;color:var(--ink2);line-height:1.75;margin-bottom:14px}
+.note-top b{color:var(--blue)}
+.essay{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:4px 15px 12px}
+.stage{font-size:11.5px;letter-spacing:.06em;color:#fff;background:#7e857e;border-radius:4px;padding:2px 9px;display:inline-block;margin:18px 0 3px}
+.row{padding:10px 0;border-top:1px dashed #eee9dd}
+.row.first{border-top:0}
+.en{font-family:var(--serif);font-size:16.5px;line-height:1.85;margin:0}
+.en .num{color:#c5bcab;font-size:11.5px;margin-right:5px;font-family:var(--sans);vertical-align:1px}
+.nt{color:var(--ink3);font-size:12.5px;line-height:1.7;margin:6px 0 0;padding-left:9px;border-left:2px solid #e6e0d2}
+.nt b{color:var(--ink2)}
+.wc{font-size:12px;color:var(--ink3);margin:14px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+@media(min-width:860px){
+  .altw{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}
+  .nt{margin-top:3px}
+}
+
+.zh{display:none;color:#5a5346;background:#f8f4e9;border-left:3px solid #ded3b8;padding:7px 10px;font-size:13px;line-height:1.7;margin:0 0 8px;border-radius:0 6px 6px 0}
+.zh.show{display:block}
+.altbtn{margin-top:7px;font-size:12px;padding:3px 11px;border-radius:14px;border:1px solid var(--rule);background:#faf8f3;color:var(--ink2);cursor:pointer;font-family:var(--sans)}
+.altbtn b{color:var(--blue);font-weight:600}
+.f{cursor:pointer}
+.altw p.nt:last-child{margin-bottom:0}
+.altw[hidden]{display:none}
+
+/* ---------- vocab ---------- */
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin:2px 0 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{
+  flex:0 0 auto;padding:7px 13px;border-radius:20px;border:1px solid var(--rule);background:var(--card);
+  font-size:13px;color:var(--ink2);cursor:pointer;font-family:var(--sans);white-space:nowrap
+}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vgroup{display:none}
+.vgroup.on{display:block}
+.vgroup h3{font-family:var(--serif);font-size:16px;margin:16px 0 8px;color:var(--ink)}
+.vgroup h4{font-size:12px;letter-spacing:.14em;color:var(--ink3);margin:18px 0 7px;font-weight:600}
+.vlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.vlist li{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:9px 13px;border-top:1px solid #f0ecdf;font-size:14px;cursor:pointer
+}
+.vlist li:first-child{border-top:0}
+.vlist b{font-family:var(--serif);font-weight:400;font-size:14.5px;color:var(--ink);transition:filter .16s}
+.vlist i{font-style:normal;font-size:12.5px;color:var(--ink3);flex:0 0 auto;text-align:right;max-width:45%}
+body.blur .vlist b{filter:blur(5px)}
+body.blur .vlist li.open b{filter:none}
+.vtools{display:flex;gap:8px;margin-bottom:10px}
+.vtools button{flex:1;padding:9px;border-radius:9px;border:1px solid var(--rule);background:var(--card);font-size:13px;color:var(--ink2);cursor:pointer;font-family:var(--sans)}
+.vtools button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+/* ---------- recite ---------- */
+ol.clist{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px 14px 36px;margin:0;font-size:15px}
+ol.clist li{margin:9px 0;font-family:var(--serif);line-height:1.75}
+ol.clist li span{display:block;font-family:var(--sans);font-size:12px;color:var(--ink3);margin-top:2px}
+.steps{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:13px 16px;font-size:14px;line-height:1.8}
+.steps p{margin:9px 0}
+.mini{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;background:#f0ece2;color:#7a7369;margin-right:7px;vertical-align:1px;font-weight:600}
+.mini.core{background:var(--red-w);color:var(--red)}
+.steps .k{color:var(--blue);font-weight:600}
+h2.sec{font-family:var(--serif);font-size:18px;margin:26px 0 10px;letter-spacing:.005em}
+footer{margin:34px 0 0;text-align:center;font-size:11.5px;color:#a9a297;line-height:1.9}
+@media print{
+  .bar,.chips,.vtools,.tabs,.btn,.filebtn{display:none!important}
+  body{background:#fff}
+  .screen{display:block!important}
+  .card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar">
+  <button class="back" onclick="go('home')">‹ 返回</button>
+  <span class="bar-title" id="barTitle">大作文工具</span>
+</div>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="screen on" id="s-home">
+  <div class="hero">
+    <p class="eyebrow">英语一 · 大作文</p>
+    <h1>红笔是骨架，<br>蓝笔是你的题。</h1>
+    <p>按讲义题型整理的 8 篇范文。<b>先按类型看范文，最后回来背那 12 句。</b></p>
+  </div>
+  <div class="cards">
+    <button class="card" onclick="go('essays')">
+      <span class="stripe"></span>
+      <div class="body"><h2>范文库</h2><p>9 篇：图表 5 · 图画 3 · 文字 1，可切换写法</p></div>
+      <span class="arrow">›</span>
+    </button>
+    <button class="card" onclick="go('vocab')">
+      <span class="stripe"></span>
+      <div class="body"><h2>词汇库</h2><p>近 200 条短语，可一键遮盖自测</p></div>
+      <span class="arrow">›</span>
+    </button>
+    <button class="card" onclick="go('recite')">
+      <span class="stripe"></span>
+      <div class="body"><h2>背诵清单</h2><p>按段落排，每句标好放哪、干什么</p></div>
+      <span class="arrow">›</span>
+    </button>
+  </div>
+  <div class="legend">
+    <b class="f">红色底</b>　一字不改，考场默写<br>
+    <b class="t">蓝色底</b>　按题目替换的主题词<br>
+    灰色旁批　为什么这样写，看懂即可
+  </div>
+</section>
+
+<!-- ================= ESSAYS ================= -->
+<section class="screen" id="s-essays">
+  <p class="hint" style="margin:2px 0 10px">点<b style="color:var(--red)">红色句子</b>可看中文翻译；带「换一种」按钮的句子能切换写法。</p>
+  <div class="chips" id="eCats"></div>
+  <div class="chips" id="eList"></div>
+  <div id="essayHost"></div>
+</section>
+
+<!-- ================= VOCAB ================= -->
+<section class="screen" id="s-vocab">
+  <div class="chips" id="vChips"></div>
+  <div class="vtools">
+    <button id="blurBtn" onclick="toggleBlur()">遮盖英文自测</button>
+  </div>
+  <div id="vocabBody"></div>
+  <p class="hint">点任意一行可以单独揭开；再点「遮盖」按钮关闭自测。</p>
+</section>
+
+<!-- ================= RECITE ================= -->
+<section class="screen" id="s-recite">
+  <div class="note-top"><b>怎么用</b>：每句下面的灰字写着「<b>放在哪</b>」和「<b>干什么</b>」。<br><span class="mini core">必备</span>红标的是核心骨架，<span class="mini">备用</span>灰标的是同一位置的替换写法，认一个就够。</div>
+  <div id="reciteBody"></div>
+  <h2 class="sec">考场三步</h2>
+  <div class="steps">
+    <p><span class="k">一 定主题词</span>　用一个名词短语写出 X。写不出名词短语，说明还没审清题。</p>
+    <p><span class="k">二 填蓝位</span>　第二段三个原因，角度不要重复：政府、个人、媒体、家庭里挑三个。</p>
+    <p><span class="k">三 查三处</span>　Only 句倒装了吗；not only 句 does 后面还原了吗；must be paid to 后面是名词吗。</p>
+  </div>
+  <footer>红笔骨架 · 蓝笔换词 · 灰笔看懂即可</footer>
+</section>
+
+</main>
+
+<script>
+/* ================== 数据：话题 ================== */
+const TOPICS = [
+ {k:["传统","文化","非遗","戏曲","书法","民俗","传承"],cn:"传统文化传承",
+  t:"the inheritance of traditional culture",
+  a:"a nation's cultural identity",
+  ex:"my grandfather, a retired teacher, has been teaching children calligraphy in our community for years|him|appreciate the beauty of Chinese characters",
+  g:"allocate more funds to protect intangible cultural heritage",
+  o:"parents ought to set a good example for their children by introducing them to traditional festivals and folk arts",
+  e:"pass on traditional culture",
+  c:"the percentage of residents taking part in traditional cultural activities"},
+ {k:["环保","环境","污染","低碳","垃圾","绿色","生态"],cn:"环境保护",
+  t:"environmental protection",
+  a:"the sustainable development of our society",
+  ex:"my neighbor, a volunteer in our community, has been sorting waste for years|him|realize how much a small habit matters",
+  g:"make stricter laws to punish illegal emissions",
+  o:"parents should set an example by saving water and electricity at home",
+  e:"protect the environment",
+  c:"the proportion of residents who sort their waste correctly"},
+ {k:["坚持","毅力","意志","放弃","努力","恒心"],cn:"坚持与意志",
+  t:"perseverance",
+  a:"one's life and study",
+  ex:"my roommate, a marathon lover, has kept running every morning for three years|him|build up both his body and his willpower",
+  g:"improve the evaluation system so that sustained effort is recognized",
+  o:"schools should encourage students to take on challenging tasks",
+  e:"stick to our goals",
+  c:"the percentage of students who stick to a long-term plan"},
+ {k:["合作","团队","协作","配合"],cn:"合作精神",
+  t:"cooperation",
+  a:"individual growth and social progress",
+  ex:"our class, a group of twenty students, finished a volunteer project together last term|them|learn how to listen and compromise",
+  g:"encourage teamwork in school education",
+  o:"parents should give children more chances to finish tasks together with others",
+  e:"work together",
+  c:"the proportion of students who prefer group work"},
+ {k:["网络","互联网","手机","科技","人工智能","AI","智能"],cn:"互联网与科技",
+  t:"the Internet",
+  a:"interpersonal communication and social progress",
+  ex:"my cousin, a college student, takes online courses every weekend|him|broaden his horizons at low cost",
+  g:"tighten the regulation of online information",
+  o:"parents should limit children's screen time and guide them to use the Internet wisely",
+  e:"use the Internet wisely",
+  c:"the percentage of people who use the Internet for online learning"},
+ {k:["阅读","读书","知识","学习","书籍"],cn:"阅读与学习",
+  t:"reading",
+  a:"one's horizon and critical thinking",
+  ex:"my roommate, a history major, reads for an hour before sleep every day|him|think more deeply about the world",
+  g:"build more public libraries and reading rooms",
+  o:"parents should read with their children instead of handing them a phone",
+  e:"keep reading",
+  c:"the average time residents spend reading every day"},
+ {k:["儿童","户外","亲子","成长","孩子","教育"],cn:"儿童成长与户外",
+  t:"children's participation in outdoor activities",
+  a:"children's curiosity and observation",
+  ex:"my neighbor's son, a boy of seven, spends every weekend hiking with his father|him|grow stronger and more curious about nature",
+  g:"build more safe parks and playgrounds for children",
+  o:"parents ought to spend more time outdoors with their children",
+  e:"get children closer to nature",
+  c:"the proportion of children who play outdoors every day"},
+ {k:["养老","老人","老年","老龄化","机器人","照护"],cn:"养老与老龄化",
+  t:"elderly care",
+  a:"the well-being of senior citizens",
+  ex:"my grandmother, a retired nurse, joined a community choir last year|her|feel needed and cheerful again",
+  g:"build more day-care centers for the elderly",
+  o:"young people should spend more time with their aging parents",
+  e:"improve the quality of life for the elderly",
+  c:"the proportion of families that rely on smart devices for elderly care"},
+ {k:["创新","产业","数字化","制造","经济","企业"],cn:"创新与产业",
+  t:"technological innovation",
+  a:"a country's competitiveness",
+  ex:"a local factory, once a traditional workshop, introduced robots last year|it|raise its output by nearly half",
+  g:"increase investment in basic research",
+  o:"enterprises should spare no effort to improve product quality",
+  e:"promote innovation",
+  c:"the proportion of enterprises that have gone digital"},
+ {k:["健康","运动","健身","作息","心理","锻炼"],cn:"健康生活方式",
+  t:"a healthy lifestyle",
+  a:"our physical and mental health",
+  ex:"my father, a busy engineer, has kept swimming for twenty years|him|stay energetic under pressure",
+  g:"build more public sports facilities",
+  o:"schools should guarantee students at least one hour of exercise a day",
+  e:"live a healthier life",
+  c:"the percentage of residents who exercise regularly"},
+ {k:["志愿","公益","互助","服务"],cn:"志愿服务",
+  t:"volunteer work",
+  a:"social cohesion",
+  ex:"my classmate, a freshman, has volunteered at a nursing home for two years|her|learn to care about others",
+  g:"set up more service centers for volunteers",
+  o:"schools should encourage students to take part in community service",
+  e:"devote themselves to volunteer work",
+  c:"the percentage of residents participating in volunteer activities"},
+ {k:["城市","基础","设施","公园","公共","居住"],cn:"城市与基础设施",
+  t:"infrastructure construction",
+  a:"the living environment of urban residents",
+  ex:"my hometown, a small city in the south, built three new parks last year|it|offer residents a place to relax",
+  g:"allocate more funds to public facilities",
+  o:"citizens should take good care of public facilities",
+  e:"build a more livable city",
+  c:"the number of public parks in the city"},
+ {k:["消费","网购","购物","快递","物流"],cn:"消费与网购",
+  t:"online shopping",
+  a:"people's daily life",
+  ex:"my aunt, a housewife in a small town, buys almost everything online|her|save both time and money",
+  g:"strengthen the supervision of online platforms",
+  o:"consumers should learn to tell real reviews from advertisements",
+  e:"enjoy a more convenient life",
+  c:"the volume of express delivery business"},
+ {k:["终身","技能","成人","培训","继续教育"],cn:"终身学习",
+  t:"lifelong learning",
+  a:"personal development",
+  ex:"my mother, a clerk of fifty, learned video editing last year|her|find a new hobby and new confidence",
+  g:"provide more free training courses for adults",
+  o:"individuals should keep updating their skills",
+  e:"keep learning",
+  c:"the proportion of adults who take online courses"}
+];
+
+
+/* ================== 数据：范文 ================== */
+const F=t=>["f",t], T=t=>["t",t];
+function sen(parts){
+  const h=parts.map(p=>`<span class="${p[0]}">${p[1]}</span>`).join("");
+  const p=parts.map(p=>p[1]).join("");
+  return {h,p};
+}
+
+/* ================== 可替换写法 ================== */
+const ALT={
+ c1:{0:[
+   {p:[["t","The percentage of residents participating in volunteer activities"],["f"," saw a steady rise from 2016 to 2022, as is shown in the line chart."]],zh:"居民参与志愿服务的比例从2016到2022稳步上升，如图所示。",n:"讲义待选2：主题词作主语，saw 表示「经历了」。"},
+   {p:[["f","As is shown in the chart, "],["t","the share of residents taking part in volunteer activities"],["f"," climbed steadily from 2016 to 2022."]],zh:"如图所示，居民参与志愿活动的比例从2016到2022稳步攀升。",n:"讲义待选3：状语式，最像「图上写着」。"}],
+  3:[{p:[["f","Three key reasons, from my perspective, account for this phenomenon."]],zh:"在我看来，这一现象有三个关键原因。",n:"与上一句完全等值，任选一个背。"}],
+  7:[
+   {p:[["f","In conclusion, it is not difficult to draw the conclusion that enough attention must be paid to "],["t","volunteer work"],["f"," by ourselves and our community."]],zh:"总之，不难得出结论：我们和社区都必须对志愿工作给予足够重视。",n:"讲义第三段总结公式1。"},
+   {p:[["f","We are faced with the undeniable fact that "],["t","volunteer work"],["f"," has become an inseparable part of our daily life."]],zh:"我们面临一个不可否认的事实：志愿工作已成为日常生活中不可分割的一部分。",n:"公式4，语气最重。"}],
+  9:[
+   {p:[["f","Only through the joint efforts of all people can we effectively "],["t","devote ourselves to volunteer activities"],["f"," and embrace a brighter and more promising future."]],zh:"只有通过所有人的共同努力，我们才能有效投身志愿活动，迎接更光明的未来。",n:"待选2：Only 倒装，全篇唯一的语法坑。"},
+   {p:[["f","With the joint efforts of the whole society, "],["t","volunteering"],["f"," is bound to embrace a brighter and more promising future."]],zh:"在全社会的共同努力下，志愿服务必将迎来更光明的未来。",n:"更短的收尾，字数紧时用。"}]},
+ c2:{0:[{p:[["f","The bar chart above illustrates the changes in "],["t","graduates' choices"],["f"," from 2013 to 2018, with "],["t","the proportion pursuing further study"],["f"," rising most sharply."]],zh:"上方柱状图展示了2013至2018年毕业生去向的变化，其中深造比例上升最剧烈。",n:"同义改写：用 with 结构代替 among which。"}],
+  4:[{p:[["f","In my view, the causes of this trend can be summarized as three main aspects."]],zh:"在我看来，这一趋势的原因可以概括为三个方面。",n:"另一种过渡句。"}],
+  8:[{p:[["f","In conclusion, it is not difficult to draw the conclusion that enough attention must be paid to "],["t","graduates' employment"],["f"," by the whole society."]],zh:"总之，不难得出结论：全社会都必须对毕业生就业给予足够重视。",n:"公式1。"}],
+  10:[{p:[["f","Only through the joint efforts of universities and enterprises can we effectively help graduates "],["t","make sound choices"],["f"," and embrace a brighter future."]],zh:"只有通过高校和企业的共同努力，我们才能有效帮助毕业生做出明智选择，迎接更光明的未来。",n:"待选2。"}]},
+ c3:{0:[{p:[["f","The bar chart above shows the proportion of students who gained different benefits from "],["t","a labor practice course"],["f",", with "],["t","acquiring relevant knowledge"],["f"," ranking first."]],zh:"上方柱状图展示了从劳动实践课中获得不同收获的学生比例，其中「学到相关知识」居首。",n:"静态图另一写法：proportion + ranking first。"}],
+  4:[{p:[["f","In my view, the causes of this trend can be summarized as three main aspects."]],zh:"在我看来，这一趋势的原因可以概括为三个方面。",n:"另一种过渡句。"}],
+  8:[{p:[["f","We should bear in mind that "],["t","labor practice"],["f"," is of great importance to both students' personal growth and social progress."]],zh:"我们应当牢记，劳动实践对学生的个人成长和社会进步都十分重要。",n:"总结公式2。"}],
+  10:[{p:[["f","With the joint efforts of universities and students, "],["t","practical courses"],["f"," are bound to play a bigger role in students' all-round development."]],zh:"在高校和学生的共同努力下，实践课程必将在学生全面发展中发挥更大作用。",n:"更短的收尾。"}]},
+ c4:{0:[{p:[["f","The two charts above present a striking contrast: the left one illustrates "],["t","the rapid growth of express delivery volume from 2018 to 2020"],["f",", while the right one shows "],["t","how residents dispose of the packages"],["f","."]],zh:"上方两幅图形成鲜明对比：左图展示了2018至2020年快递业务量的快速增长，右图显示了居民处理包装的方式。",n:"把 combination 换成 contrast，突出两张图的反差。"}],
+  4:[{p:[["f","In my view, the causes of this trend can be summarized as three main aspects."]],zh:"在我看来，这一趋势的原因可以概括为三个方面。",n:"另一种过渡句。"}],
+  8:[{p:[["f","We should bear in mind that "],["t","the environmental cost of express delivery"],["f"," is of great importance to both our health and the sustainable development of our society."]],zh:"我们应当牢记，快递的环境代价对我们的健康和社会的可持续发展都十分重要。",n:"总结公式2。"}],
+  10:[{p:[["f","Taking into account all the factors discussed above, we may reasonably conclude that "],["t","green packaging"],["f"," will become increasingly popular in the coming years."]],zh:"综合上述因素，我们可以合理推测：绿色包装在未来几年会越来越普及。",n:"把「畅想」换成「趋势预测」，更贴图表题。"}]},
+ c5:{0:[{p:[["f","As is shown in the table, the average ownership of "],["t","major durable consumer goods per 100 households"],["f"," rose steadily from 2014 to 2023."]],zh:"如表所示，2014至2023年每百户居民主要耐用消费品的平均拥有量稳步上升。",n:"表格题另一种开头：先给结论，再补数据。"}],
+  3:[{p:[["f","In my view, the causes of this trend can be summarized as three main aspects."]],zh:"在我看来，这一趋势的原因可以概括为三个方面。",n:"另一种过渡句。"}],
+  7:[{p:[["f","We should bear in mind that "],["t","people's growing demand for a better life"],["f"," is of great importance to both economic growth and social harmony."]],zh:"我们应当牢记，人们日益增长的美好生活需求对经济增长和社会和谐都十分重要。",n:"总结公式2，尾巴用社会方面的词。"}],
+  9:[{p:[["f","With the joint efforts of the whole society, "],["t","people's living standards"],["f"," are bound to rise to a new level in the years to come."]],zh:"在全社会的共同努力下，人民的生活水平必将在未来迈上新台阶。",n:"更短的收尾。"}]},
+ p1:{0:[{p:[["f","As is vividly depicted in the picture above, "],["t","an elderly man"],["f"," is teaching his little grandson to write Chinese characters with a writing brush, with a sweet smile on his face."]],zh:"上图生动地描绘了一位老人正带着温和的笑容，教小孙子用毛笔写汉字。",n:"换语序：主体在前、细节在后，读着更自然。"}],
+  1:[{p:[["f","The picture is simple, yet it conveys a profound truth that "],["t","the inheritance of traditional culture"],["f"," deserves our greatest attention."]],zh:"这幅图很简单，却传达了一个深刻的道理：传统文化的传承值得我们高度重视。",n:"主题阐述的另一写法，比 Simple as… 更直白。"}],
+  2:[{p:[["f","In my view, the causes of this trend can be summarized as three main aspects."]],zh:"在我看来，这一趋势的原因可以概括为三个方面。",n:"另一种过渡句。"}],
+  6:[{p:[["f","We should bear in mind that "],["t","the inheritance of traditional culture"],["f"," is of great importance to both our cultural confidence and social progress."]],zh:"我们应当牢记，传统文化的传承对我们的文化自信和社会进步都十分重要。",n:"总结公式2。"}],
+  8:[{p:[["f","With the joint efforts of the whole society, "],["t","traditional culture"],["f"," is bound to regain its vitality in the years to come."]],zh:"在全社会的共同努力下，传统文化必将在未来重新焕发生机。",n:"更短的收尾。"}]},
+ p2:{0:[{p:[["f","As is vividly depicted in the picture above, "],["t","two girls"],["f"," are standing in front of a notice board, "],["t","discussing a campus lecture"],["f","."]],zh:"上图生动地描绘了两位女生站在公告栏前，讨论一场校园讲座。",n:"换语序。"}],
+  2:[{p:[["f","The picture is simple, yet it conveys a profound truth that "],["t","cross-disciplinary learning"],["f"," deserves our greatest attention."]],zh:"这幅图很简单，却传达了一个深刻的道理：跨学科学习值得我们高度重视。",n:"主题阐述另一写法。"}],
+  3:[{p:[["f","In my view, the causes of this trend can be summarized as three main aspects."]],zh:"在我看来，这一趋势的原因可以概括为三个方面。",n:"另一种过渡句。"}],
+  7:[{p:[["f","We should bear in mind that "],["t","cross-disciplinary learning"],["f"," is of great importance to both students' personal growth and social progress."]],zh:"我们应当牢记，跨学科学习对学生的个人成长和社会进步都十分重要。",n:"总结公式2。"}]},
+ p3:{0:[{p:[["f","The two cartoons above present a thought-provoking contrast: the girl in the left picture is fully focused on her homework, while the boy in the right picture lies on the sofa, telling himself that he will not start until the last minute."]],zh:"上方两幅漫画形成发人深省的对比：左图女孩全神贯注写作业，右图男孩躺在沙发上，告诉自己要到最后一刻才开始。",n:"把 scene 换成 contrast，突出两图对比。"}],
+  1:[{p:[["f","The two pictures are simple, yet they convey a profound truth that "],["t","forming good habits"],["f"," deserves our greatest attention."]],zh:"这两幅图很简单，却传达了一个深刻的道理：养成好习惯值得我们高度重视。",n:"注意 they（复数）。"}],
+  2:[{p:[["f","In my view, the causes of this trend can be summarized as three main aspects."]],zh:"在我看来，这一趋势的原因可以概括为三个方面。",n:"另一种过渡句。"}],
+  6:[{p:[["f","We should bear in mind that "],["t","time management"],["f"," is of great importance to both young people's study and their future career."]],zh:"我们应当牢记，时间管理对年轻人的学业和未来职业都十分重要。",n:"总结公式2。"}],
+  8:[{p:[["f","With the joint efforts of families and schools, "],["t","young people"],["f"," are bound to become more self-disciplined in the years to come."]],zh:"在家庭和学校的共同努力下，年轻人必将在未来变得更加自律。",n:"更短的收尾。"}]},
+ t1:{1:[{p:[["f","I cannot agree more with the author's view point."]],zh:"我完全同意作者的观点。",n:"同义替换，比 fully agree 更简洁。"}],
+  2:[{p:[["f","In my view, the causes of this trend can be summarized as three main aspects."]],zh:"在我看来，这一趋势的原因可以概括为三个方面。",n:"另一种过渡句。"}],
+  6:[{p:[["f","We should bear in mind that "],["t","honesty"],["f"," is of great importance to both personal development and social progress."]],zh:"我们应当牢记，诚实对个人发展和社会进步都十分重要。",n:"总结公式2。"}],
+  8:[{p:[["f","With the joint efforts of every one of us, "],["t","a more honest society"],["f"," is bound to take shape in the years to come."]],zh:"在我们每个人的共同努力下，一个更诚实的社会必将在未来形成。",n:"更短的收尾。"}]}
+};
+
+const ESSAYS={
+
+/* ------------------------- 图表类 ------------------------- */
+chart:[
+{id:"c1",tab:"动态·单方向",wc:"实测 207 词（大纲 160~200）。要压到 200 以内，删第三段措施里的 For another 那句。",
+ head:"<b>题型</b>：动态单图 · 单方向（一根线/一组柱往上走）<br><b>话题</b>：某市居民参与志愿服务比例，2016 年 46% → 2022 年 62%",
+ stages:[
+ {t:"第一段 · 总体描述 + 细节 + 社会现象",rows:[
+  {s:sen([F("The line chart above illustrates the changes in "),T("the percentage of residents participating in volunteer activities"),F(" from 2016 to 2022, during which it rose steadily.")]),zh:"上方折线图展示了2016至2022年居民参与志愿服务比例的变化，其间这一比例稳步上升。",
+   n:"动态单图总体（讲义待选1）：图类型 + 主题名词短语 + 时间段。趋势副词只在 steadily / markedly / slightly 里换。"},
+  {s:sen([F("Specifically, "),T("the percentage climbed markedly from 46% to 62%"),F(".")]),zh:"具体而言，该比例从46%显著攀升至62%。",
+   n:"细节句 = 公式1：副词 + 动词 + from A to B。只写一个数据，写两个就成流水账。"},
+  {s:sen([F("It is apparent from the statistics that "),T("volunteering"),F(" has been developing rapidly in recent years.")]),zh:"从统计数据可以明显看出，志愿服务近年来发展迅速。",
+   n:"过渡句，把数字翻译成一件「事」。没有它，第二段会突然断掉。"}
+ ]},
+ {t:"第二段 · 过渡 + 三点原因（各题型通用）",rows:[
+  {s:sen([F("In my view, the causes of this trend can be summarized as three main aspects.")]),zh:"在我看来，这一趋势的原因可以概括为三个方面。",
+   n:"第二段过渡。图画、图表、文字三种题，第二段完全通用。"},
+  {s:sen([F("To begin with, government support has made "),T("volunteering"),F(" increasingly accessible to the general public.")]),zh:"首先，政府的支持让更多人能够方便地参与志愿服务。",
+   n:"原因1：政策层面。make sth. accessible to the general public 是万能好处短语。"},
+  {s:sen([F("Moreover, not only does "),T("volunteering"),F(" enrich people's spiritual life, but it also enables them to "),T("develop a stronger sense of social responsibility"),F(".")]),zh:"此外，志愿服务不仅丰富了人们的精神生活，也让他们更有社会责任感。",
+   n:"原因2：not only 倒装。主语第三人称单数也用 does，后面动词全部还原。"},
+  {s:sen([F("Last but not least, "),T("social media platforms have made it easier for citizens to find and join volunteer programs"),F(".")]),zh:"最后，社交媒体平台让市民更容易找到并加入志愿项目。",
+   n:"原因3：媒体层面。三个原因分落政府、个人、媒体，角度不重复。"}
+ ]},
+ {t:"第三段 · 总结 + 措施 + 趋势预测",rows:[
+  {s:sen([F("We should bear in mind that "),T("volunteer work"),F(" is of great importance to both our personal development and social progress.")]),zh:"我们应当牢记，志愿工作对个人发展和社会进步都十分重要。",
+   n:"总结公式二。个人 + 社会两个层面一起说，比只说一个更有层次。"},
+  {s:sen([F("For one thing, it is imperative for the authorities to "),T("build more service centers for volunteers"),F(". For another, the media should appeal to the public to "),T("take an active part in community service"),F(".")]),zh:"一方面，当局必须建设更多志愿者服务中心；另一方面，媒体应当呼吁公众积极参与社区服务。",
+   n:"措施：政府一条 + 媒体一条。红底是外壳，只换蓝底动词短语，写多了字数会爆。"},
+  {s:sen([F("Taking into account all the factors discussed above, we may reasonably conclude that with the passage of time, an increasing number of people will continue to "),T("devote themselves to volunteer activities"),F(" in the coming years.")]),zh:"综合上述所有因素，我们可以合理得出结论：随着时间推移，会有越来越多的人继续投身志愿活动。",
+   n:"图表结尾用趋势预测。中间必须是动词原形短语；静态图把 will continue to 改成 are likely to。"}
+ ]}
+]},
+
+{id:"c2",tab:"动态·多方向",wc:"实测 236 词，比上限多 30 词左右。想压字数，先删 ⑧ 那条政策原因，留两条原因也够。三个数据用三种动词，是这一篇唯一的技术点。",
+ head:"<b>题型</b>：动态单图 · 多个变量走向不一（一升一降一微升）<br><b>话题</b>：某高校本科毕业生去向，2013 → 2018（就业 / 深造 / 创业）",
+ stages:[
+ {t:"第一段 · 总体描述 + 细节 + 社会现象",rows:[
+  {s:sen([F("The bar chart above illustrates the changes in "),T("graduates' choices"),F(" from 2013 to 2018, among which "),T("the rise in further study"),F(" was the most striking.")]),zh:"上方柱状图展示了2013至2018年毕业生去向的变化，其中深造比例的上升最为显著。",
+   n:"多方向总体（讲义待选1）。三个变量不用全列，只点出「最显著的那一个」，其余留给细节句。"},
+  {s:sen([F("To be specific, "),T("the percentage of graduates who entered the job market decreased remarkably from 68.1% to 60.7%"),F(".")]),zh:"具体而言，进入就业市场的毕业生比例从68.1%显著下降到60.7%。",
+   n:"细节句一。三个数据要用三种动词 + 三种副词（decreased remarkably / climbed significantly / rose slightly），这是避免句式单调的关键。"},
+  {s:sen([F("Meanwhile, "),T("the proportion pursuing further study climbed significantly from 26.3% to 34.0%, and the figure for starting a business rose slightly from 1.3% to 2.6%"),F(".")]),zh:"与此同时，继续深造的比例从26.3%明显上升到34.0%，创业的比例则从1.3%小幅上升到2.6%。",
+   n:"后两个数据用 meanwhile 串成一句，不要一个数据起一句。多个变量走同向时，才用 and 并列。"},
+  {s:sen([F("It is apparent from the statistics that "),T("graduates' career choices"),F(" have been diversifying in recent years.")]),zh:"从数据可以看出，毕业生的职业选择近年来日趋多元。",
+   n:"社会现象。三个方向 → 一个词 diversifying，第二段才好展开。"}
+ ]},
+ {t:"第二段 · 过渡 + 三点原因",rows:[
+  {s:sen([F("Three key reasons, from my perspective, account for this phenomenon.")]),zh:"在我看来，这一现象有三个关键原因。",
+   n:"固定过渡句，英一写 3 点。"},
+  {s:sen([F("Definitely no one can deny the fact that "),T("the fierce competition in the job market"),F(" pushes many graduates to "),T("further their study"),F(".")]),zh:"不可否认，就业市场的激烈竞争促使许多毕业生选择继续深造。",
+   n:"原因一：社会层面（就业压力）。主语从句开头 + 宾语从句收尾，一句话一个完整因果。"},
+  {s:sen([F("Moreover, not only does "),T("postgraduate study deepen students' professional knowledge"),F(", but it also enables them to "),T("stand out in job interviews"),F(".")]),zh:"此外，读研不仅加深学生的专业知识，也让他们在求职面试中脱颖而出。",
+   n:"原因二：个人层面。not only 倒装 + enables sb. to do，两个好处并列。"},
+  {s:sen([F("Last but not least, "),T("the government has encouraged innovation and entrepreneurship"),F(", which has made "),T("starting a business"),F(" more accessible to young people.")]),zh:"最后，政府鼓励创新创业，这让年轻人创业变得更容易。",
+   n:"原因三：政策层面。which 定语从句承接结果，比硬写两句顺。"}
+ ]},
+ {t:"第三段 · 总结 + 措施 + 趋势预测",rows:[
+  {s:sen([F("We should bear in mind that "),T("graduates' employment"),F(" is of great importance to both their personal development and social progress.")]),zh:"我们应当牢记，毕业生就业对他们的个人发展和社会进步都十分重要。",
+   n:"总结公式二。首句一定要提到「就业」这个总话题，别只提深造。"},
+  {s:sen([F("For one thing, it is imperative for the authorities to "),T("create more jobs for young people"),F(". For another, universities should offer career guidance to help students "),T("make sound decisions"),F(".")]),zh:"一方面，当局必须为年轻人创造更多就业岗位；另一方面，高校应当提供职业指导，帮助学生做出明智选择。",
+   n:"措施两个角度：政府 + 学校。校园类话题里，学校这个角度比媒体更好用。"},
+  {s:sen([F("Taking into account all the factors discussed above, we may reasonably conclude that an increasing number of graduates will continue to "),T("pursue further study"),F(" in the coming years.")]),zh:"综合上述因素，我们可以合理推测：未来几年会有更多毕业生继续深造。",
+   n:"趋势预测，收在图上最明显的那个方向上。"}
+ ]}
+]},
+
+{id:"c3",tab:"静态·单图",wc:"实测 226 词。想压字数，删掉 ③ 那句排名（讲义本来就说可省）。静态图的坑是写成 from…to…，它没有趋势。",
+ head:"<b>题型</b>：静态单图（柱状 / 饼状 / 表格，只比占比大小，没有年份趋势）<br><b>话题</b>：某高校劳动实践课的学生收获分布",
+ stages:[
+ {t:"第一段 · 总体描述 + 细节 + 社会现象",rows:[
+  {s:sen([F("The bar chart above presents the distribution of "),T("students' gains from a labor practice course"),F(", with "),T("acquiring relevant knowledge"),F(" accounting for the largest share.")]),zh:"上方柱状图呈现了劳动实践课学生收获的分布，其中「学到相关知识」占比最大。",
+   n:"静态图总体（讲义待选1）：distribution + with 结构。静态图没有趋势，绝不能写 from A to B。"},
+  {s:sen([F("To be specific, "),T("91.3%, 84.8%, 54.4% and 32.6% of the students reported gaining relevant knowledge, improving hands-on ability, feeling delighted and enhancing teamwork"),F(" respectively.")]),zh:"具体而言，分别有91.3%、84.8%、54.4%和32.6%的学生表示获得了相关知识、提高了动手能力、心情舒畅和增强了合作能力。",
+   n:"静态公式1：四个百分比 + respectively。并列的四个短语必须同一语法形式（全用动名词）。"},
+  {s:sen([F("Notably, "),T("acquiring relevant knowledge tops the list, at 91.3%, followed by improving hands-on ability, at 84.8%"),F(".")]),zh:"值得注意的是，「学到相关知识」以91.3%居首，「提高动手能力」以84.8%紧随其后。",
+   n:"排名补一句，突出头两名。字数够时这句可以删——讲义原话是「后半句可省略」。"},
+  {s:sen([F("It is apparent from the statistics that "),T("labor practice"),F(" has drawn growing attention from college students.")]),zh:"从数据可以看出，劳动实践越来越受到大学生的关注。",
+   n:"静态图也要有社会现象句，否则第二段无处落脚。"}
+ ]},
+ {t:"第二段 · 过渡 + 三点原因",rows:[
+  {s:sen([F("Three key reasons, from my perspective, account for this phenomenon.")]),zh:"在我看来，这一现象有三个关键原因。",
+   n:"固定过渡句。"},
+  {s:sen([F("Definitely no one can deny the fact that "),T("labor practice"),F(" plays a crucial role in shaping "),T("students' all-round development"),F(".")]),zh:"不可否认，劳动实践对学生的全面发展起着关键作用。",
+   n:"原因一：主语从句。尾巴用 all-round development，正好对上图表里「知识 + 动手 + 心情 + 合作」四项。"},
+  {s:sen([F("For instance, "),T("my roommate Kevin, a sophomore, took a cooking course last term"),F(", which has helped him "),T("develop practical skills and a sense of responsibility"),F(".")]),zh:"例如，我的室友凯文（大二）上学期选了一门烹饪课，这帮助他培养了实践技能和责任感。",
+   n:"原因二：举例。例子越具体越好，年级 + 课程 + 收获三件套。"},
+  {s:sen([F("If we ignored the importance of "),T("hands-on practice"),F(", we would never become a better version of ourselves.")]),zh:"如果我们忽视动手实践的重要性，我们将永远无法成为更好的自己。",
+   n:"原因三：虚拟。主语用 we（个人层面），比 society 更贴「学生」类话题。"}
+ ]},
+ {t:"第三段 · 总结 + 措施 + 畅想",rows:[
+  {s:sen([F("In conclusion, it is not difficult to draw the conclusion that enough attention must be paid to "),T("labor practice"),F(" by universities and students themselves.")]),zh:"总之，不难得出结论：高校和学生本人都必须对劳动实践给予足够重视。",
+   n:"总结句。be paid to 后面只跟名词。"},
+  {s:sen([F("For one thing, it is imperative for universities to "),T("design more practical courses"),F(". For another, students should "),T("take an active part in such activities"),F(" instead of staying in the classroom.")]),zh:"一方面，高校必须设计更多实践类课程；另一方面，学生应积极参与这类活动，而不是只待在教室。",
+   n:"措施：学校 + 学生。加一个 instead of 对比，句子立刻不呆板。"},
+  {s:sen([F("Only through the joint efforts of schools and students can we effectively "),T("turn knowledge into ability"),F(" and embrace a brighter future.")]),zh:"只有通过学校和学生的共同努力，我们才能有效地把知识转化为能力，迎接更光明的未来。",
+   n:"结尾畅想，Only 倒装别忘。"}
+ ]}
+]},
+
+{id:"c4",tab:"双图表·动静结合",wc:"实测 216 词。想压字数，删掉 ④ 社会现象句，第二段照样接得上。双图最忌两张图各写一大段。",
+ head:"<b>题型</b>：双图表 · 一动一静（左图趋势 + 右图占比）<br><b>话题</b>：快递业务量 2018→2020 增长 + 快递包装处理方式分布",
+ stages:[
+ {t:"第一段 · 双图总体 + 两图细节 + 社会现象",rows:[
+  {s:sen([F("The two charts above present a thought-provoking combination: the chart on the left illustrates "),T("the rapid growth of express delivery volume from 2018 to 2020"),F(", while the chart on the right shows "),T("how residents dispose of the packages"),F(".")]),zh:"上方两幅图呈现了一个发人深省的组合：左图展示了2018至2020年快递业务量的快速增长，右图则显示了居民处理快递包装的方式。",
+   n:"双图总体：一句话用 while 把两张图串起来，前半动、后半静。这是讲义双图「待选1」的并列结构。"},
+  {s:sen([F("Specifically, "),T("the volume climbed markedly from 50.7 billion to 83.4 billion pieces"),F(".")]),zh:"具体而言，快递业务量从507亿件显著攀升至834亿件。",
+   n:"左图（动态）走公式1：副词 + 动词 + from A to B。数字换成图上真实值。"},
+  {s:sen([F("As for the right chart, "),T("recycling accounts for the largest proportion, followed by reuse and direct disposal"),F(".")]),zh:"至于右图，回收利用占比最大，其次是重复使用和直接丢弃。",
+   n:"右图（静态）用 account for + followed by。两张图各一句，长度接近，视觉才平衡。"},
+  {s:sen([F("It is apparent from the statistics that "),T("online shopping"),F(" has been developing rapidly in recent years.")]),zh:"从数据可以看出，网购近年来发展迅速。",
+   n:"社会现象只讲「网购」这个总背景。第三段的措施才有落点——包装浪费。"}
+ ]},
+ {t:"第二段 · 过渡 + 三点原因",rows:[
+  {s:sen([F("In my view, the causes of this trend can be summarized as three main aspects.")]),zh:"在我看来，这一趋势的原因可以概括为三个方面。",
+   n:"过渡句，与单图通用。"},
+  {s:sen([F("To begin with, the convenience of online shopping has made it "),T("the first choice for most consumers"),F(".")]),zh:"首先，网购的便利让它成为大多数消费者的首选。",
+   n:"原因一：需求端。"},
+  {s:sen([F("Moreover, not only does "),T("the express industry create millions of jobs"),F(", but it also contributes to "),T("economic growth"),F(".")]),zh:"此外，快递业不仅创造了数百万个岗位，也推动了经济增长。",
+   n:"原因二：产业端。not only 倒装 + contributes to，两端并列。"},
+  {s:sen([F("Last but not least, the improvement of "),T("transport infrastructure"),F(" has made delivery faster and cheaper.")]),zh:"最后，交通基础设施的改善让配送更快、更便宜。",
+   n:"原因三：基础设施。三个原因分别落在消费者、产业、基建，没有重复。"}
+ ]},
+ {t:"第三段 · 总结 + 措施 + 畅想",rows:[
+  {s:sen([F("In conclusion, it is not difficult to draw the conclusion that enough attention must be paid to "),T("the environmental cost of express delivery"),F(".")]),zh:"总之，不难得出结论：快递带来的环境代价必须得到足够重视。",
+   n:"总结句要落到「问题」上。双图题常常一张讲发展、一张讲隐患，总结就收在隐患。"},
+  {s:sen([F("For one thing, it is imperative for the authorities to "),T("set stricter standards for package recycling"),F(". For another, enterprises should spare no effort to "),T("develop recyclable materials"),F(".")]),zh:"一方面，当局必须为包装回收制定更严格的标准；另一方面，企业应不遗余力地研发可回收材料。",
+   n:"措施：政府立规矩 + 企业改技术。spare no effort to 是讲义措施句里的高频搭配。"},
+  {s:sen([F("Only through the joint efforts of all people can we effectively "),T("reduce waste"),F(" and embrace a greener future.")]),zh:"只有通过所有人的共同努力，我们才能有效减少浪费，迎来更绿色的未来。",
+   n:"结尾畅想，与第一段的「包装」呼应。"}
+ ]}
+]}
+,{id:"c5",tab:"表格·耐用消费品",wc:"全篇约 205 词。表格题的关键是「只选两个数据」，写三个必超字数。",
+ head:"<b>题型</b>：表格（数据多、成分杂，只能挑重点）<br><b>题目</b>：2025 英语一 · 近年来全国居民平均每百户年末主要耐用消费品拥有量（2014 / 2017 / 2020 / 2023）",
+ stages:[
+ {t:"第一段 · 总体描述 + 细节 + 社会现象",rows:[
+  {s:sen([F("The table above provides information about the average ownership of "),T("major durable consumer goods per 100 households in China"),F(" from 2014 to 2023.")]),
+   zh:"上表提供了2014至2023年中国每百户居民主要耐用消费品平均拥有量的信息。",
+   n:"表格题第一步：把表头翻译成一句话——谁、什么、哪几年。不用把三样商品都报一遍。"},
+  {s:sen([F("Specifically, the number of "),T("air conditioners"),F(" climbed markedly from "),T("75.2 units to 145.9 units"),F(", while the figure for "),T("refrigerators"),F(" rose moderately from "),T("85.5 to 103.4"),F(".")]),
+   zh:"具体而言，空调拥有量从75.2台显著攀升至145.9台，冰箱拥有量则从85.5台稳步上升到103.4台。",
+   n:"只挑两个差距最明显的数据：一个涨得猛（空调），一个涨得稳（冰箱）。三个以上就没有重点了。"},
+  {s:sen([F("It is apparent from the statistics that "),T("Chinese residents' living standards"),F(" have been improving rapidly in recent years.")]),
+   zh:"从数据可以明显看出，中国居民的生活水平近年来在快速提高。",
+   n:"社会现象句：把「台数」翻译成「生活水平」，第二段才有得论。"}
+ ]},
+ {t:"第二段 · 过渡 + 三点原因",rows:[
+  {s:sen([F("Three key reasons, from my perspective, account for this phenomenon.")]),
+   zh:"在我看来，这一现象有三个关键原因。",n:"固定过渡句。"},
+  {s:sen([F("Definitely no one can deny the fact that "),T("rapid economic growth"),F(" has made "),T("household appliances"),F(" increasingly affordable to ordinary families.")]),
+   zh:"不可否认，经济的快速增长让普通家庭越来越买得起家用电器。",
+   n:"原因一：经济层面。尾巴直接取讲义社会方面「方式是经济」里的 rapid economic growth。"},
+  {s:sen([F("Moreover, not only do "),T("household appliances save people much time and energy"),F(", but they also "),T("improve the quality of family life"),F(".")]),
+   zh:"此外，家用电器不仅为人们节省了大量时间和精力，也提高了家庭生活质量。",
+   n:"原因二：not only 倒装。这里主语是复数 appliances，所以用 do 不是 does。"},
+  {s:sen([F("Last but not least, "),T("technological innovation"),F(" has greatly reduced the prices of these products, which enables more families to afford them.")]),
+   zh:"最后，科技创新大大降低了这些产品的价格，让更多家庭能够负担得起。",
+   n:"原因三：科技层面，which 承接结果。"}
+ ]},
+ {t:"第三段 · 总结 + 措施 + 畅想",rows:[
+  {s:sen([F("In conclusion, it is not difficult to draw the conclusion that enough attention must be paid to "),T("people's growing demand for a better life"),F(".")]),
+   zh:"总之，不难得出结论：人们日益增长的美好生活需求必须得到足够重视。",
+   n:"总结句收在「需求」上，正好接第三段的措施。"},
+  {s:sen([F("For one thing, it is imperative for the authorities to "),T("improve the social security system"),F(" so that residents can spend more on their daily life. For another, enterprises should spare no effort to "),T("develop more energy-saving products"),F(".")]),
+   zh:"一方面，当局必须完善社会保障体系，让居民敢于在日常消费上多花钱；另一方面，企业应不遗余力地研发更多节能产品。",
+   n:"措施：政府（社保体系）+ 企业（节能产品），两个词都来自讲义社会方面的「特征是服务」。"},
+  {s:sen([F("Only through the joint efforts of all people can we effectively "),T("improve people's well-being"),F(" and embrace a brighter future.")]),
+   zh:"只有通过所有人的共同努力，我们才能有效地提升民生福祉，迎接更光明的未来。",
+   n:"结尾 Only 倒装；well-being 对应讲义「人民幸福」。"}
+ ]}
+]},
+
+],
+
+/* ------------------------- 图画类 ------------------------- */
+pic:[
+{id:"p1",tab:"单图·非对话",wc:"实测 229 词。想压字数，删掉 ⑤ 过渡句，或把 ④ 的举例换短。公式句一句都别删。",
+ head:"<b>题型</b>：图画 · 一幅图 · 非对话型（画面只有人和动作）<br><b>画面</b>：一位老人笑着教小孙子写毛笔字",
+ stages:[
+ {t:"第一段 · 图画描述 + 主题阐述",rows:[
+  {s:sen([F("As is symbolically depicted in the picture above, in front of us sits "),T("an elderly man"),F(", with a sweet smile on his face, "),T("teaching his little grandson to write Chinese characters with a writing brush"),F(".")]),zh:"如上图象征性描绘的那样，我们面前坐着一位老人，脸上带着温和的笑容，正教小孙子用毛笔写汉字。",
+   n:"图画描述骨架：环境 + 基本动作 + 主体 + 细节 + 主要动作。红底一字不改，只换蓝底两处。with 细节放主体后面，比放句尾顺。"},
+  {s:sen([F("Simple as the drawing is, it conveys a truth that "),T("the inheritance of traditional culture"),F(" deserves the highest level of attention and consideration.")]),zh:"这幅图虽然简单，却传达了一个道理：传统文化的传承值得最高程度的重视。",
+   n:"主题阐述万能句。前半句与画面无关，任何图都能用；只换中间名词短语。"}
+ ]},
+ {t:"第二段 · 过渡 + 三点原因",rows:[
+  {s:sen([F("Three key reasons, from my perspective, account for this phenomenon.")]),zh:"在我看来，这一现象有三个关键原因。",n:"固定过渡句。"},
+  {s:sen([F("Definitely no one can deny the fact that "),T("the inheritance of traditional culture"),F(" plays a crucial role in shaping "),T("a nation's cultural identity"),F(".")]),zh:"不可否认，传统文化的传承在塑造一个民族的文化认同中起着关键作用。",
+   n:"原因型一：主语从句。尾巴从六大方面短语库里挑，文化类用 cultural identity / cultural confidence。"},
+  {s:sen([F("For instance, "),T("my grandfather, a retired teacher, has been teaching children calligraphy in our community for years"),F(", which has helped them "),T("appreciate the beauty of Chinese characters"),F(".")]),zh:"例如，我的爷爷是一位退休教师，多年来一直在社区教孩子们书法，这让他们体会到汉字之美。",
+   n:"原因型二：举例。写身边人最安全，不用背名人。which 后面必须是好处。"},
+  {s:sen([F("Last but not least, if we ignored the importance of "),T("traditional culture"),F(", our society would be confronted with an unpromising and fruitless future.")]),zh:"最后，如果我们忽视传统文化的重要性，我们的社会将面临一个没有前途、毫无成果的未来。",
+   n:"原因型三：虚拟。if 用过去式 ignored，主句用 would be，时态别写错。"}
+ ]},
+ {t:"第三段 · 总结 + 措施 + 畅想",rows:[
+  {s:sen([F("In conclusion, it is not difficult to draw the conclusion that enough attention must be paid to "),T("the inheritance of traditional culture"),F(" by ourselves and our community.")]),zh:"总之，不难得出结论：我们和我们的社区都必须对传统文化的传承给予足够重视。",
+   n:"总结句。be paid to 后面只能跟名词，且主题词要与第一段一致。"},
+  {s:sen([F("For one thing, it is imperative for the authorities to "),T("allocate more funds to protect intangible cultural heritage"),F(". For another, parents ought to set a good example for their children by "),T("introducing them to traditional festivals and folk arts"),F(".")]),zh:"一方面，当局必须投入更多资金保护非物质文化遗产；另一方面，父母应当以身作则，带孩子了解传统节日和民间艺术。",
+   n:"措施：政府 + 家庭。两条足够，写三条字数会爆。"},
+  {s:sen([F("Only through the joint efforts of all people can we effectively "),T("pass on traditional culture"),F(" and embrace a brighter and more promising future.")]),zh:"只有通过所有人的共同努力，我们才能有效地传承传统文化，迎接更光明的未来。",
+   n:"结尾畅想。Only 开头必须倒装（can we）。"}
+ ]}
+]},
+
+{id:"p2",tab:"单图·对话型",wc:"实测 192 词，最接近大纲上限。对话转述是这一篇的核心技术，别逐字翻译。",
+ head:"<b>题型</b>：图画 · 一幅图 · 对话型（两个人物，各说一句话）<br><b>画面</b>：两位女生站在公告栏前，讨论一场校园讲座；一人说与专业无关是浪费时间，一人说仍有裨益",
+ stages:[
+ {t:"第一段 · 图画描述 + 对话转述 + 主题阐述",rows:[
+  {s:sen([F("As is symbolically depicted in the picture above, in front of a notice board stand "),T("two girls"),F(", "),T("talking about a campus lecture"),F(".")]),zh:"如上图象征性描绘的那样，两位女生站在公告栏前，正在谈论一场校园讲座。",
+   n:"对话型公式：环境 + 基本动作 + 主体 + 主要动作。环境这里必须是 notice board，因为对话内容靠它才成立。"},
+  {s:sen([F("One argues that "),T("the lecture has nothing to do with her major and is a waste of time"),F(", while the other maintains that "),T("attending such lectures is highly beneficial"),F(".")]),zh:"一个人认为这场讲座与她的专业无关、是浪费时间，另一个人则坚持认为听这类讲座大有裨益。",
+   n:"对话一律转述：One argues that…, while the other maintains that…。两个 that 里各放一句观点，不要写 said 加引号原文。"},
+  {s:sen([F("Simple as the drawing is, it conveys a truth that "),T("broadening one's horizon"),F(" deserves the highest level of attention and consideration.")]),zh:"这幅图虽然简单，却传达了一个道理：拓宽视野值得最高程度的重视。",
+   n:"对话型图的主题藏在「两种态度」里，提炼成「广泛学习很重要」，别写成「要听讲座」。"}
+ ]},
+ {t:"第二段 · 过渡 + 三点原因",rows:[
+  {s:sen([F("Three key reasons, from my perspective, account for this phenomenon.")]),zh:"在我看来，这一现象有三个关键原因。",n:"固定过渡句。"},
+  {s:sen([F("Definitely no one can deny the fact that "),T("lectures beyond one's major"),F(" play a crucial role in broadening "),T("students' horizons"),F(".")]),zh:"不可否认，本专业之外的讲座在拓宽学生视野方面起着关键作用。",
+   n:"原因一：主语从句。注意 lectures 是复数，动词用 play 不是 plays。"},
+  {s:sen([F("For instance, "),T("my roommate, an engineering student, attended a lecture on classical music last month"),F(", which has helped her "),T("think more creatively about design"),F(".")]),zh:"例如，我的室友是工科生，上个月去听了一场古典音乐讲座，这帮助她在设计上想得更有创意。",
+   n:"原因二：举例。工科生听音乐讲座，正好证明「跨专业有用」。"},
+  {s:sen([F("If we confined ourselves to our own field, we would never become a better version of ourselves.")]),zh:"如果我们把自己局限在本专业里，我们将永远无法成为更好的自己。",
+   n:"原因三：虚拟。confined 过去式 + would never become，主语用 we 最自然。"}
+ ]},
+ {t:"第三段 · 总结 + 措施 + 畅想",rows:[
+  {s:sen([F("In conclusion, it is not difficult to draw the conclusion that enough attention must be paid to "),T("cross-disciplinary learning"),F(" by universities and students.")]),zh:"总之，不难得出结论：高校和学生都必须对跨学科学习给予足够重视。",
+   n:"总结句。把口语化的「听讲座」升成 cross-disciplinary learning，分数就上去了。"},
+  {s:sen([F("For one thing, it is imperative for universities to "),T("offer more open lectures"),F(". For another, students should "),T("step out of their comfort zone and try something new"),F(".")]),zh:"一方面，高校应当开设更多公开讲座；另一方面，学生应当走出舒适区，尝试新事物。",
+   n:"措施：学校 + 学生。第二句用了 step out of one's comfort zone，是加分短语。"}
+ ]}
+]},
+
+{id:"p3",tab:"两幅图",wc:"实测 211 词。两幅图的分数在「对比」：一句写左、一句写右，长度要接近。",
+ head:"<b>题型</b>：图画 · 两幅图并列对比<br><b>画面</b>：左图女孩全神贯注写作业；右图男孩躺在沙发上说「我等到最后期限才开始」",
+ stages:[
+ {t:"第一段 · 两图描述 + 主题阐述",rows:[
+  {s:sen([F("The two cartoons above provide us with a thought-provoking scene: "),T("the girl in the left picture is fully focused on her homework, while the boy in the right picture lies on the sofa, telling himself that he will not start until the last minute"),F(".")]),zh:"上方两幅漫画给我们呈现了一个发人深省的场景：左图中的女孩全神贯注地写作业，右图中的男孩躺在沙发上，告诉自己要到最后一刻才开始。",
+   n:"两图公式：先总说「两幅漫画」，再用 while 分述左右。两边句长要接近，别一边写三行一边五个词。"},
+  {s:sen([F("Simple as the drawings are, they convey a truth that "),T("forming good habits"),F(" deserves the highest level of attention and consideration.")]),zh:"这两幅漫画虽然简单，却传达了一个道理：养成好习惯值得最高程度的重视。",
+   n:"两幅图注意用 they（复数）和 drawings，这是很容易漏的细节分。"}
+ ]},
+ {t:"第二段 · 过渡 + 三点原因",rows:[
+  {s:sen([F("Three key reasons, from my perspective, account for this phenomenon.")]),zh:"在我看来，这一现象有三个关键原因。",n:"固定过渡句。"},
+  {s:sen([F("Definitely no one can deny the fact that "),T("good habits"),F(" play a crucial role in shaping "),T("one's future"),F(".")]),zh:"不可否认，好习惯对塑造一个人的未来起着关键作用。",
+   n:"原因一：主语从句。主语复数 → play。"},
+  {s:sen([F("For instance, "),T("my classmate, a top student in our class, has kept a daily plan for three years"),F(", which has helped her "),T("finish every task with ease"),F(".")]),zh:"例如，我的同学是班里的学霸，三年来一直坚持每日计划，这帮助她轻松完成每一项任务。",
+   n:"原因二：举例。用「计划表」对照右图的「等到最后」，例子和画面直接咬合。"},
+  {s:sen([F("If we put everything off until the last minute, we would never become a better version of ourselves.")]),zh:"如果我们把一切拖到最后一刻，我们将永远无法成为更好的自己。",
+   n:"原因三：虚拟。put off 是拖延，正好点右图的毛病。"}
+ ]},
+ {t:"第三段 · 总结 + 措施 + 畅想",rows:[
+  {s:sen([F("In conclusion, it is not difficult to draw the conclusion that enough attention must be paid to "),T("time management"),F(" by young people.")]),zh:"总之，不难得出结论：年轻人必须对时间管理给予足够重视。",
+   n:"总结句。「好习惯」太宽，收窄成 time management 更贴画面。"},
+  {s:sen([F("For one thing, parents ought to "),T("set a good example by planning their own work in advance"),F(". For another, schools should guide students to "),T("make practical schedules"),F(".")]),zh:"一方面，父母应当以身作则，提前规划好自己的工作；另一方面，学校应当引导学生制定切实可行的计划。",
+   n:"措施：家庭 + 学校。年轻人话题里这两个角度最稳。"},
+  {s:sen([F("Only through the joint efforts of families and schools can we effectively "),T("help the young grow into self-disciplined adults"),F(" and embrace a brighter future.")]),zh:"只有通过家庭和学校的共同努力，我们才能有效地帮助年轻人成为自律的成年人，迎接更光明的未来。",
+   n:"结尾畅想，self-disciplined 是对第一段两幅图的一句总评。"}
+ ]}
+]}
+],
+
+/* ------------------------- 文字类 ------------------------- */
+text:[
+{id:"t1",tab:"大纲样题·诚实",wc:"实测 193 词。第一段是「改写 + 表态」，第二三段与图画完全相同。",
+ head:"<b>题型</b>：文字作文（大纲样题，给一段英文材料，要求说明是否同意作者观点）<br><b>材料梗概</b>：研究发现，人们害怕在工作中显得不确定；但以透明方式表达不确定的人，反而被认为更少偏见、更愿意说真话",
+ stages:[
+ {t:"第一段 · 改写现象 + 表明态度",rows:[
+  {s:sen([F("With the rapid advancement of society and technology, "),T("honesty"),F(" has become a topic of widespread concern. Recent studies have found that "),T("people who express uncertainty in a transparent way are regarded as less biased and more willing to tell the truth"),F(".")]),zh:"随着社会和科技的快速发展，诚实已成为人们广泛关注的话题。近期研究发现，以透明方式表达不确定的人被认为更少偏见、更愿意说真话。",
+   n:"文字作文第一段 = 改写。前半句「随着社会与科技进步，X 成为热点」是万能起手；后半句把材料的研究发现换个说法（被动改主动、换同义词），绝不能照抄原句。"},
+  {s:sen([F("I fully agree with the author's view point.")]),zh:"我完全同意作者的观点。",
+   n:"一句话表态，全文最省力的得分点。部分同意就写 While I agree with the author, I also believe that…；反对写 I strongly disagree with…。"}
+ ]},
+ {t:"第二段 · 过渡 + 三点原因",rows:[
+  {s:sen([F("Three key reasons, from my perspective, account for this phenomenon.")]),zh:"在我看来，这一现象有三个关键原因。",
+   n:"文字作文的第二段与图画、图表完全通用，这是整个模板最省力的地方。"},
+  {s:sen([F("Definitely no one can deny the fact that "),T("honesty"),F(" plays a crucial role in shaping "),T("mutual trust between people"),F(".")]),zh:"不可否认，诚实对建立人与人之间的相互信任起着关键作用。",
+   n:"原因一：主语从句。观点类题目，第一个原因讲「它为什么重要」最顺。"},
+  {s:sen([F("For instance, "),T("my father, a project manager, always admits what he is not sure about"),F(", which has helped him "),T("win the trust of his team"),F(".")]),zh:"例如，我的父亲是一位项目经理，他总是坦承自己不确定的地方，这帮助他赢得了团队的信任。",
+   n:"原因二：举例。例子要正对材料里的场景（工作场合、不确定），不能随便举。"},
+  {s:sen([F("If we hid our uncertainty behind a confident face, we would never build real trust with others.")]),zh:"如果我们把不确定藏在自信的面孔后面，我们将永远无法与他人建立真正的信任。",
+   n:"原因三：虚拟。hid 是过去式；这句同时把材料的观点又论证了一遍。"}
+ ]},
+ {t:"第三段 · 总结 + 措施 + 畅想",rows:[
+  {s:sen([F("In conclusion, it is not difficult to draw the conclusion that enough attention must be paid to "),T("honesty"),F(" by every one of us.")]),zh:"总之，不难得出结论：我们每个人都必须对诚实给予足够重视。",
+   n:"总结句。by every one of us 比 by our society 更贴「人人都有」的观点题。"},
+  {s:sen([F("For one thing, it is imperative for enterprises to "),T("create an atmosphere where admitting uncertainty is acceptable"),F(". For another, the media should "),T("stop portraying confidence as the only virtue"),F(".")]),zh:"一方面，企业必须营造一种允许承认不确定的氛围；另一方面，媒体应当停止把自信塑造成唯一的美德。",
+   n:"措施：企业 + 媒体。观点类题目里，媒体这一条特别好用，因为观念是被媒体塑造的。"},
+  {s:sen([F("Only through the joint efforts of all people can we effectively "),T("build a more honest society"),F(" and embrace a brighter future.")]),zh:"只有通过所有人的共同努力，我们才能有效地建设一个更诚实的社会，迎接更光明的未来。",
+   n:"结尾畅想，与第一段的 honesty 首尾呼应。"}
+ ]}
+]}
+]
+};
+
+/* ================== 数据：词汇 ================== */
+const V = {
+ trend:{label:"图表·动词与副词",groups:[
+  {h:"上升",items:[["rise / increase / grow / climb","上升、增长"],["go up","上涨"],["surge / soar / jump","激增、猛涨"],["climb markedly","显著攀升"]]},
+  {h:"下降",items:[["decrease / decline / diminish","下降、减少"],["drop / fall / shrink","下跌、缩水"],["plunge / slump","暴跌"],["hit a low","跌至谷底"]]},
+  {h:"持平与波动",items:[["remain stable / steady","保持平稳"],["stay at / level off","停留在、趋平"],["fluctuate","波动"],["rise and fall","起起伏伏"],["vary between A and B","在 A 与 B 之间变动"]]},
+  {h:"峰值与谷值",items:[["peak at / reach a peak of","达到峰值"],["hit a record high","创历史新高"],["bottom out","触底"]]},
+  {h:"快慢两档",items:[["sharply / dramatically / rapidly","急剧地"],["markedly / significantly / substantially","显著地"],["steadily / gradually / slightly","稳步、逐渐、略微"],["modestly / slowly","小幅、缓慢"]]}
+ ]},
+ data:{label:"图表·数据句型",groups:[
+  {h:"图表类型（第一句就要用）",items:[["line chart","折线图"],["bar chart","柱状图"],["column chart","柱形图"],["pie chart","饼状图"],["table","表格"],["tree diagram","树状图"],["flow chart","流程图"],["scatter plot","散点图"],["stacked bar chart","堆叠柱状图"],["area chart","面积图"]]},
+  {h:"占比与排名",items:[["account for / make up / constitute","占（多大比例）"],["the proportion / percentage / share of","……的比例"],["rank first / top the list / be listed last","居首、垫底"],["respectively","分别"]]},
+  {h:"倍数与增量",items:[["X times that of","是……的 X 倍"],["twice as high as / double","是……的两倍"],["an increase of 16.6 percentage points","增长 16.6 个百分点"],["an increase of 20%","增长 20%"]]},
+  {h:"约数与区间",items:[["approximately / roughly / nearly","大约、接近"],["just over / just under","略高于、略低于"],["from A to B / during the period from A to B","从 A 到 B、在 A 至 B 期间"],["standing at / reaching","达到（某数值）"]]},
+  {h:"衔接",items:[["compared with / in contrast / by contrast","与……相比"],["whereas / while","然而、而"],["meanwhile / at the same time","同时"],["moreover / furthermore","此外、而且"]]}
+ ]},
+ six:{label:"六大方面表",intro:"讲义把每一类词分成四层：<b>核心</b>（一句话概括）→ <b>方式</b>（怎么做）→ <b>特征</b>（表现出来是什么）→ <b>目标</b>（为了什么）。<br>作用：第二段原因句的尾巴、第三段措施的落点，都从这里挑。四个层各取一个词，句子立刻有层次，也不会几个原因全堆在经济上。下面是讲义第 43 页「社会方面」原表。",groups:[
+  {h:"核心是发展",items:[["social progress / development / stability","社会进步 / 发展 / 稳定"],["sustained and healthy growth","持续健康发展"],["high-quality development","高质量发展"]]},
+  {h:"方式是经济",items:[["rapid economic growth","快速经济增长"],["economic prosperity","经济繁荣"],["disposable income","可支配收入"],["rural revitalization","农村振兴"],["employment promotion","促进就业"],["expand the market","开拓市场"],["promote consumption","促进消费"]]},
+  {h:"特征是服务",items:[["people's livelihood","民生"],["public services","公共服务"],["public health security","公共卫生安全"],["infrastructure development","基础设施建设"],["social security system","社保体系"],["elderly care services","养老服务（命中 26 考研英一）"],["basic medical insurance","基本医疗保险"],["bring convenience to people's daily lives","给人们日常生活带来便利"]]},
+  {h:"目标是和谐",items:[["social harmony","社会和谐"],["prosperity of the country","国家富强"],["happiness of the people","人民幸福"],["social cohesion","社会凝聚力"],["social justice","社会公正"],["common prosperity","共同富裕"],["education equity","教育公平"],["a sense of public morality","公德心"]]}
+ ]},
+ phrase:{label:"六大方面短语",groups:[
+  {h:"社会",items:[["social progress / development","社会进步、发展"],["social stability","社会稳定"],["high-quality development","高质量发展"],["sustained and healthy growth","持续健康发展"],["rapid economic growth","经济快速增长"],["rural revitalization","乡村振兴"],["expand employment","扩大就业"],["promote consumption","促进消费"],["people's livelihood","民生"],["public services","公共服务"],["public health","公共卫生"],["social security system","社会保障体系"],["infrastructure construction","基础设施建设"],["basic medical services","基本医疗服务"],["elderly care","养老（命中 26 英一）"],["social harmony","社会和谐"],["social justice","社会公平"],["social cohesion","社会凝聚力"],["common prosperity","共同富裕"],["education equality","教育公平"],["a sense of public morality","公德心"],["bring convenience to daily life","给日常生活带来便利"]]},
+  {h:"自然",items:[["sustainable development","可持续发展"],["green transition","绿色转型"],["conserve natural resources","保护自然资源"],["maintain ecological balance","维持生态平衡"],["environmental awareness","环保意识"],["carbon emission reduction","碳减排"],["green economy","绿色经济"],["green travel","绿色出行"],["waste sorting and recycling","垃圾分类与回收"],["prevent pollution","预防污染"],["beautiful natural environment","优美的自然环境"],["harmony between humanity and nature","人与自然和谐共生"],["livable environment","宜居环境"],["outdoor recreation","户外休闲"]]},
+  {h:"文化",items:[["cultural preservation","文化保护"],["digital protection of cultural heritage","文化遗产数字化保护"],["cultural exchange","文化交流"],["inherit and carry forward traditional culture","继承和发扬传统文化"],["people-to-people exchange","人文交流"],["short-video platforms","短视频平台"],["cultural exhibitions","文化展览"],["study and respect historical sites","学习、尊重历史古迹"],["diversity and inclusion","多元与包容"],["open and tolerant attitude","开放包容的态度"],["respect different customs","尊重不同风俗"],["cultural confidence","文化自信"],["cultural diversity","文化多样性"],["cultural soft power","文化软实力"],["cultural identity","文化认同"],["cultural prosperity","文化繁荣"]]},
+  {h:"个人",items:[["personal growth","个人成长"],["all-round development","全面发展"],["self-improvement","自我提升"],["healthy lifestyle","健康生活方式"],["physical and mental health","身心健康"],["quality of life","生活质量"],["psychological resilience","心理素质"],["work-life balance","工作与生活平衡"],["relieve stress","缓解压力"],["keep a positive mindset","保持积极心态"],["lifelong education","终身教育"],["hands-on ability","动手能力"],["observation","观察力"],["curiosity and exploration","好奇心与探索欲"],["broaden horizons","开阔视野"],["build confidence","建立自信"],["embrace challenges","迎接挑战"],["improve problem-solving ability","提高解决问题能力"],["critical thinking","批判性思维"],["family bonding","家庭纽带"],["parent-child interaction","亲子互动"],["emotional companionship","情感陪伴"],["sense of achievement","成就感"],["self-realization","自我实现"],["sense of happiness and fulfillment","幸福感与获得感"],["enrich spiritual life","丰富精神生活"],["enhance well-being","提升福祉"],["realize one's potential","实现潜能"]]},
+  {h:"交流",items:[["effective communication","有效沟通"],["facilitate communication","促进沟通"],["improve efficiency","提高效率"],["protect privacy","保护隐私"],["bridge the communication gap","弥合沟通鸿沟"],["strengthen interpersonal ties","加强人际联系"],["build bridges between","在……之间建立桥梁"],["shorten the distance","缩短距离"],["information sharing","信息共享"],["build consensus","建立共识"],["mutual understanding","相互理解"],["win-win cooperation","合作共赢"],["reduce misunderstanding and prejudice","减少误解与偏见"]]},
+  {h:"科技",items:[["technological innovation","科技创新"],["innovation-driven development","创新驱动发展"],["improve innovation capacity","提升创新能力"],["digital transformation","数字化转型"],["industrial upgrading","产业升级"],["new quality productive forces","新质生产力"],["energy transition","能源转型"],["optimize industrial structure","优化产业结构"],["artificial intelligence","人工智能"],["high-end manufacturing","高端制造"],["smart devices","智能设备"],["smart city construction","智慧城市建设"]]}
+ ]},
+ pic:{label:"图画·细节短语",groups:[
+  {h:"表情与神态",items:[["with a sweet smile on his face","脸上带着甜甜的笑"],["with a confident smile","带着自信的微笑"],["with a determined expression","表情坚定"],["with curiosity in his eyes","眼里带着好奇"],["with a worried look","面带忧虑"],["with tears in his eyes","眼里含着泪"],["with a sigh","叹了口气"]]},
+  {h:"形容词并置（as well as）",items:[["active as well as vigorous","活跃又有精力"],["lovely as well as cute","可爱"],["graceful as well as elegant","优雅"],["amiable as well as friendly","友好"],["confident as well as optimistic","自信又乐观"],["cruel as well as vicious","残忍又恶毒"],["passive as well as negative","消极又被动"],["ugly as well as disgusting","丑陋又恶心"]]},
+  {h:"动作与场景",items:[["stand / sit / stay","站、坐、停留"],["stare at / glance at","盯着、瞥一眼"],["be immersed in","沉浸在"],["in front of us","在我们面前"],["in the middle of the picture","在画面中央"],["on the playground / in the office","在操场上、在办公室"]]}
+ ]},
+ topic:{label:"高频话题词",groups:[
+  {h:"14 个常考话题（可直接填进蓝位）",items:TOPICS.map(o=>[o.t,o.cn])}
+ ]}
+};
+
+/* ================== 路由 ================== */
+const titles={home:"大作文工具",essays:"范文库",vocab:"词汇库",recite:"背诵清单"};
+function go(id){
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+  document.getElementById("s-"+id).classList.add("on");
+  document.getElementById("bar").classList.toggle("hide",id==="home");
+  document.getElementById("barTitle").textContent=titles[id];
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+
+/* ================== 范文渲染 ================== */
+const LABEL={chart:"图表类",pic:"图画类",text:"文字类"};
+let CAT="chart";
+function initEssays(){
+  const cats=document.getElementById("eCats");
+  cats.innerHTML=Object.keys(ESSAYS).map(k=>
+    `<button onclick="pickCat('${k}',this)">${LABEL[k]} ${ESSAYS[k].length}</button>`).join("");
+  pickCat("chart",cats.querySelector("button"));
+}
+function pickCat(k,btn){
+  CAT=k;
+  document.querySelectorAll("#eCats button").forEach(b=>b.classList.remove("on"));
+  btn.classList.add("on");
+  const list=document.getElementById("eList");
+  list.innerHTML=ESSAYS[k].map((e,i)=>
+    `<button onclick="pickEssay(${i},this)">${e.tab}</button>`).join("");
+  pickEssay(0,list.querySelector("button"));
+}
+function pickEssay(i,btn){
+  document.querySelectorAll("#eList button").forEach(b=>b.classList.remove("on"));
+  if(btn) btn.classList.add("on");
+  const e=ESSAYS[CAT][i];
+  let k=-1;
+  const body=e.stages.map(g=>
+    `<div class="stage">${g.t}</div>`+
+    g.rows.map((r,ri)=>{
+      k++;
+      const extra=(ALT[e.id]&&ALT[e.id][k])||[];
+      const items=[{s:r.s,zh:r.zh,n:r.n}].concat(extra.map(x=>({s:sen(x.p),zh:x.zh,n:x.n})));
+      return `<div class="row${ri===0?" first":""}">
+        <p class="zh">${items[0].zh||""}</p>`+
+        items.map((o,oi)=>`<div class="altw"${oi?" hidden":""} data-zh="${(o.zh||"").replace(/"/g,"&quot;")}">
+          <p class="en">${oi===0?`<span class="num">${String(k+1).padStart(2,"0")}</span>`:""}${o.s.h}</p>
+          <p class="nt">${o.n||""}</p>
+        </div>`).join("")+
+        (items.length>1?`<button class="altbtn" onclick="cycleAlt(this,${items.length})">换一种 <b>1/${items.length}</b></button>`:"")+
+        `</div>`;
+    }).join("")).join("");
+  document.getElementById("essayHost").innerHTML=
+    `<div class="note-top">${e.head}</div><div class="essay">${body}<p class="wc">${e.wc}</p></div>`;
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function cycleAlt(btn,n){
+  const row=btn.closest(".row");
+  const items=[...row.querySelectorAll(".altw")];
+  const cur=items.findIndex(x=>!x.hidden);
+  items[cur].hidden=true;
+  const nx=(cur+1)%n;
+  items[nx].hidden=false;
+  const zh=row.querySelector(".zh");
+  if(zh){ zh.textContent=items[nx].dataset.zh||""; zh.classList.remove("show"); }
+  btn.innerHTML="换一种 <b>"+(nx+1)+"/"+n+"</b>";
+}
+document.addEventListener("click",function(ev){
+  const f=ev.target.closest(".f");
+  if(!f) return;
+  const row=f.closest(".row");
+  if(!row) return;
+  const zh=row.querySelector(".zh");
+  if(zh) zh.classList.toggle("show");
+});
+
+/* ================== 词汇渲染 ================== */
+function renderVocab(){
+  const chips=document.getElementById("vChips");
+  chips.innerHTML=Object.entries(V).map(([id,g],i)=>
+    `<button class="${i===0?"on":""}" data-id="${id}" onclick="vTab('${id}',this)">${g.label}</button>`).join("");
+  document.getElementById("vocabBody").innerHTML=Object.entries(V).map(([id,g],i)=>
+    `<section class="vgroup${i===0?" on":""}" id="v-${id}">`+
+    (g.intro?`<div class="note-top">${g.intro}</div>`:"")+
+    g.groups.map(gr=>`<h4>${gr.h}</h4><ul class="vlist">`+
+      gr.items.map(([en,cn])=>`<li onclick="this.classList.toggle('open')"><b>${en}</b><i>${cn}</i></li>`).join("")+
+    `</ul>`).join("")+`</section>`).join("");
+}
+function vTab(id,btn){
+  document.querySelectorAll("#vChips button").forEach(b=>b.classList.remove("on"));
+  btn.classList.add("on");
+  document.querySelectorAll(".vgroup").forEach(s=>s.classList.remove("on"));
+  document.getElementById("v-"+id).classList.add("on");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function toggleBlur(){
+  document.body.classList.toggle("blur");
+  const b=document.getElementById("blurBtn");
+  b.classList.toggle("on",document.body.classList.contains("blur"));
+  b.textContent=document.body.classList.contains("blur")?"正在遮盖 · 点词揭晓":"遮盖英文自测";
+  if(!document.body.classList.contains("blur")) document.querySelectorAll(".vlist li.open").forEach(l=>l.classList.remove("open"));
+}
+
+/* ================== 背诵清单 ================== */
+const RECITE=[
+ {stage:"第一段 · 图表作文",rows:[
+  {pos:"第 1 句",opts:[
+   {en:"The chart above illustrates the changes in … from … to …, during which it rose steadily.",use:"总体描述：图类型 + 主题 + 时间段 + 一句趋势"},
+   {en:"The chart above shows the distribution of …, with … accounting for the largest share.",use:"静态图专用：没有年份趋势时用这一句"},
+   {en:"As is shown in the table, … rose steadily from … to ….",use:"表格图的总体描述"}]},
+  {pos:"第 2 句",opts:[
+   {en:"Specifically, … climbed markedly from … to ….",use:"公式1：一个数据 + 副词 + 动词"},
+   {en:"To be specific, … increased by … percentage points, from … to ….",use:"公式2：写增量，注意带单位"},
+   {en:"Specifically, … was twice that in ….",use:"公式3：写倍数，静态对比用"}]},
+  {pos:"第 3 句（收尾）",opts:[
+   {en:"It is apparent from the statistics that … has been developing rapidly in recent years.",use:"把数据翻译成社会现象，第二段才接得上"},
+   {en:"The figures indicate that an increasing number of people tend to …. ",use:"同一个位置，换一种说法"}]}
+ ]},
+ {stage:"第一段 · 图画作文",rows:[
+  {pos:"第 1 句",opts:[
+   {en:"As is symbolically depicted in the picture above, in front of us sits …, with …, doing ….",use:"描述画面：环境 + 动作 + 主体 + 细节"},
+   {en:"As is vividly depicted in the picture above, … is doing …, with … on his face.",use:"换语序：主体在前、细节在后"}]},
+  {pos:"对话型 / 两幅图",opts:[
+   {en:"One argues that …, while the other maintains that ….",use:"对话型：转述两人观点，别抄引号里的原话"},
+   {en:"The two cartoons above provide us with a thought-provoking scene: …, while ….",use:"两幅图：一句话串起左右，两边句长接近"}]},
+  {pos:"第一段最后一句",opts:[
+   {en:"Simple as the drawing is, it conveys a truth that … deserves the highest level of attention and consideration.",use:"点出中心思想，决定你会不会跑题"},
+   {en:"The picture is simple, yet it conveys a profound truth that … deserves our greatest attention.",use:"更直白的写法，字数也少几个"}]}
+ ]},
+ {stage:"第一段 · 文字作文",rows:[
+  {pos:"第 1 句",opts:[
+   {en:"With the rapid advancement of society and technology, … has become a topic of widespread concern. Recent studies have found that ….",use:"改写材料：万能起手 + 换个说法复述观点"}]},
+  {pos:"第一段最后一句",opts:[
+   {en:"I fully agree with the author's view point.",use:"表态：完全同意"},
+   {en:"While I agree with the author, I also believe that ….",use:"表态：部分同意"},
+   {en:"I cannot agree more with the author's view point.",use:"表态：强烈同意（同义替换）"}]}
+ ]},
+ {stage:"第二段 · 三种题型通用",rows:[
+  {pos:"第 1 句",opts:[
+   {en:"Three key reasons, from my perspective, account for this phenomenon.",use:"过渡句，宣布下面开始分三点"},
+   {en:"In my view, the causes of this trend can be summarized as three main aspects.",use:"同一个位置，换一种说法"}]},
+  {pos:"原因句 · 一",opts:[
+   {en:"Definitely no one can deny the fact that … plays a crucial role in shaping ….",use:"主语从句：讲道理，说某方面很重要"},
+   {en:"Moreover, not only does …, but it also enables them to …. ",use:"倒装：并列两个好处，最容易拿分"}]},
+  {pos:"原因句 · 二",opts:[
+   {en:"For instance, …, which has helped …. ",use:"举例：写身边人，which 后面必须写好处"}]},
+  {pos:"原因句 · 三",opts:[
+   {en:"Last but not least, if we ignored the importance of …, our society would be confronted with an unpromising and fruitless future.",use:"虚拟语气反面假设，给全文抬高度"},
+   {en:"Last but not least, … has made it easier for ordinary people to …. ",use:"写正面原因，字数紧时用"}]}
+ ]},
+ {stage:"第三段 · 总结 + 措施 + 收尾",rows:[
+  {pos:"第 1 句",opts:[
+   {en:"In conclusion, it is not difficult to draw the conclusion that enough attention must be paid to … by ourselves and our community.",use:"总结公式1：be paid to 后面只能跟名词"},
+   {en:"We should bear in mind that … is of great importance to both … and ….",use:"总结公式2：两个层面一起说"},
+   {en:"We are faced with the undeniable fact that … has become an inseparable part of our daily life.",use:"公式4：语气最重"}]},
+  {pos:"第 2 句",opts:[
+   {en:"For one thing, it is imperative for the authorities to …. For another, … ought to / should …. ",use:"措施：政府一条 + 另一方一条，只写两条"},
+   {en:"It is high time that we took effective measures to …. ",use:"只有一句位置的应急措施"}]},
+  {pos:"最后一句",opts:[
+   {en:"Only through the joint efforts of all people can we effectively … and embrace a brighter and more promising future.",use:"畅想：Only 开头必须倒装"},
+   {en:"Taking into account all the factors discussed above, we may reasonably conclude that … will continue to …. ",use:"图表专用：趋势预测"},
+   {en:"With the joint efforts of the whole society, … is bound to embrace a brighter future.",use:"更短的收尾"}]}
+ ]}
+];
+
+/* ================== 背诵渲染 ================== */
+function renderRecite(){
+  let n=0;
+  document.getElementById("reciteBody").innerHTML = RECITE.map(g=>
+    `<div class="stage">${g.stage}</div><div class="essay" style="margin:4px 0 18px">`+
+    g.rows.map((r,i)=>{
+      n++;
+      return `<div class="row${i===0?" first":""}">`+
+        r.opts.map((o,oi)=>`<div class="altw"${oi?" hidden":""}>
+          <p class="en">${oi===0?`<span class="num">${String(n).padStart(2,"0")}</span>`:""}${o.en}</p>
+          <p class="nt"><b>${r.pos}</b>　${o.use}</p>
+        </div>`).join("")+
+        (r.opts.length>1?`<button class="altbtn" onclick="cycleAlt(this,${r.opts.length})">换一种 <b>1/${r.opts.length}</b></button>`:"")+
+        `</div>`;
+    }).join("")+
+    `</div>`).join("");
+}
+
+/* ================== 初始化 ================== */
+initEssays();
+renderVocab();
+renderRecite();
+</script>
+</body>
+</html>

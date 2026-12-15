@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>考研英语一 · 小作文工具</title>
+<style>
+:root{
+  --paper:#f2f0ea;
+  --card:#fffdf9;
+  --ink:#16211c;
+  --ink2:#4d564f;
+  --ink3:#8a8f88;
+  --rule:#e0dcd1;
+  --red:#b03a2e;
+  --red-w:#fbeee9;
+  --blue:#1f6389;
+  --blue-w:#e8f1f7;
+  --serif:Georgia,"Iowan Old Style","Songti SC","Source Han Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%;
+  padding-bottom:34px;
+}
+/* ---------- top bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;
+  padding:11px 14px;background:rgba(242,240,234,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.bar.hide{display:none}
+.back{
+  border:1px solid var(--rule);background:var(--card);color:var(--ink);
+  font-size:13px;padding:5px 11px 5px 9px;border-radius:20px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;font-family:var(--sans);
+}
+.back:active{background:#efece4}
+.bar-title{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--ink2)}
+/* ---------- layout ---------- */
+main{max-width:820px;margin:0 auto;padding:18px 15px 40px}
+.screen{display:none;animation:fade .22s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen{animation:none}}
+/* ---------- home ---------- */
+.hero{padding:14px 2px 20px}
+.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--ink3);text-transform:uppercase;margin:0 0 10px}
+h1{font-family:var(--serif);font-size:30px;line-height:1.22;font-weight:700;letter-spacing:-.012em;margin:0 0 10px;text-wrap:balance}
+.hero p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.7}
+.cards{display:grid;gap:11px;margin-top:6px}
+.card{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:15px 15px 15px 0;cursor:pointer;font-family:var(--sans);
+  transition:transform .14s ease,box-shadow .14s ease;
+  box-shadow:0 1px 0 rgba(22,33,28,.03);
+}
+.card:active{transform:scale(.987)}
+.card .stripe{width:4px;align-self:stretch;border-radius:0 3px 3px 0;margin-left:0}
+.card:nth-child(1) .stripe{background:var(--red)}
+.card:nth-child(2) .stripe{background:var(--blue)}
+.card:nth-child(3) .stripe{background:#7d6a3f}
+.card:nth-child(4) .stripe{background:#4c6b53}
+.card .body{flex:1;padding-left:14px;min-width:0}
+.card h2{font-family:var(--serif);font-size:17.5px;font-weight:600;margin:0 0 3px;letter-spacing:.005em;color:var(--ink)}
+.card p{margin:0;font-size:12.5px;color:var(--ink3);line-height:1.55}
+.card .arrow{color:#c3bdb0;font-size:17px;padding-right:2px}
+.legend{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px;font-size:12.5px;color:var(--ink2);line-height:1.9}
+.legend b.f{color:var(--red);background:var(--red-w);border-radius:3px;padding:0 4px}
+.legend b.t{color:var(--blue);background:var(--blue-w);border-radius:3px;padding:0 4px}
+/* ---------- shared text tokens ---------- */
+.f{color:var(--red);background:var(--red-w);border-radius:3px;padding:0 1px}
+.t{color:var(--blue);background:var(--blue-w);border-bottom:1px dashed var(--blue);border-radius:3px;padding:0 2px}
+
+.zh{display:none;color:#5a5346;background:#f8f4e9;border-left:3px solid #ded3b8;padding:7px 10px;font-size:13px;line-height:1.7;margin:0 0 8px;border-radius:0 6px 6px 0}
+.zh.show{display:block}
+.altbtn{margin-top:7px;font-size:12px;padding:3px 11px;border-radius:14px;border:1px solid var(--rule);background:#faf8f3;color:var(--ink2);cursor:pointer;font-family:var(--sans)}
+.altbtn b{color:var(--blue);font-weight:600}
+.f{cursor:pointer}
+.altw[hidden]{display:none}
+
+/* ---------- essays ---------- */
+.tabs{display:flex;gap:8px;margin:4px 0 14px}
+.tab{
+  flex:1;padding:9px 6px;border-radius:10px;border:1px solid var(--rule);
+  background:var(--card);font-size:13px;color:var(--ink2);cursor:pointer;font-family:var(--sans);
+  font-weight:500;
+}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.note-top{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--blue);border-radius:9px;padding:10px 13px;font-size:13px;color:var(--ink2);line-height:1.75;margin-bottom:14px}
+.note-top b{color:var(--blue)}
+.essay{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:4px 15px 12px}
+.stage{font-size:11.5px;letter-spacing:.06em;color:#fff;background:#7e857e;border-radius:4px;padding:2px 9px;display:inline-block;margin:18px 0 3px}
+.row{padding:10px 0;border-top:1px dashed #eee9dd}
+.row.first{border-top:0}
+.en{font-family:var(--serif);font-size:16.5px;line-height:1.85;margin:0}
+.en .num{color:#c5bcab;font-size:11.5px;margin-right:5px;font-family:var(--sans);vertical-align:1px}
+.nt{color:var(--ink3);font-size:12.5px;line-height:1.7;margin:6px 0 0;padding-left:9px;border-left:2px solid #e6e0d2}
+.nt b{color:var(--ink2)}
+.wc{font-size:12px;color:var(--ink3);margin:14px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+@media(min-width:860px){
+  .altw{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}
+  .nt{margin-top:3px}
+}
+/* ---------- vocab ---------- */
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin:2px 0 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{
+  flex:0 0 auto;padding:7px 13px;border-radius:20px;border:1px solid var(--rule);background:var(--card);
+  font-size:13px;color:var(--ink2);cursor:pointer;font-family:var(--sans);white-space:nowrap
+}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vgroup{display:none}
+.vgroup.on{display:block}
+.vgroup h3{font-family:var(--serif);font-size:16px;margin:16px 0 8px;color:var(--ink)}
+.vgroup h4{font-size:12px;letter-spacing:.14em;color:var(--ink3);margin:18px 0 7px;font-weight:600}
+.vlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.vlist li{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:9px 13px;border-top:1px solid #f0ecdf;font-size:14px;cursor:pointer
+}
+.vlist li:first-child{border-top:0}
+.vlist b{font-family:var(--serif);font-weight:400;font-size:14.5px;color:var(--ink);transition:filter .16s}
+.vlist i{font-style:normal;font-size:12.5px;color:var(--ink3);flex:0 0 auto;text-align:right;max-width:45%}
+body.blur .vlist b{filter:blur(5px)}
+body.blur .vlist li.open b{filter:none}
+.vtools{display:flex;gap:8px;margin-bottom:10px}
+.vtools button{flex:1;padding:9px;border-radius:9px;border:1px solid var(--rule);background:var(--card);font-size:13px;color:var(--ink2);cursor:pointer;font-family:var(--sans)}
+.vtools button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+/* ---------- recite ---------- */
+ol.clist{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px 14px 36px;margin:0;font-size:15px}
+ol.clist li{margin:9px 0;font-family:var(--serif);line-height:1.75}
+ol.clist li span{display:block;font-family:var(--sans);font-size:12px;color:var(--ink3);margin-top:2px}
+.steps{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:13px 16px;font-size:14px;line-height:1.8}
+.steps p{margin:9px 0}
+.mini{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;background:#f0ece2;color:#7a7369;margin-right:7px;vertical-align:1px;font-weight:600}
+.mini.core{background:var(--red-w);color:var(--red)}
+.steps .k{color:var(--blue);font-weight:600}
+h2.sec{font-family:var(--serif);font-size:18px;margin:26px 0 10px;letter-spacing:.005em}
+footer{margin:34px 0 0;text-align:center;font-size:11.5px;color:#a9a297;line-height:1.9}
+@media print{
+  .bar,.chips,.vtools,.tabs,.btn,.filebtn{display:none!important}
+  body{background:#fff}
+  .screen{display:block!important}
+  .card{break-inside:avoid}
+}
+
+/* ---------- 小作文专用 ---------- */
+.fmt{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 15px;margin:10px 0 20px}
+.fmt .ln{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:6px 0;font-family:var(--serif);font-size:14.5px;border-bottom:1px dotted #ece6d8;color:var(--ink)}
+.fmt .ln:last-child{border-bottom:0}
+.fmt .ln em{font-family:var(--sans);font-style:normal;font-size:11.5px;color:var(--ink3);flex:0 0 auto;max-width:50%;text-align:right;line-height:1.5}
+.fmt .c{justify-content:center}
+.fmt .c em{display:none}
+.fmt .r{justify-content:flex-end}
+.fmt .r em{margin-right:10px}
+h2.sec2{font-family:var(--serif);font-size:16.5px;margin:26px 0 8px;letter-spacing:.005em}
+</style>
+</head>
+<body>
+<div class="bar hide" id="bar">
+  <button class="back" onclick="go('home')">‹ 返回</button>
+  <span class="bar-title" id="barTitle">小作文工具</span>
+</div>
+
+<main>
+
+<!-- HOME -->
+<section class="screen on" id="s-home">
+  <div class="hero">
+    <p class="eyebrow">英语一 · 小作文</p>
+    <h1>三段一百词，<br>写清一件事。</h1>
+    <p>书信、通知、纪要其实是同一套：<b>提要 → 分点 → 收尾</b>。变的只有格式和第一段。</p>
+  </div>
+  <div class="cards">
+    <button class="card" onclick="go('essays')">
+      <span class="stripe"></span>
+      <div class="body"><h2>范文库</h2><p>10 篇：书信 8 · 通知 1 · 纪要 1，含格式行</p></div>
+      <span class="arrow">›</span>
+    </button>
+    <button class="card" onclick="go('phrases')">
+      <span class="stripe"></span>
+      <div class="body"><h2>句型库</h2><p>按段落分好，可遮盖自测</p></div>
+      <span class="arrow">›</span>
+    </button>
+    <button class="card" onclick="go('format')">
+      <span class="stripe"></span>
+      <div class="body"><h2>格式卡</h2><p>书信 / 通知 / 纪要 的版面位置</p></div>
+      <span class="arrow">›</span>
+    </button>
+    <button class="card" onclick="go('check')">
+      <span class="stripe"></span>
+      <div class="body"><h2>检查清单</h2><p>7 个一写就错的地方 + 时间分配</p></div>
+      <span class="arrow">›</span>
+    </button>
+  </div>
+  <div class="legend">
+    <b class="f">红色底</b>　一字不改，考场默写<br>
+    <b class="t">蓝色底</b>　按题目替换的词<br>
+    灰色旁批　为什么这样写，看懂即可
+  </div>
+</section>
+
+<!-- ESSAYS -->
+<section class="screen" id="s-essays">
+  <p class="hint" style="margin:2px 0 10px">点<b style="color:var(--red)">红色句子</b>可看中文翻译；带「换一种」按钮的句子能切换写法。</p>
+  <div class="chips" id="eCats"></div>
+  <div class="chips" id="eList"></div>
+  <div id="essayHost"></div>
+</section>
+
+<!-- PHRASES -->
+<section class="screen" id="s-phrases">
+  <div class="chips" id="vChips"></div>
+  <div class="vtools">
+    <button id="blurBtn" onclick="toggleBlur()">遮盖英文自测</button>
+  </div>
+  <div id="vocabBody"></div>
+  <p class="hint">点任意一行可以单独揭开；再点「遮盖」按钮关闭自测。</p>
+</section>
+
+<!-- FORMAT -->
+<section class="screen" id="s-format">
+  <h2 class="sec2">书信</h2>
+  <div class="fmt">
+    <div class="ln"><span>Dear Professor Smith,</span><em>称呼：顶格，后面用逗号</em></div>
+    <div class="ln"><span>I am writing to …</span><em>第一段：背景提要 + 来信意图</em></div>
+    <div class="ln"><span>To begin with, … What is more, …</span><em>第二段：过渡句 + 2~3 点内容</em></div>
+    <div class="ln"><span>I am looking forward to your reply.</span><em>第三段：表达情感 + 期待回信</em></div>
+    <div class="ln r"><span>Yours sincerely,</span><em>落款：右下角</em></div>
+    <div class="ln r"><span>Li Ming</span><em>署名：题干给谁写谁</em></div>
+  </div>
+
+  <h2 class="sec2">通知（notice）</h2>
+  <div class="fmt">
+    <div class="ln c"><span>Notice</span><em>标题</em></div>
+    <div class="ln c"><span>December 20, 2025</span><em>日期：标题下面，通知必须有</em></div>
+    <div class="ln"><span>It is a pleasure to inform everyone that …</span><em>第一段：活动概况 + 通知目的</em></div>
+    <div class="ln"><span>The contest is scheduled to be held on …</span><em>第二段：时间 + 地点 + 对象 + 内容</em></div>
+    <div class="ln"><span>Please sign up by sending an email to …</span><em>第三段：欢迎参加 + 报名方式</em></div>
+    <div class="ln r"><span>The Student Union</span><em>落款：右下角，写组织名</em></div>
+  </div>
+
+  <h2 class="sec2">纪要（minutes）</h2>
+  <div class="fmt">
+    <div class="ln c"><span>Minutes of Meeting</span><em>标题</em></div>
+    <div class="ln"><span>Time: From 10:00 a.m. to 11:30 a.m., …</span><em>表头四行，缺一不可</em></div>
+    <div class="ln"><span>Place: Room 111, Conference Building</span><em>地点</em></div>
+    <div class="ln"><span>Topic: Preparations for …</span><em>主题，从题干抄</em></div>
+    <div class="ln"><span>Attendees: All members of …</span><em>参会人</em></div>
+    <div class="ln"><span>The meeting commenced with …</span><em>第一段：导入 + 会议目的</em></div>
+    <div class="ln"><span>It was decided that …</span><em>第二段：发言 + 决定（核心）</em></div>
+    <div class="ln"><span>The meeting concluded with a vote of thanks.</span><em>第三段：致谢 + 下次会议</em></div>
+    <div class="ln r"><span>Li Ming</span><em>署名</em></div>
+  </div>
+  <p class="hint">三种格式共用同一套正文：第一段提要，第二段分点，第三段收尾。纪要只是把表头补上。</p>
+</section>
+
+<!-- CHECK -->
+<section class="screen" id="s-check">
+  <h2 class="sec2">一写就错的 7 个地方</h2>
+  <div class="steps" id="checkList"></div>
+  <h2 class="sec2">时间分配</h2>
+  <div class="steps">
+    <p><span class="k">审题 1 分钟</span>　圈出三样东西：谁写给谁、要写什么类型、题目给了哪些信息。</p>
+    <p><span class="k">写 12 分钟</span>　先把三段的骨架句默下来，再往中间填题目信息。</p>
+    <p><span class="k">检查 2 分钟</span>　称呼、落款、署名、字数、有没有写题目没给的信息。</p>
+  </div>
+  <footer>骨架默写 · 信息填空 · 格式别丢</footer>
+</section>
+
+</main>
+
+<script>
+/* ================== 数据：范文 ================== */
+const F=t=>["f",t], T=t=>["t",t];
+function sen(parts){
+  const h=parts.map(p=>`<span class="${p[0]}">${p[1]}</span>`).join("");
+  const p=parts.map(p=>p[1]).join("");
+  return {h,p};
+}
+
+/* ================== 可替换写法 ================== */
+const ALT={
+ l1:{1:[{p:[["f","Thanks for your email. I am so glad to hear that "],["t","you are interested in the project"],["f","."]],zh:"谢谢你的来信。很高兴得知你对这个项目感兴趣。",n:"另一种背景提要：先谢信、再说高兴，比 delighted to receive 更口语。"}],
+  2:[{p:[["f","I am writing to "],["t","share with you some details about the project"],["f","."]],zh:"我写信是想和你分享这个项目的一些细节。",n:"同一个位置，把「回答问题」换成「介绍细节」。"}],
+  6:[{p:[["f","I hope the information above will be of some help to you."]],zh:"希望以上信息对你有所帮助。",n:"同义替换。"}],
+  7:[{p:[["f","I am looking forward to hearing from you soon."]],zh:"期待很快收到你的来信。",n:"同义替换。"}]},
+ l2:{1:[{p:[["f","I am writing to invite you to organize "],["t","the International Innovation Contest"],["f"," at our university."]],zh:"我写信邀请您来我校组织国际创新大赛。",n:"省掉自我介绍，字数紧时用。"}],
+  5:[{p:[["f","I would be grateful if you could accept our invitation."]],zh:"如果您能接受邀请，我将不胜感激。",n:"比 appreciate 那句更短。"}],
+  6:[{p:[["f","We are looking forward to your presence at the contest."]],zh:"期待您莅临比赛现场。",n:"presence 比 seeing you 更正式。"}]},
+ l3:{1:[{p:[["f","I am writing to offer some suggestions on "],["t","how to improve the library service"],["f","."]],zh:"我写信就如何改进图书馆服务提一些建议。",n:"把 on 后面换成 how to…，更具体。"}],
+  5:[{p:[["f","Thank you for your consideration, and I hope my suggestions will be of some value."]],zh:"感谢您的考虑，希望我的建议能有些价值。",n:"同义替换。"}]},
+ l4:{1:[{p:[["f","I am writing to recommend a book that I believe you will enjoy — "],["t","The Old Man and the Sea"],["f","."]],zh:"我写信推荐一本我相信你会喜欢的书——《老人与海》。",n:"加一句 I believe you will enjoy，态度更明确。"}],
+  5:[{p:[["f","I would appreciate it if you could take my recommendation into consideration."]],zh:"如果您能考虑我的推荐，我将不胜感激。",n:"同义替换。"}]},
+ l5:{1:[{p:[["f","I am writing to apologize for "],["t","my absence from the meeting held yesterday"],["f","."]],zh:"我写信为昨天缺席会议道歉。",n:"比 express my sincere apology 短，也不失礼。"}],
+  3:[{p:[["f","To make up for it, I have "],["t","asked my classmate to take notes"],["f",", and I will "],["t","go over all the materials carefully"],["f","."]],zh:"为了弥补，我已请同学记笔记，并会认真复习所有材料。",n:"补救措施的另一种说法。"}]},
+ l6:{1:[{p:[["f","I am writing to "],["t","complain about the noise from the construction site near our dormitory"],["f","."]],zh:"我写信投诉宿舍附近工地的噪音。",n:"complain about 比 make a complaint about 更简洁。"}],
+  5:[{p:[["f","I would appreciate it if you could "],["t","look into this matter and give us a reply as soon as possible"],["f","."]],zh:"如果您能尽快处理此事并给我们答复，我将不胜感激。",n:"把「处理」和「回复」都说全。"}]},
+ l7:{1:[{p:[["f","I am writing to apply for "],["t","the position of volunteer for the International Conference"],["f"," next month."]],zh:"我写信申请下个月国际会议的志愿者岗位。",n:"用 position of 更正式。"}],
+  2:[{p:[["f","To begin with, I have "],["t","a good command of English"],["f",", which enables me to "],["t","communicate with foreign guests freely"],["f","."]],zh:"首先，我英语能力良好，能与外国嘉宾自由交流。",n:"删掉 spoken and written，字数紧时用。"}]},
+ l8:{1:[{p:[["f","I am writing to inquire about "],["t","the Summer Language Program"],["f"," offered by your university."]],zh:"我写信咨询贵校的暑期语言项目。",n:"省掉身份半句，字数紧时用。"}],
+  5:[{p:[["f","Thank you for your time, and "],["t","your prompt reply will be highly appreciated"],["f","."]],zh:"感谢您的时间，如能及时回复将非常感谢。",n:"同义替换。"}]},
+ n1:{2:[{p:[["f","We are pleased to announce that "],["t","a singing contest"],["f"," will be held in our university."]],zh:"我们很高兴宣布，我校将举办一场歌唱比赛。",n:"比 It is a pleasure to inform 更直接。"}],
+  8:[{p:[["f","Please sign up "],["t","at the Student Union office before December 25th"],["f","."]],zh:"请在12月25日前到学生会办公室报名。",n:"没有邮箱时，把报名地点写清楚即可。"}]},
+ m1:{5:[{p:[["f","The meeting began with a brief introduction to the purpose of the meeting by the chairman."]],zh:"会议以主席对会议目的的简要介绍开始。",n:"句式换了，信息一样。"}],
+  9:[{p:[["f","Finally, the meeting ended with a vote of thanks to all participants."]],zh:"最后，会议在向所有参会者致谢中结束。",n:"同义替换。"}]}
+};
+
+
+const ESSAYS={
+letter:[
+{id:"l1",tab:"答复信",wc:"全篇 89 词（含称呼与落款）。答复信 = 把对方问的问题一条条答掉，别自己另起话题。",
+ head:"<b>题型</b>：书信 · 被动回信（对方先来信，你答复）<br><b>情境</b>：2019 英语一 · 朋友来信询问「帮扶乡村小学」项目，问怎么参与",
+ stages:[
+ {t:"第一段 · 背景提要 + 来信意图",rows:[
+  {s:sen([F("Dear Bob,")]),zh:"尊敬的鲍勃：",n:"称呼顶格，后面逗号。知道名字就用 Dear + 名，不用姓。"},
+  {s:sen([F("I was delighted to receive your letter about the "),T("Aiding Rural Primary Schools"),F(" project.")]),zh:"很高兴收到你关于「帮扶乡村小学」项目的来信。",
+   n:"背景提要：先说情绪、再说收到什么信，把题干场景复述一遍。这句是「我在回应你」的证明。"},
+  {s:sen([F("I am writing to "),T("answer your questions in detail"),F(".")]),zh:"我写这封信是想详细回答你的问题。",
+   n:"来信意图：一句话讲清这封信要干什么。后面所有内容都必须围绕它。"}
+ ]},
+ {t:"第二段 · 过渡 + 分点回答",rows:[
+  {s:sen([F("First and foremost, the project is intended to "),T("provide a platform for those who want to spread love"),F(".")]),zh:"首先，这个项目旨在为那些想传递爱心的人提供一个平台。",
+   n:"过渡 + 第一点。be intended to… 是说明「目的是」的万能句，通知、建议信也能用。"},
+  {s:sen([F("What is more, volunteers mainly "),T("teach English in rural primary schools"),F(".")]),zh:"此外，志愿者主要在乡村小学教英语。",
+   n:"第二点用 What is more 递进。一句话一个信息，不要堆两个。"},
+  {s:sen([F("As a volunteer, you will "),T("help the children with their spoken English"),F(", which will "),T("benefit them significantly"),F(".")]),zh:"作为志愿者，你将帮助孩子们练习英语口语，这会让他们受益匪浅。",
+   n:"第三点落到「你能做什么」，which 引一句好处收尾。对方是来问「我能干嘛」，这句最关键。"}
+ ]},
+ {t:"第三段 · 情感 + 期待回信 + 落款",rows:[
+  {s:sen([F("I hope the information above is helpful.")]),zh:"希望以上信息对你有帮助。",n:"第三段第一句：表示态度（希望有用），比直接说 bye 得体。"},
+  {s:sen([F("I am looking forward to your reply.")]),zh:"期待你的回复。",n:"期待回信，固定句，任何书信都能放这里。"},
+  {s:sen([F("Yours sincerely,")]),zh:"你真诚的，",n:"落款右下。知道对方姓名用 Yours sincerely；只写 Dear Sir or Madam 时用 Yours faithfully。"},
+  {s:sen([F("Li Ming")]),zh:"李明",n:"署名：题干给谁写谁，没给就 Li Ming。绝不写地址、不写日期（书信不写日期）。"}
+ ]}
+]},
+
+{id:"l2",tab:"邀请信",wc:"全篇 103 词。邀请信要回答对方一个问题：我为什么要来。",
+ head:"<b>题型</b>：书信 · 主动写信（你发起）<br><b>情境</b>：2022 英语一 · 作为艺术系学生，写信邀请英国大学教授来组织国际创新大赛",
+ stages:[
+ {t:"第一段 · 自我介绍 + 写信意图",rows:[
+  {s:sen([F("Dear Professor Smith,")]),zh:"尊敬的史密斯教授：",n:"知道对方是教授，用 Dear Professor + 姓。"},
+  {s:sen([F("As a student in the "),T("Art Department"),F(", I am writing to "),T("invite you to organize the International Innovation Contest"),F(" to be held at our university.")]),zh:"作为艺术系的一名学生，我写信邀请您来组织将在我校举办的国际创新大赛。",
+   n:"公务信函：对方不认识你，所以第一句先自我介绍身份。to be held at… 是后置定语，一句话交代两件事。"}
+ ]},
+ {t:"第二段 · 时间地点 + 内容 + 奖励",rows:[
+  {s:sen([F("The contest will be held "),T("on the playground at 3:00 p.m. on Sunday, December 31st"),F(".")]),zh:"比赛将于12月31日（周日）下午3点在操场举行。",
+   n:"活动三要素：地点 + 具体时间 + 事件，缺一个都算信息不全。顺序先地点再时间，读着更顺。"},
+  {s:sen([F("Moreover, a series of competitions will be held, such as "),T("robot competitions and paper airplane competitions"),F(", which will "),T("stimulate students' enthusiasm for innovation"),F(".")]),zh:"此外，还将举办一系列比赛，如机器人比赛和纸飞机比赛，这会激发学生的创新热情。",
+   n:"内容/环节：such as 举例，which 引一句作用。举例两三个就够，别罗列。"},
+  {s:sen([F("Finally, the experience will be memorable and "),T("the prize will be valuable"),F(".")]),zh:"最后，这段经历将令人难忘，我们的奖品也很有价值。",
+   n:"最后一句讲奖励——这正是回答「对方为什么要来」。"}
+ ]},
+ {t:"第三段 · 期待 + 落款",rows:[
+  {s:sen([F("We would appreciate it very much if you could accept our invitation.")]),zh:"如果您能接受我们的邀请，我们将不胜感激。",
+   n:"邀请的礼貌收尾，比 please come 得体得多。"},
+  {s:sen([F("We look forward to seeing you at the contest.")]),zh:"我们期待在比赛中见到您。",
+   n:"期待句换成 seeing you，比 reply 更贴邀请场景。"},
+  {s:sen([F("Yours sincerely,")]),zh:"你真诚的，",n:"落款右下。"},
+  {s:sen([F("Li Ming")]),zh:"李明",n:"署名。题干若给了名字（如 Zhang Wei），必须用题干的。"}
+ ]}
+]},
+
+{id:"l3",tab:"建议信",wc:"全篇 97 词。建议信的分在「建议具体」，不在句子漂亮。",
+ head:"<b>题型</b>：书信 · 提建议（写给机构或个人）<br><b>情境</b>：给图书馆负责人写信，就服务提三条建议",
+ stages:[
+ {t:"第一段 · 自我介绍 + 写信目的",rows:[
+  {s:sen([F("Dear Mr. Wang,")]),zh:"尊敬的王先生：",n:"知道姓但不知婚否，用 Mr.；女性用 Ms. 最安全。"},
+  {s:sen([F("I am a student in the "),T("English Department"),F(". I am writing to "),T("offer some suggestions on the library service"),F(".")]),zh:"我是英语系的一名学生。我写信是想就图书馆服务提一些建议。",
+   n:"建议信第一段两句：自我介绍 + 目的。题干没说身份就写 a student。"}
+ ]},
+ {t:"第二段 · 三条建议",rows:[
+  {s:sen([F("To begin with, the library needs to "),T("update its database"),F(", which can help us "),T("obtain the latest knowledge"),F(".")]),zh:"首先，图书馆需要更新数据库，这能帮助我们获取最新知识。",
+   n:"建议一：动词开头 + which 说好处。好处不写，建议就立不住。"},
+  {s:sen([F("In addition, it would be better if "),T("the opening hours could be extended"),F(", so that we can "),T("have more time to study"),F(".")]),zh:"此外，如果能延长开放时间会更好，这样我们就有更多时间学习。",
+   n:"提建议用 it would be better if… 语气客气，不像命令。"},
+  {s:sen([F("Last but not least, more "),T("quiet reading rooms"),F(" should be provided for students who need to concentrate.")]),zh:"最后，应当为需要专注的学生提供更多安静的阅览室。",
+   n:"建议三：三条建议要分三个角度（资源、时间、空间），不能都是同一件事。"}
+ ]},
+ {t:"第三段 · 感谢 + 落款",rows:[
+  {s:sen([F("Thank you for your consideration. I hope my suggestions will be taken into account.")]),zh:"感谢您的考虑，希望我的建议能被采纳。",
+   n:"建议信收尾固定两句：感谢 + 希望采纳。别写期待回信，对方不会回你。"},
+  {s:sen([F("Yours sincerely,")]),zh:"你真诚的，",n:"落款右下。"},
+  {s:sen([F("Li Ming")]),zh:"李明",n:"署名。"}
+ ]}
+]},
+
+{id:"l4",tab:"推荐信",wc:"全篇 97 词。推荐信只做一件事：给出对方接受推荐的理由。",
+ head:"<b>题型</b>：书信 · 推荐（书、电影、景点、人）<br><b>情境</b>：给朋友推荐一本书《老人与海》",
+ stages:[
+ {t:"第一段 · 一句话说明目的",rows:[
+  {s:sen([F("Dear Jack,")]),zh:"亲爱的杰克：",n:"朋友之间用 Dear + 名，语气可以轻一点。"},
+  {s:sen([F("I am writing to "),T("recommend a book to you — The Old Man and the Sea"),F(".")]),zh:"我写信是想向你推荐一本书——《老人与海》。",
+   n:"推荐信第一段一句话就够：目的 + 推荐对象。不用寒暄太多，100 词没有浪费的余地。"}
+ ]},
+ {t:"第二段 · 三条推荐理由",rows:[
+  {s:sen([F("To begin with, the book is "),T("thought-provoking and inspiring"),F(", which will "),T("offer you a good chance to relax after a long day of study"),F(".")]),zh:"首先，这本书发人深省、鼓舞人心，能给你在长时间学习后放松的好机会。",
+   n:"理由 = 特点 + 好处。用 which 把两半塞进一句，是最省字数的写法。"},
+  {s:sen([F("What is more, it helps you "),T("understand the courage and perseverance of a human being facing difficulties"),F(".")]),zh:"此外，它帮助你理解一个人面对困难时的勇气与坚持。",
+   n:"理由二讲精神层面。推荐书最好一条讲内容、一条讲意义、一条讲实用。"},
+  {s:sen([F("Finally, it is written in "),T("simple English"),F(", so you can "),T("finish it within a week"),F(".")]),zh:"最后，它的英文很简单，你一周之内就能读完。",
+   n:"理由三讲实用（好读、花时间少）。对方最容易被打动的往往不是「伟大」，而是「不费劲」。"}
+ ]},
+ {t:"第三段 · 期待 + 落款",rows:[
+  {s:sen([F("I would be grateful if you could take my recommendation into consideration.")]),zh:"如果您能考虑我的推荐，我将不胜感激。",
+   n:"礼貌收尾固定句式。推荐信写这句，比 hope you like it 正式。"},
+  {s:sen([F("I am looking forward to your reply.")]),zh:"期待你的回复。",n:"期待回信。"},
+  {s:sen([F("Yours sincerely,")]),zh:"你真诚的，",n:"落款右下。"},
+  {s:sen([F("Li Ming")]),zh:"李明",n:"署名。"}
+ ]}
+]},
+
+{id:"l5",tab:"道歉信",wc:"全篇 89 词。道歉信最容易丢分的地方：只道歉，不补救。",
+ head:"<b>题型</b>：书信 · 道歉（失约、出错、没完成任务）<br><b>情境</b>：因病缺席了昨天的会议，写信向教授道歉",
+ stages:[
+ {t:"第一段 · 直接道歉",rows:[
+  {s:sen([F("Dear Professor Smith,")]),zh:"尊敬的史密斯教授：",n:"称呼。"},
+  {s:sen([F("I am writing to "),T("express my sincere apology for my absence from the meeting held yesterday"),F(".")]),zh:"我写信是为昨天缺席会议真诚道歉。",
+   n:"第一段就道歉，不要绕。sincere apology for + 名词，把「为什么事」一次说清。"}
+ ]},
+ {t:"第二段 · 原因 + 补救措施",rows:[
+  {s:sen([F("The reason is that "),T("I had a sudden fever and had to see a doctor"),F(".")]),zh:"原因是突然发烧，不得不去看医生。",
+   n:"先给原因。理由具体但短，一句话，别编长篇故事。"},
+  {s:sen([F("To make up for it, I have "),T("asked my classmate to take notes for me"),F(", and I will "),T("read all the relevant materials carefully"),F(".")]),zh:"为了弥补，我已请同学帮我记笔记，并会认真阅读所有相关材料。",
+   n:"关键一步：补救措施。To make up for it 是固定开头。只道歉不补救，内容分直接掉。"},
+  {s:sen([F("Besides, I would like to know if "),T("we could arrange another meeting at your convenience"),F(".")]),zh:"此外，我想知道能否在您方便时另约一次会议。",
+   n:"再补一句「怎么解决」，把主动权交回对方。"}
+ ]},
+ {t:"第三段 · 再次致歉 + 落款",rows:[
+  {s:sen([F("Please accept my apology again.")]),zh:"请再次接受我的歉意。",n:"再次致歉，一句话。"},
+  {s:sen([F("I am looking forward to your reply.")]),zh:"期待您的回复。",n:"期待回信。"},
+  {s:sen([F("Yours sincerely,")]),zh:"你真诚的，",n:"落款右下。"},
+  {s:sen([F("Li Ming")]),zh:"李明",n:"署名。"}
+ ]}
+]},
+
+{id:"l6",tab:"投诉信",wc:"全篇 102 词。投诉信要三段递进：说问题 → 说影响 → 提要求。",
+ head:"<b>题型</b>：书信 · 投诉（对服务、环境、商品不满）<br><b>情境</b>：给学校后勤处写信，投诉宿舍楼下施工噪音",
+ stages:[
+ {t:"第一段 · 身份 + 投诉意图",rows:[
+  {s:sen([F("Dear Sir or Madam,")]),zh:"尊敬的先生/女士：",n:"不知道收信人是谁，用 Dear Sir or Madam，落款要配 Yours faithfully。"},
+  {s:sen([F("I am a sophomore living in "),T("Dormitory Building 5"),F(". I am writing to "),T("make a complaint about the noise from the construction site near our dormitory"),F(".")]),zh:"我是住在5号宿舍楼的大二学生。我写信投诉宿舍附近工地的噪音。",
+   n:"投诉信第一段：先交代身份（住在哪、是谁），再一句说明投诉什么。身份不给，投诉就没有立场。"}
+ ]},
+ {t:"第二段 · 问题 + 影响 + 要求",rows:[
+  {s:sen([F("To begin with, the construction starts "),T("at six in the morning and lasts until midnight"),F(", which makes it impossible for us to sleep or study.")]),zh:"首先，施工从早上六点持续到午夜，让我们无法睡觉或学习。",
+   n:"第一点写事实。which 引后果，一句就把「为什么不能忍」说清。"},
+  {s:sen([F("What is more, "),T("some of my roommates have even fallen ill"),F(" because of the noise"),F(".")]),zh:"此外，一些室友甚至因为噪音病倒了。",
+   n:"第二点写影响，落到人身上（同学病了），比只说「很吵」有分量。"},
+  {s:sen([F("Therefore, I would like to know whether "),T("the working hours could be adjusted"),F(".")]),zh:"因此，我想知道施工时间能否调整。",
+   n:"第三点必须提要求。投诉信不写要求，只算抱怨，拿不到内容分。"}
+ ]},
+ {t:"第三段 · 期待解决 + 落款",rows:[
+  {s:sen([F("I would appreciate it if you could "),T("look into this matter"),F(" as soon as possible.")]),zh:"如果您能尽快处理此事，我将不胜感激。",
+   n:"期待句换成「处理 + 回复」，这才是投诉信要的结果。"},
+  {s:sen([F("Yours faithfully,")]),zh:"你诚挚的，",n:"开头是 Sir or Madam，落款就必须用 Yours faithfully。"},
+  {s:sen([F("Li Ming")]),zh:"李明",n:"署名。"}
+ ]}
+]},
+
+{id:"l7",tab:"求职/申请信",wc:"全篇 109 词。这一类的第一段多一步：自我介绍 + 我为什么合适。",
+ head:"<b>题型</b>：书信 · 求职 / 申请（岗位、志愿者、项目）<br><b>情境</b>：申请国际会议的志愿者岗位",
+ stages:[
+ {t:"第一段 · 自我介绍 + 申请意图",rows:[
+  {s:sen([F("Dear Mr. Smith,")]),zh:"尊敬的史密斯先生：",n:"知道姓，用 Dear Mr. + 姓。"},
+  {s:sen([F("I am a junior majoring in "),T("English at Peking University"),F(". I am writing to "),T("apply for the volunteer position at the International Conference"),F(" next month.")]),zh:"我是北京大学英语专业大三学生。我写信申请下个月国际会议的志愿者岗位。",
+   n:"求职信第一段两句：身份（年级 + 专业 + 学校）+ 申请什么。身份是这类信的命门，缺了整封不成立。"}
+ ]},
+ {t:"第二段 · 三条能力",rows:[
+  {s:sen([F("To begin with, I have "),T("a good command of both spoken and written English"),F(", which enables me to "),T("communicate with foreign guests freely"),F(".")]),zh:"首先，我英语听说读写能力良好，能与外国嘉宾自由交流。",
+   n:"能力一：硬技能 + which 说它能干什么。have a good command of 是求职信高频短语。"},
+  {s:sen([F("What is more, I "),T("worked as a volunteer at the Campus Culture Festival last year"),F(", so I am familiar with "),T("reception work"),F(".")]),zh:"此外，我去年在校园文化节做过志愿者，熟悉接待工作。",
+   n:"能力二：用经历证明，比空说 I am capable 可信。"},
+  {s:sen([F("Finally, I am "),T("outgoing, responsible"),F(" and always ready to help others.")]),zh:"最后，我性格开朗、有责任心，乐于助人。",
+   n:"能力三：性格。写两个形容词就够，别堆五个。"}
+ ]},
+ {t:"第三段 · 期待面试 + 落款",rows:[
+  {s:sen([F("I would be grateful if you could "),T("grant me an interview at your convenience"),F(".")]),zh:"如果您能安排一次面试，我将不胜感激。",
+   n:"求职信的期待句要的是「面试」，不是「回复」。这是这类信唯一不同的收尾。"},
+  {s:sen([F("I am looking forward to your reply.")]),zh:"期待您的回复。",n:"再加一句期待回复，两句一起用。"},
+  {s:sen([F("Yours sincerely,")]),zh:"你真诚的，",n:"落款右下。"},
+  {s:sen([F("Li Ming")]),zh:"李明",n:"署名。"}
+ ]}
+]},
+
+{id:"l8",tab:"咨询信",wc:"全篇 98 词。咨询信第二段就是「问题清单」，一问一句。",
+ head:"<b>题型</b>：书信 · 询问 / 咨询（课程、项目、活动详情）<br><b>情境</b>：给国外大学写信，咨询暑期语言项目",
+ stages:[
+ {t:"第一段 · 身份 + 咨询意图",rows:[
+  {s:sen([F("Dear Sir or Madam,")]),zh:"尊敬的先生/女士：",n:"对方是机构，不知道具体人，用 Sir or Madam。"},
+  {s:sen([F("I am a senior student planning to "),T("further my study abroad"),F(". I am writing to "),T("inquire about the Summer Language Program"),F(" offered by your university.")]),zh:"我是一名计划出国深造的大四学生。我写信咨询贵校的暑期语言项目。",
+   n:"咨询信第一段：说明自己的处境 + 要问什么项目。处境一句，让对方知道怎么答你。"}
+ ]},
+ {t:"第二段 · 三个问题",rows:[
+  {s:sen([F("To begin with, I would like to know "),T("the exact date and duration of the program"),F(".")]),zh:"首先，我想知道项目的确切日期和时长。",
+   n:"问题一用 I would like to know…，一句话一个问题，不要一句塞三个问号。"},
+  {s:sen([F("What is more, could you please tell me "),T("the tuition fee and whether any scholarship is available"),F("?")]),zh:"此外，您能告诉我学费以及是否有奖学金吗？",
+   n:"问题二换问句形式（could you please tell me），三个问题句式要有变化。"},
+  {s:sen([F("Finally, I would also like to know if "),T("accommodation is provided for international students"),F(".")]),zh:"最后，我还想知道是否为国际学生提供住宿。",
+   n:"问题三用 if 引导的宾语从句，把问句变成陈述，语法更稳。"}
+ ]},
+ {t:"第三段 · 感谢 + 落款",rows:[
+  {s:sen([F("Thank you for your time, and I would appreciate it if you could "),T("reply at your earliest convenience"),F(".")]),zh:"感谢您的时间，如能尽早回复我将不胜感激。",
+   n:"咨询信收尾：感谢 + 请尽早回复。对方是机构，客气一点更稳。"},
+  {s:sen([F("Yours faithfully,")]),zh:"你诚挚的，",n:"Sir or Madam 配 Yours faithfully。"},
+  {s:sen([F("Li Ming")]),zh:"李明",n:"署名。"}
+ ]}
+]}
+],
+
+notice:[
+{id:"n1",tab:"通知·歌唱比赛",wc:"全篇 105 词。通知比书信多三样：标题、日期、组织落款。",
+ head:"<b>题型</b>：通知 = 告示，英文都是 notice<br><b>情境</b>：2020 英语一 · 学生会通知举办歌唱比赛",
+ stages:[
+ {t:"标题与日期",rows:[
+  {s:sen([F("Notice")]),zh:"通知",n:"标题居中，第一行，N 大写。考试时用题目给的词，别自己编。"},
+  {s:sen([F("December 20, 2025")]),zh:"2025年12月20日",n:"日期在标题下面，居中或右对齐。通知必须有日期，书信不写日期——这是两种格式最大的区别。"}
+ ]},
+ {t:"第一段 · 概况 + 目的",rows:[
+  {s:sen([F("It is a pleasure to inform everyone that "),T("a singing contest"),F(" will be held in our university.")]),zh:"很高兴通知大家，我校将举办一场歌唱比赛。",
+   n:"第一段第一句：通知概况（办什么事）。It is a pleasure to inform everyone that… 是万能起手。"},
+  {s:sen([F("This notice is intended to "),T("introduce some details of the contest"),F(".")]),zh:"本通知旨在介绍比赛的一些细节。",
+   n:"第一段第二句：通知目的。少了这句，第一段只剩一句，太单薄。"}
+ ]},
+ {t:"第二段 · 时间地点 + 对象 + 奖励",rows:[
+  {s:sen([F("The contest is scheduled to be held "),T("on the playground from 7:00 p.m. to 9:00 p.m. on Sunday, December 31st"),F(".")]),zh:"比赛定于12月31日（周日）晚7点至9点在操场举行。",
+   n:"第二段第一句：时间 + 地点。be scheduled to 是通知专用，表示「定于」。"},
+  {s:sen([F("All students, including international students, are eligible to "),T("take part in it"),F(".")]),zh:"所有学生，包括国际学生，都有资格参加。",
+   n:"参加对象。be eligible to 表示「有资格」，比 can 高级。"},
+  {s:sen([F("In terms of rewards, "),T("the top three winners will receive cups and certificates"),F(", and all participants will get bonus points.")]),zh:"在奖励方面，前三名将获得奖杯和证书，所有参与者都将获得加分。",
+   n:"奖励用 In terms of rewards 引出。通知里写奖励，参与度立刻不一样。"}
+ ]},
+ {t:"第三段 · 邀请 + 报名 + 落款",rows:[
+  {s:sen([F("Everyone is welcome to join us.")]),zh:"欢迎大家参加。",n:"第三段：发出邀请，一句。"},
+  {s:sen([F("Please sign up by "),T("sending an email to 123456@qq.com before December 25th"),F(".")]),zh:"请在12月25日前发邮件至123456@qq.com报名。",
+   n:"报名方式必须具体：动作 + 邮箱 + 截止日期，三样都写才算完整。"},
+  {s:sen([F("The Student Union")]),zh:"学生会",n:"落款右下，写组织名。题干给了就用题干的组织，没给用 The Student Union。"}
+ ]}
+]}
+],
+
+minutes:[
+{id:"m1",tab:"会议纪要",wc:"全篇 115 词。纪要是 23 年新增题型，本质还是三段书信，只是加表头。",
+ head:"<b>题型</b>：纪要（Summary / Minutes of Meeting）<br><b>情境</b>：学生会开会，讨论校园运动会的准备工作",
+ stages:[
+ {t:"标题与表头",rows:[
+  {s:sen([F("Minutes of Meeting")]),zh:"会议纪要",n:"标题居中。"},
+  {s:sen([F("Time: "),T("From 10:00 a.m. to 11:30 a.m., December 23, 2025")]),zh:"时间：2025年12月23日上午10:00至11:30",n:"表头第一行：时间。四行表头缺一不可，全部从题干抄。"},
+  {s:sen([F("Place: "),T("Room 111, Conference Building")]),zh:"地点：会议楼111室",n:"表头第二行：地点。"},
+  {s:sen([F("Topic: "),T("Preparations for the Campus Sports Meeting")]),zh:"主题：校园运动会的准备工作",n:"表头第三行：主题。写名词短语，不写句子。"},
+  {s:sen([F("Attendees: "),T("All members of the Student Union")]),zh:"参会人：学生会全体成员",n:"表头第四行：参会人。"}
+ ]},
+ {t:"第一段 · 导入 + 目的",rows:[
+  {s:sen([F("The meeting commenced with a warm welcome from the chairman, followed by an introduction to the purpose of the meeting.")]),zh:"会议以主席的热烈欢迎开始，随后介绍了会议目的。",
+   n:"第一段一句话写两个环节：开始 + 目的。commenced with… followed by… 是纪要的固定骨架。"}
+ ]},
+ {t:"第二段 · 发言与决定",rows:[
+  {s:sen([F("To begin with, the chairman "),T("reviewed the activity held last week"),F(".")]),zh:"首先，主席回顾了上周举办的活动。",
+   n:"按顺序写发言，用 To begin with / Then / Finally 串起来，读者才跟得上。"},
+  {s:sen([F("Then, the members "),T("discussed the arrangement of the sports meeting"),F(" and reached an agreement.")]),zh:"随后，成员们讨论了运动会的安排并达成一致。",
+   n:"讨论 + 达成一致。reached an agreement 是纪要高频短语。"},
+  {s:sen([F("Finally, it was decided that "),T("each department should submit a detailed plan before Friday"),F(".")]),zh:"最后，会议决定各部门应在周五前提交详细计划。",
+   n:"纪要的核心是「决定」。一定要有一句 it was decided that…，否则只是流水账。"}
+ ]},
+ {t:"第三段 · 致谢 + 下次会议 + 落款",rows:[
+  {s:sen([F("The meeting concluded with a vote of thanks to all participants.")]),zh:"会议最后向所有参会者致谢。",
+   n:"第三段：致谢收尾，固定句。"},
+  {s:sen([F("The date of the next meeting will be announced by email.")]),zh:"下次会议的时间将通过邮件通知。",
+   n:"下次会议（可选）。题目没提就不写。"},
+  {s:sen([F("Li Ming")]),zh:"李明",n:"署名右下。"}
+ ]}
+]}
+]
+};
+
+/* ================== 数据：句型库 ================== */
+const P={
+ addr:{label:"称呼与落款",intro:"称呼和落款是配套的：<b>知道对方姓名</b> → Yours sincerely；<b>只写 Sir or Madam</b> → Yours faithfully。这两处写错，格式分直接没有。",groups:[
+  {h:"称呼（顶格，后面逗号）",items:[
+   ["Dear Mr. Lee / Dear Ms. Lee","知道姓，不知婚否：男 Mr. 女 Ms."],
+   ["Dear Mr. Johnson","知道职位或头衔"],
+   ["Dear President / Dear Editor","只知道头衔"],
+   ["Dear Professor Smith","教授：Professor + 姓"],
+   ["Dear Sir or Madam","完全不知道对方是谁（配 Yours faithfully）"],
+   ["Dear Friends / Dear Bob","群体 / 朋友之间"]
+  ]},
+  {h:"落款与署名（右下角）",items:[
+   ["Yours sincerely,","知道对方姓名时用"],
+   ["Yours faithfully,","开头是 Dear Sir or Madam 时用"],
+   ["Li Ming","题干给谁写谁，没给就用 Li Ming"],
+   ["The Student Union","通知落款用组织名"]
+  ]}
+ ]},
+ p1:{label:"第一段·提要+目的",intro:"第一段只做两件事：<b>交代背景</b>（为什么写这封信）+ <b>说明目的</b>（这封信要什么）。两句，不要写成三句。",groups:[
+  {h:"情绪开场（积极）",items:[
+   ["Thanks for your email. I am so glad to hear that…","谢谢来信，很高兴得知…"],
+   ["I was delighted to receive your email about…","很高兴收到你关于…的来信"],
+   ["Thanks for sharing… with me. I truly enjoyed it.","谢谢分享，我真的很喜欢"]
+  ]},
+  {h:"情绪开场（消极 / 道歉）",items:[
+   ["I am sorry to hear that…","听到…我很难过"],
+   ["I must apologize for…","我必须为…道歉"],
+   ["I understand your concern about…","我理解你对…的担忧"]
+  ]},
+  {h:"直接说明目的（一句话）",items:[
+   ["I am writing to express my gratitude for…","写信感谢"],
+   ["I am writing to offer some suggestions on…","就…提建议"],
+   ["I am writing to invite you to…","邀请"],
+   ["I am writing to apply for…","申请"],
+   ["I am writing to answer your questions in detail.","详细答复你的问题"],
+   ["I am writing to express my sincere apology for…","为…真诚道歉"],
+   ["I hope this letter finds you well.","通用寒暄，可放开头第一句"]
+  ]}
+ ]},
+ p2:{label:"第二段·分点与信息",intro:"第二段是主体：先一句过渡，再分 2~3 点。<b>每点一句话</b>，点与点之间用 First and foremost / What is more / Last but not least 串起来。",groups:[
+  {h:"过渡句",items:[
+   ["The reasons are outlined below.","原因如下"],
+   ["As for the question, here are my answers.","至于问题，以下是我的回答"],
+   ["Please allow me to explain in detail.","请允许我详细说明"]
+  ]},
+  {h:"分点连接词",items:[
+   ["First and foremost, …","首先（最正式）"],
+   ["To begin with, … Then, … Finally, …","先…然后…最后"],
+   ["What is more, … / In addition, …","此外"],
+   ["Last but not least, …","最后但同样重要"]
+  ]},
+  {h:"活动信息（时间地点对象）",items:[
+   ["The activity will be held on the playground at 3:00 p.m. on Sunday.","活动将于周日下午三点在操场举行"],
+   ["The contest is scheduled to be held in the library on Friday evening.","比赛定于周五晚在图书馆举行"],
+   ["All students, including international students, are eligible to take part in it.","所有学生（含留学生）都有资格参加"],
+   ["It is a pleasure to inform everyone that…","很高兴通知大家…"]
+  ]},
+  {h:"流程与环节",items:[
+   ["The event will begin with an opening ceremony.","活动以开幕式开始"],
+   ["Participants will be divided into groups to take part in team challenges.","参与者分组参加团队挑战"],
+   ["The activity will conclude with a discussion session.","活动以讨论环节收尾"]
+  ]},
+  {h:"推荐与建议的理由",items:[
+   ["I would highly recommend… for its exceptional…","因为其卓越的…我强烈推荐"],
+   ["What makes it highly recommendable is the unique experience it offers.","最值得推荐的是它提供的独特体验"],
+   ["It offers you a good chance to…","它给你一个…的好机会"],
+   ["It will help you…","它有助于你…"],
+   ["It would be better if… could be extended.","如果…能延长会更好（提建议的客气说法）"]
+  ]},
+  {h:"现场要求",items:[
+   ["Please arrange your time in advance and attend the activity on time.","请提前安排时间，准时参加"],
+   ["During the activity, please abide by the on-site order and follow the arrangements of the staff.","活动期间请遵守现场秩序，听从工作人员安排"]
+  ]}
+ ]},
+ p3:{label:"第三段·情感+期待",intro:"第三段两句收尾：一句表达情感（感谢、歉意、期望），一句期待回信。<b>通知和纪要没有「期待回信」</b>，换成报名方式或下次会议。",groups:[
+  {h:"表达情感",items:[
+   ["I would like to express my gratitude for your kind consideration.","感谢您的关照"],
+   ["Please accept my sincere apology for any inconvenience that I have caused.","给您带来不便，请接受我诚挚的歉意"],
+   ["I hope the information above is helpful.","希望以上信息有用"],
+   ["We would appreciate it very much if you could accept our invitation.","如能接受邀请，我们将不胜感激"],
+   ["I would be grateful if you could take my recommendation into consideration.","如能考虑我的推荐，我将不胜感激"]
+  ]},
+  {h:"期待回信",items:[
+   ["I am looking forward to your reply.","期待你的回复"],
+   ["I would be grateful if you could reply at your earliest convenience.","如能尽早回复，不胜感激"],
+   ["Your prompt reply will be highly appreciated.","及时回复将非常感谢"],
+   ["I am looking forward to hearing from you soon.","期待很快收到你的来信"]
+  ]},
+  {h:"邀请与报名（通知用）",items:[
+   ["Everyone is welcome to join us.","欢迎所有人参加"],
+   ["Please sign up by sending an email to… before…","请在…之前发邮件至…报名"],
+   ["We look forward to your active participation.","期待你的积极参与"]
+  ]}
+ ]},
+ ntm:{label:"通知与纪要",groups:[
+  {h:"通知专用",items:[
+   ["It is a pleasure to inform everyone that…","很高兴通知大家…"],
+   ["We are pleased to announce that…","我们很高兴宣布…"],
+   ["Attention all students!","各位同学请注意！"],
+   ["This notice is intended to introduce some details of the contest.","本通知旨在介绍比赛细节"],
+   ["The relevant matters are hereby notified as follows.","现将相关事宜通知如下"]
+  ]},
+  {h:"纪要专用",items:[
+   ["The meeting commenced with a warm welcome from the chairman.","会议以主持人的热烈欢迎开始"],
+   ["The meeting aimed to review the activity held last week.","会议目的是回顾上周活动"],
+   ["Many students participated in the discussion.","许多学生参与了讨论"],
+   ["The majority of those attending were in favour of the plan.","多数参会者赞成该计划"],
+   ["It was decided that…","会议决定…"],
+   ["The meeting concluded with a vote of thanks to all participants.","会议最后向所有参会者致谢"],
+   ["The date of the next meeting will be announced by email.","下次会议时间将通过邮件通知"]
+  ]}
+ ]}
+};
+
+/* ================== 路由 ================== */
+const titles={home:"小作文工具",essays:"范文库",phrases:"句型库",format:"格式卡",check:"检查清单"};
+function go(id){
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+  document.getElementById("s-"+id).classList.add("on");
+  document.getElementById("bar").classList.toggle("hide",id==="home");
+  document.getElementById("barTitle").textContent=titles[id];
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ================== 范文渲染 ================== */
+const LABEL={letter:"书信",notice:"通知",minutes:"纪要"};
+let CAT="letter";
+function initEssays(){
+  const cats=document.getElementById("eCats");
+  cats.innerHTML=Object.keys(ESSAYS).map(k=>
+    `<button onclick="pickCat('${k}',this)">${LABEL[k]} ${ESSAYS[k].length}</button>`).join("");
+  pickCat("letter",cats.querySelector("button"));
+}
+function pickCat(k,btn){
+  CAT=k;
+  document.querySelectorAll("#eCats button").forEach(b=>b.classList.remove("on"));
+  btn.classList.add("on");
+  const list=document.getElementById("eList");
+  list.innerHTML=ESSAYS[k].map((e,i)=>
+    `<button onclick="pickEssay(${i},this)">${e.tab}</button>`).join("");
+  pickEssay(0,list.querySelector("button"));
+}
+function pickEssay(i,btn){
+  document.querySelectorAll("#eList button").forEach(b=>b.classList.remove("on"));
+  if(btn) btn.classList.add("on");
+  const e=ESSAYS[CAT][i];
+  let k=-1;
+  const body=e.stages.map(g=>
+    `<div class="stage">${g.t}</div>`+
+    g.rows.map((r,ri)=>{
+      k++;
+      const extra=(ALT[e.id]&&ALT[e.id][k])||[];
+      const items=[{s:r.s,zh:r.zh,n:r.n}].concat(extra.map(x=>({s:sen(x.p),zh:x.zh,n:x.n})));
+      return `<div class="row${ri===0?" first":""}">
+        <p class="zh">${items[0].zh||""}</p>`+
+        items.map((o,oi)=>`<div class="altw"${oi?" hidden":""} data-zh="${(o.zh||"").replace(/"/g,"&quot;")}">
+          <p class="en">${oi===0?`<span class="num">${String(k+1).padStart(2,"0")}</span>`:""}${o.s.h}</p>
+          <p class="nt">${o.n||""}</p>
+        </div>`).join("")+
+        (items.length>1?`<button class="altbtn" onclick="cycleAlt(this,${items.length})">换一种 <b>1/${items.length}</b></button>`:"")+
+        `</div>`;
+    }).join("")).join("");
+  document.getElementById("essayHost").innerHTML=
+    `<div class="note-top">${e.head}</div><div class="essay">${body}<p class="wc">${e.wc}</p></div>`;
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function cycleAlt(btn,n){
+  const row=btn.closest(".row");
+  const items=[...row.querySelectorAll(".altw")];
+  const cur=items.findIndex(x=>!x.hidden);
+  items[cur].hidden=true;
+  const nx=(cur+1)%n;
+  items[nx].hidden=false;
+  const zh=row.querySelector(".zh");
+  if(zh){ zh.textContent=items[nx].dataset.zh||""; zh.classList.remove("show"); }
+  btn.innerHTML="换一种 <b>"+(nx+1)+"/"+n+"</b>";
+}
+document.addEventListener("click",function(ev){
+  const f=ev.target.closest(".f");
+  if(!f) return;
+  const row=f.closest(".row");
+  if(!row) return;
+  const zh=row.querySelector(".zh");
+  if(zh) zh.classList.toggle("show");
+});
+
+/* ================== 句型库渲染 ================== */
+function renderVocab(){
+  const chips=document.getElementById("vChips");
+  chips.innerHTML=Object.entries(P).map(([id,g],i)=>
+    `<button class="${i===0?"on":""}" onclick="vTab('${id}',this)">${g.label}</button>`).join("");
+  document.getElementById("vocabBody").innerHTML=Object.entries(P).map(([id,g],i)=>
+    `<section class="vgroup${i===0?" on":""}" id="v-${id}">`+
+    (g.intro?`<div class="note-top">${g.intro}</div>`:"")+
+    g.groups.map(gr=>`<h4>${gr.h}</h4><ul class="vlist">`+
+      gr.items.map(([en,cn])=>`<li onclick="this.classList.toggle('open')"><b>${en}</b><i>${cn}</i></li>`).join("")+
+    `</ul>`).join("")+`</section>`).join("");
+}
+function vTab(id,btn){
+  document.querySelectorAll("#vChips button").forEach(b=>b.classList.remove("on"));
+  btn.classList.add("on");
+  document.querySelectorAll(".vgroup").forEach(s=>s.classList.remove("on"));
+  document.getElementById("v-"+id).classList.add("on");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function toggleBlur(){
+  document.body.classList.toggle("blur");
+  const b=document.getElementById("blurBtn");
+  b.classList.toggle("on",document.body.classList.contains("blur"));
+  b.textContent=document.body.classList.contains("blur")?"正在遮盖 · 点词揭晓":"遮盖英文自测";
+  if(!document.body.classList.contains("blur")) document.querySelectorAll(".vlist li.open").forEach(l=>l.classList.remove("open"));
+}
+
+/* ================== 检查清单 ================== */
+const CHECKS=[
+ ["称呼写错","知道姓就 Dear Mr./Ms. + 姓；只知道头衔就 Dear + 头衔；啥也不知道用 Dear Sir or Madam。不要写 Dear Mr. Lee Johnson。"],
+ ["漏了落款","书信 Yours sincerely, + 署名；通知和纪要写组织名或署名。位置在右下角，不是左下角。"],
+ ["署名自创","题干给了名字（如 Zhang Wei、Li Ming）就必须用题干的，没给才写 Li Ming。"],
+ ["书信里写了日期","书信不写日期；通知和纪要必须写日期。这是三种格式最容易混的一处。"],
+ ["通知没标题","Notice 单独占一行，居中，N 大写。没有标题直接扣格式分。"],
+ ["纪要不写决定","纪要的核心是「决定」：一定要有 it was decided that…，否则只是记录流水账。"],
+ ["写了题目没给的信息","编造时间、地点、人名最容易被扣分。题目没给就不写，或写 to be announced。"]
+];
+
+/* ================== 初始化 ================== */
+initEssays();
+renderVocab();
+document.getElementById("checkList").innerHTML=CHECKS.map(([t,d])=>
+  `<p><span class="k">${t}</span><br>${d}</p>`).join("");
+</script>
+</body>
+</html>
