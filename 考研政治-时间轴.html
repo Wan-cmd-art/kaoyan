@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>考研政治 · 时间轴</title>
+<style>
+:root{--ink:#15181c;--sub:#6b7280;--line:#e8eaed;--soft:#f7f8f9;--red:#b3261e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd-in{max-width:720px;margin:0 auto;padding:12px 18px 0}
+h1{margin:0;font-size:16px;font-weight:600}
+.sub{font-size:12px;color:var(--sub);margin-top:3px}
+.search{display:flex;gap:8px;margin-top:10px}
+.search input{flex:1;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:14px;font-family:inherit;outline:none;background:#fff}
+.search input:focus{border-color:#c6ccd4}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 11px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+main{max-width:720px;margin:0 auto;padding:4px 18px 0}
+.blk{margin:0 0 4px}
+.phase{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px;padding-left:10px;border-left:3px solid #ccc}
+.phase b{font-size:15px}
+.phase span{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:54px 20px 1fr;align-items:start}
+.yr{text-align:right;font-size:14px;font-weight:600;padding-top:1px;font-variant-numeric:tabular-nums;letter-spacing:-.3px;color:var(--ink)}
+.rail{position:relative;align-self:stretch}
+.rail::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);transform:translateX(-50%)}
+.dot{position:absolute;left:50%;top:7px;width:7px;height:7px;border-radius:50%;background:#9aa0a8;transform:translateX(-50%);z-index:1}
+.row.star .dot{background:var(--red);box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+.card{padding:0 0 18px 4px}
+.tt{font-size:14.5px;font-weight:600;line-height:1.55;display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+.tt .st{color:var(--red);font-size:12px}
+.tg{font-size:10.5px;font-weight:400;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:0 5px;vertical-align:2px}
+.pts{margin:5px 0 0;padding:0;list-style:none}
+.pts li{font-size:13.5px;line-height:1.75;color:#3d434b;padding-left:11px;position:relative;margin-top:2px}
+.pts li::before{content:"";position:absolute;left:2px;top:9px;width:3px;height:3px;border-radius:50%;background:#c9ced6}
+.empty{text-align:center;color:var(--sub);font-size:14px;padding:60px 0}
+/* 阶段配色 */
+.blk[data-c="0"] .phase{color:#7a5c2e;border-left-color:#c7a15f}
+.blk[data-c="1"] .phase{color:#a03028;border-left-color:#d08a83}
+.blk[data-c="2"] .phase{color:#a85c14;border-left-color:#d9a15f}
+.blk[data-c="3"] .phase{color:#555b63;border-left-color:#b8bcc2}
+.blk[data-c="4"] .phase{color:#15603f;border-left-color:#7fb89e}
+.blk[data-c="5"] .phase{color:#1c4f8a;border-left-color:#7ea6d0}
+</style>
+</head>
+<body>
+<div class="hd"><div class="hd-in">
+  <h1>考研政治 · 时间轴</h1>
+  <div class="sub" id="sub">1840 — 2024 · 73 个节点</div>
+  <div class="search"><input id="q" placeholder="搜索年份、事件、考点，例如 遵义 / 1935 / 土地法"></div>
+  <div class="chips" id="chips"></div>
+</div></div>
+<main id="main"></main>
+<script>
+const DATA = [{"type": "phase", "name": "旧民主主义革命时期", "range": "1840 — 1919"}, {"type": "node", "y": "1840", "t": "鸦片战争", "tag": "事件", "star": 1, "pts": ["中国近代史的起点", "社会性质变为半殖民地半封建社会", "开始反帝反封建的资产阶级民主革命"]}, {"type": "node", "y": "1842", "t": "中英《南京条约》", "tag": "制度", "pts": ["中国近代史上第一个不平等条约", "割让香港岛，开放五口通商"]}, {"type": "node", "y": "1851", "t": "太平天国农民运动", "tag": "事件", "pts": ["1851—1864", "中国旧式农民战争的最高峰", "失败根本原因：农民阶级自身的局限性"]}, {"type": "node", "y": "1853", "t": "《天朝田亩制度》", "tag": "著作", "pts": ["以解决土地问题为中心", "空想性质，未能付诸实行"]}, {"type": "node", "y": "1856", "t": "第二次鸦片战争", "tag": "事件", "pts": ["1856—1860", "《天津条约》《北京条约》"]}, {"type": "node", "y": "1859", "t": "《资政新篇》", "tag": "著作", "star": 1, "pts": ["太平天国后期颁布", "中国近代历史上第一个比较系统的发展资本主义的方案", "限于历史条件，未能付诸实施"]}, {"type": "node", "y": "1860", "t": "洋务运动", "tag": "事件", "pts": ["1860年代—1895", "指导思想：中学为体，西学为用", "甲午战败、北洋海军全军覆没，标志失败"]}, {"type": "node", "y": "1894", "t": "中日甲午战争", "tag": "事件", "star": 1, "pts": ["1894—1895", "民族意识开始普遍觉醒", "洋务运动失败的标志"]}, {"type": "node", "y": "1895", "t": "《马关条约》", "tag": "制度", "pts": ["割台湾、澎湖列岛给日本", "列强掀起瓜分中国的狂潮"]}, {"type": "node", "y": "1898", "t": "戊戌维新运动", "tag": "事件", "star": 1, "pts": ["百日维新", "资产阶级思想与封建主义思想的第一次正面交锋", "自上而下的改良道路行不通"]}, {"type": "node", "y": "1901", "t": "《辛丑条约》", "tag": "制度", "pts": ["清政府完全成为“洋人的朝廷”", "中国完全沦为半殖民地半封建社会"]}, {"type": "node", "y": "1905", "t": "中国同盟会成立", "tag": "事件", "star": 1, "pts": ["近代中国第一个领导资产阶级革命的全国性政党", "政治纲领即三民主义"]}, {"type": "node", "y": "1911", "t": "辛亥革命", "tag": "事件", "star": 1, "pts": ["推翻清王朝，结束两千多年封建君主专制制度", "建立第一个资产阶级共和政府"]}, {"type": "node", "y": "1912", "t": "中华民国成立 · 《临时约法》", "tag": "制度", "star": 1, "pts": ["1月南京临时政府成立", "3月《中华民国临时约法》：第一部具有资产阶级共和国宪法性质的法典", "2月清帝退位"]}, {"type": "node", "y": "1915", "t": "新文化运动", "tag": "事件", "star": 1, "pts": ["陈独秀创办《青年杂志》", "口号：民主与科学", "为马克思主义传播创造条件"]}, {"type": "node", "y": "1917", "t": "俄国十月革命", "tag": "事件", "pts": ["使中国先进分子从资产阶级民主主义转向社会主义"]}, {"type": "node", "y": "1917", "t": "护法运动失败", "tag": "事件", "star": 1, "pts": ["孙中山举起护法旗帜，最终失败", "标志整个中国民族资产阶级领导的旧民主主义革命终结"]}, {"type": "node", "y": "1919", "t": "五四运动", "tag": "事件", "star": 1, "pts": ["直接导火线：巴黎和会中国外交失败", "新民主主义革命的开端", "第一次全面觉醒", "《我的马克思主义观》：马克思主义进入比较系统的传播阶段"]}, {"type": "phase", "name": "新民主主义革命时期", "range": "1919 — 1949"}, {"type": "node", "y": "1921", "t": "中共一大", "tag": "会议", "star": 1, "pts": ["确定党的名称为中国共产党", "决定首先集中精力组织工人", "设立中央局"]}, {"type": "node", "y": "1922", "t": "中共二大", "tag": "会议", "star": 1, "pts": ["第一次提出反帝反封建的民主革命纲领", "开始采取群众路线的方法"]}, {"type": "node", "y": "1923", "t": "中共三大 · 二七惨案", "tag": "会议", "pts": ["决定共产党员以个人身份加入国民党", "京汉铁路罢工被镇压（二七惨案）"]}, {"type": "node", "y": "1924", "t": "国民党一大", "tag": "会议", "star": 1, "pts": ["新三民主义", "第一次国共合作正式形成"]}, {"type": "node", "y": "1925", "t": "中共四大 · 五卅运动", "tag": "会议", "pts": ["四大提出无产阶级领导权和工农联盟", "五卅运动掀起全国大革命高潮", "孙中山逝世", "《中国社会各阶级的分析》：提出新民主主义革命基本思想（萌芽）"]}, {"type": "node", "y": "1926", "t": "北伐战争开始", "tag": "事件", "pts": ["目标：推翻北洋军阀统治", "孙中山已于1925年逝世，不是他发动"]}, {"type": "node", "y": "1927", "t": "大革命失败与武装起义", "tag": "会议", "star": 1, "pts": ["四一二、七一五政变，国共合作破裂", "南昌起义：武装反抗第一枪", "八七会议：土地革命和武装反抗的总方针", "秋收起义、三湾改编、进军井冈山", "中共五大：提出争取无产阶级领导权和土地革命原则，但未提出有效举措"]}, {"type": "node", "y": "1928", "t": "《井冈山土地法》", "tag": "政策", "pts": ["中国共产党历史上第一个土地法", "没收一切土地归苏维埃政府所有"]}, {"type": "node", "y": "1929", "t": "古田会议 · 《兴国土地法》", "tag": "会议", "star": 1, "pts": ["古田会议：思想建党、政治建军", "《兴国土地法》：改为没收公共土地及地主阶级土地"]}, {"type": "node", "y": "1930", "t": "《星星之火，可以燎原》《反对本本主义》", "tag": "著作", "star": 1, "pts": ["回答“红旗到底打得多久”", "没有调查，没有发言权"]}, {"type": "node", "y": "1931", "t": "九一八事变 · 中华苏维埃共和国", "tag": "事件", "star": 1, "pts": ["九一八：抗日战争的起点，局部抗战开始", "中华苏维埃共和国：第一个全国性的工农民主政权"]}, {"type": "node", "y": "1934", "t": "长征开始", "tag": "事件", "pts": ["直接原因：第五次反“围剿”失败"]}, {"type": "node", "y": "1935", "t": "遵义会议 · 瓦窑堡会议", "tag": "会议", "star": 1, "pts": ["遵义会议：解决军事和组织问题，生死攸关的转折点", "开启党独立自主解决中国革命实际问题的新阶段", "瓦窑堡会议：抗日民族统一战线新政策", "一二九运动：抗日救亡运动新高潮", "《论反对日本帝国主义的策略》：阐明抗日民族统一战线新政策"]}, {"type": "node", "y": "1936", "t": "长征胜利 · 西安事变", "tag": "事件", "star": 1, "pts": ["三大主力会师，长征胜利结束", "西安事变和平解决：时局转换的枢纽，十年内战基本结束", "《中国革命战争的战略问题》：对党的军事路线作系统阐述"]}, {"type": "node", "y": "1937", "t": "七七事变 · 洛川会议 · 两论", "tag": "会议", "star": 1, "pts": ["七七事变：全民族抗战开始", "洛川会议：抗日救国十大纲领，全面抗战路线", "《实践论》《矛盾论》：批判主观主义"]}, {"type": "node", "y": "1938", "t": "《论持久战》· 六届六中全会", "tag": "著作", "star": 1, "pts": ["三阶段：防御、相持（最关键）、反攻", "六届六中全会《论新阶段》：提出“马克思主义的中国化”"]}, {"type": "node", "y": "1939", "t": "《〈共产党人〉发刊词》《中国革命和中国共产党》", "tag": "著作", "star": 1, "pts": ["提出三大法宝", "首次提出新民主主义革命总路线"]}, {"type": "node", "y": "1940", "t": "《新民主主义论》", "tag": "著作", "star": 1, "pts": ["系统阐述新民主主义理论", "标志毛泽东思想趋于成熟"]}, {"type": "node", "y": "1941", "t": "延安整风运动", "tag": "事件", "star": 1, "pts": ["1941—1945", "重点：教条主义", "最主要任务：反对主观主义以整顿学风", "1942年《整顿党的作风》《反对党八股》，整风在全党普遍展开"]}, {"type": "node", "y": "1945", "t": "中共七大 · 抗战胜利 · 重庆谈判", "tag": "会议", "star": 1, "pts": ["七大：毛泽东思想写入党章，三大作风", "抗战胜利：近代以来第一次取得完全胜利的民族解放斗争", "重庆谈判：签署《双十协定》", "六届七中全会《关于若干历史问题的决议》：整风运动胜利结束"]}, {"type": "node", "y": "1946", "t": "政协会议 · 全面内战爆发 · 五四指示", "tag": "政策", "star": 1, "pts": ["1946年1月重庆政协会议", "6月国民党进攻中原解放区，全面内战爆发", "五四指示：由减租减息改为耕者有其田"]}, {"type": "node", "y": "1947", "t": "战略进攻 · 《中国土地法大纲》", "tag": "政策", "star": 1, "pts": ["三路大军相互策应，揭开战略进攻序幕", "《中国土地法大纲》：废除封建性及半封建性剥削的土地制度", "十二月会议：两个转折点"]}, {"type": "node", "y": "1948", "t": "“五一口号” · 三大战役", "tag": "事件", "star": 1, "pts": ["五一口号：揭开协商建国序幕", "辽沈、淮海、平津三大战役", "《在晋绥干部会议上的讲话》：完整表述新民主主义革命总路线"]}, {"type": "node", "y": "1949", "t": "七届二中全会 · 开国大典", "tag": "会议", "star": 1, "pts": ["两个务必；工作重心由乡村转移到城市", "《论人民民主专政》", "9月政协通过《共同纲领》", "10月1日中华人民共和国成立"]}, {"type": "phase", "name": "社会主义革命时期", "range": "1949 — 1956"}, {"type": "node", "y": "1950", "t": "七届三中全会 · 抗美援朝 · 《土地改革法》", "tag": "会议", "star": 1, "pts": ["七届三中全会：不要四面出击", "抗美援朝：屹立于世界东方的宣言书", "《土地改革法》：保存富农经济"]}, {"type": "node", "y": "1953", "t": "“一五”计划 · 过渡时期总路线", "tag": "政策", "star": 1, "pts": ["总路线：“一化三改”", "一五计划核心：集中主要力量发展重工业"]}, {"type": "node", "y": "1954", "t": "第一届全国人民代表大会", "tag": "制度", "star": 1, "pts": ["通过《中华人民共和国宪法》", "第一部社会主义类型的宪法", "人民代表大会制度成为根本政治制度"]}, {"type": "node", "y": "1956", "t": "三大改造完成 · 《论十大关系》· 中共八大", "tag": "会议", "star": 1, "pts": ["三大改造基本完成：社会主义基本制度确立", "《论十大关系》：以苏为鉴，走自己的路", "八大：主要矛盾与主要任务", "提出“第二次结合”"]}, {"type": "phase", "name": "社会主义建设初步探索", "range": "1956 — 1978"}, {"type": "node", "y": "1957", "t": "《关于正确处理人民内部矛盾的问题》", "tag": "著作", "star": 1, "pts": ["两类矛盾：敌我矛盾、人民内部矛盾", "政治生活的主题是正确处理人民内部矛盾"]}, {"type": "node", "y": "1958", "t": "“大跃进”和人民公社化运动", "tag": "事件", "pts": ["社会主义建设中的曲折"]}, {"type": "node", "y": "1961", "t": "八届九中全会", "tag": "会议", "pts": ["对国民经济实行“调整、巩固、充实、提高”方针"]}, {"type": "node", "y": "1966", "t": "“文化大革命”", "tag": "事件", "pts": ["1966—1976，全局性、长时间的严重错误"]}, {"type": "phase", "name": "改革开放和社会主义现代化建设新时期", "range": "1978 — 2012"}, {"type": "node", "y": "1978", "t": "真理标准问题讨论 · 十一届三中全会", "tag": "会议", "star": 1, "pts": ["真理标准讨论：又一场马克思主义思想解放运动", "十一届三中全会：重新确立三条路线，开启改革开放", "实现历史性的伟大转折"]}, {"type": "node", "y": "1979", "t": "中美正式建交", "tag": "制度", "pts": ["1月1日中美建交", "对外开放迎来新局面"]}, {"type": "node", "y": "1980", "t": "设立经济特区", "tag": "政策", "pts": ["深圳、珠海、汕头、厦门", "对外开放的重要窗口和试验田"]}, {"type": "node", "y": "1981", "t": "十一届六中全会《历史决议》", "tag": "会议", "star": 1, "pts": ["科学评价毛泽东和毛泽东思想", "概括活的灵魂：实事求是、群众路线、独立自主", "标志着拨乱反正胜利完成"]}, {"type": "node", "y": "1982", "t": "中共十二大", "tag": "会议", "star": 1, "pts": ["提出“建设有中国特色的社会主义”"]}, {"type": "node", "y": "1984", "t": "十二届三中全会", "tag": "会议", "pts": ["《关于经济体制改革的决定》", "社会主义经济是在公有制基础上的有计划的商品经济"]}, {"type": "node", "y": "1987", "t": "中共十三大", "tag": "会议", "star": 1, "pts": ["系统阐述社会主义初级阶段理论", "概括基本路线：一个中心、两个基本点"]}, {"type": "node", "y": "1989", "t": "十三届四中全会", "tag": "会议", "pts": ["选举江泽民为总书记", "其后逐步形成“三个代表”重要思想"]}, {"type": "node", "y": "1992", "t": "南方谈话 · 中共十四大", "tag": "会议", "star": 1, "pts": ["南方谈话：计划和市场都是经济手段", "十四大：建立社会主义市场经济体制的目标"]}, {"type": "node", "y": "1993", "t": "十四届三中全会", "tag": "会议", "pts": ["《关于建立社会主义市场经济体制若干问题的决定》", "勾画市场经济体制的基本框架"]}, {"type": "node", "y": "1997", "t": "中共十五大", "tag": "会议", "star": 1, "pts": ["邓小平理论确立为党的指导思想", "提出社会主义初级阶段的基本纲领"]}, {"type": "node", "y": "2001", "t": "中国加入世界贸易组织", "tag": "事件", "pts": ["对外开放进入新阶段"]}, {"type": "node", "y": "2002", "t": "中共十六大", "tag": "会议", "pts": ["“三个代表”重要思想写入党章", "提出全面建设小康社会的奋斗目标"]}, {"type": "node", "y": "2007", "t": "中共十七大", "tag": "会议", "pts": ["科学发展观写入党章", "提出“中国特色社会主义理论体系”科学概念"]}, {"type": "phase", "name": "中国特色社会主义新时代", "range": "2012 — 至今"}, {"type": "node", "y": "2012", "t": "中共十八大", "tag": "会议", "star": 1, "pts": ["中国特色社会主义进入新时代"]}, {"type": "node", "y": "2013", "t": "十八届三中全会", "tag": "会议", "star": 1, "pts": ["全面深化改革总目标：完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化"]}, {"type": "node", "y": "2014", "t": "十八届四中全会", "tag": "会议", "star": 1, "pts": ["专题研究全面依法治国", "通过《中共中央关于全面推进依法治国若干重大问题的决定》"]}, {"type": "node", "y": "2017", "t": "中共十九大", "tag": "会议", "star": 1, "pts": ["习近平新时代中国特色社会主义思想写入党章", "社会主要矛盾转化为美好生活需要与不平衡不充分的发展"]}, {"type": "node", "y": "2019", "t": "十九届四中全会", "tag": "会议", "pts": ["坚持和完善中国特色社会主义制度、推进国家治理体系和治理能力现代化"]}, {"type": "node", "y": "2020", "t": "十九届五中全会", "tag": "会议", "pts": ["提出“十四五”规划和2035年远景目标"]}, {"type": "node", "y": "2021", "t": "建党百年 · 十九届六中全会", "tag": "会议", "star": 1, "pts": ["全面建成小康社会，第一个百年奋斗目标实现", "第三个历史决议：百年奋斗重大成就和历史经验"]}, {"type": "node", "y": "2022", "t": "中共二十大", "tag": "会议", "star": 1, "pts": ["中国式现代化", "中心任务：全面建成社会主义现代化强国、实现第二个百年奋斗目标"]}, {"type": "node", "y": "2024", "t": "二十届三中全会", "tag": "会议", "star": 1, "pts": ["进一步全面深化改革", "重点是深化经济体制改革"]}];
+const TAGS = ["全部","会议","著作","事件","政策","制度"];
+let curTag = "全部", starOnly = false, kw = "";
+
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+
+function renderChips(){
+  document.getElementById('chips').innerHTML =
+    TAGS.map(t=>`<button class="chip ${curTag===t?'on':''}" data-t="${t}">${t}</button>`).join('')
+    + `<button class="chip ${starOnly?'on':''}" data-star="1">只看 ★</button>`;
+  document.querySelectorAll('.chip').forEach(el=>{
+    el.onclick=()=>{
+      if(el.dataset.star){starOnly=!starOnly}
+      else{curTag=el.dataset.t}
+      render();
+    };
+  });
+}
+
+function match(n){
+  if(curTag!=="全部" && n.tag!==curTag) return false;
+  if(starOnly && !n.star) return false;
+  if(kw){
+    const s=(n.y+n.t+n.pts.join("")).toLowerCase();
+    if(s.indexOf(kw.toLowerCase())<0) return false;
+  }
+  return true;
+}
+
+function render(){
+  renderChips();
+  const out=[];
+  let ci=-1, total=0;
+  DATA.forEach(item=>{
+    if(item.type==="phase"){ci++; out.push({type:"phase",c:ci,item}); return}
+    if(match(item)){out.push({type:"node",c:Math.max(ci,0),item}); total++}
+  });
+  // 去掉空阶段
+  const kept=[];
+  for(let i=0;i<out.length;i++){
+    if(out[i].type==="phase"){
+      const next=out[i+1];
+      if(!next||next.type==="phase") continue;
+    }
+    kept.push(out[i]);
+  }
+  if(!total){
+    document.getElementById('main').innerHTML=`<div class="empty">没有匹配的内容<br>换个关键词试试</div>`;
+    document.getElementById('sub').textContent=`1840 — 2024 · 0 个节点`;
+    return;
+  }
+  let html="", curBlk=null;
+  kept.forEach(o=>{
+    if(o.type==="phase"){
+      if(curBlk!==null) html+="</div>";
+      html+=`<div class="blk" data-c="${o.c}"><div class="phase"><b>${esc(o.item.name)}</b><span>${esc(o.item.range)}</span></div>`;
+      curBlk=o.c;
+      return;
+    }
+    const n=o.item;
+    html+=`<div class="row ${n.star?'star':''}">
+      <div class="yr">${esc(n.y)}</div>
+      <div class="rail"><i class="dot"></i></div>
+      <div class="card">
+        <div class="tt">${esc(n.t)}<span class="tg">${esc(n.tag)}</span>${n.star?'<span class="st">★</span>':''}</div>
+        <ul class="pts">${n.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+      </div>
+    </div>`;
+  });
+  html+="</div>";
+  document.getElementById('main').innerHTML=html;
+  document.getElementById('sub').textContent=`1840 — 2024 · ${total} 个节点${starOnly?'（只看 ★）':''}`;
+}
+
+document.getElementById('q').addEventListener('input',e=>{kw=e.target.value.trim();render()});
+render();
+</script>
+</body>
+</html>
