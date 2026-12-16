@@ -148,6 +148,8 @@ let CS=S.g('yz4_cards',{}),WR=S.g('yz4_wrong',{}),ST=S.g('yz4_stat',{}),
     POS=S.g('yz4_pos',{}),EH=S.g('yz4_exam',{}),DL=S.g('yz4_daily',{});
 let CUR=S.g('yz4_cur',{book:BOOKS[0].id,subj:BOOKS[0].subjects[0].id,topic:BOOKS[0].subjects[0].topics[0].id});
 let view='home', MODE='qs';
+let UI=S.g('yz4_ui',{view:'home',scr:{}})||{view:'home',scr:{}};
+let SCR=UI.scr||{}, lastPushed=null, prevView=null;
 
 function B(){return BOOKS.find(b=>b.id===CUR.book)||BOOKS[0]}
 function SUB(){const b=B();return b.subjects.find(s=>s.id===CUR.subj)||b.subjects[0]}
@@ -210,7 +212,7 @@ function renderModes(){
       <button class="tile" data-m="qs" ${b.nQs?'':'disabled'}><b>选择题</b><span>${b.nQs?b.nQs+' 题':'暂无'}</span></button>
     </div>`;
   document.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>{
-    if(el.disabled)return; CUR.mode=el.dataset.m; view='chapters'; render();
+    if(el.disabled)return; CUR.mode=el.dataset.m; S.s('yz4_cur',CUR); view='chapters'; render();
   });
 }
 
@@ -550,7 +552,17 @@ function render(){
   else if(view==='examPick')renderExamPick();
   else if(view==='exam')renderExam();
   if(view!=='content')window.scrollTo({top:0});
+  try{
+    if(view!==lastPushed){ lastPushed=view; history.pushState({v:view},''); }
+    if(view!==prevView){ prevView=view; var _y=SCR[view]||0; setTimeout(function(){window.scrollTo(0,_y)},0); }
+    UI.view=view; UI.scr=SCR; S.s('yz4_ui',UI);
+  }catch(e){}
 }
+window.addEventListener('scroll',function(){ SCR[view]=window.scrollY; },{passive:true});
+window.addEventListener('popstate',function(e){
+  var v=(e.state&&e.state.v)||'home';
+  lastPushed=v; view=v; render();
+});
 function renderExamPick(){
   document.body.classList.remove('hasbar');
   document.getElementById('ttl').textContent='考试';
@@ -578,6 +590,13 @@ document.addEventListener('keydown',e=>{
   } else if(view==='exam'&&E.on&&!E.sub&&/^[1-4]$/.test(e.key)){E.ans[E.i]=+e.key-1;renderExam()}
 });
 if(!LSOK)document.getElementById('lsWarn').innerHTML=`<div class="warnbar">浏览器禁用了本地存储，记录不会保存。</div>`;
+try{
+  var _u=S.g('yz4_ui',null);
+  if(_u&&_u.view&&['modes','chapters','content','stats','wrong'].indexOf(_u.view)>=0) view=_u.view;
+  if(_u&&_u.scr) SCR=_u.scr;
+}catch(e){}
+try{ history.replaceState({v:view},''); }catch(e){}
+lastPushed=view; prevView=view;
 render();
 </script>
 </body>

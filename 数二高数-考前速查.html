@@ -154,12 +154,19 @@ function render(){
   else if(view==="eg")renderEg();
   else renderDetail();
   window.scrollTo(0,0);
+  if(view!==lastPushed){ lastPushed=view; try{ history.pushState({v:view},""); }catch(e){} }
 }
+window.addEventListener("popstate",function(e){
+  var v=(e.state&&e.state.v)||"home"; view=v; lastPushed=v; render();
+});
+let lastPushed=null;
 document.getElementById("back").onclick=()=>{
   if(view==="detail"){view="block";render()}
   else if(view==="eg"){view="detail";render()}
   else {view="home";render()}
 };
+try{ history.replaceState({v:view},""); }catch(e){}
+lastPushed=view;
 render();
 </script>
 </body>
