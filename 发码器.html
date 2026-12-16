@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>发码器</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#f7f8fa;color:#15181c;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;padding:24px 18px}
+.wrap{max-width:440px;margin:0 auto;background:#fff;border:1px solid #e8eaed;border-radius:18px;padding:24px 20px}
+h1{margin:0 0 4px;font-size:18px;font-weight:600}
+.sub{margin:0 0 20px;font-size:13px;color:#6b7280}
+label{font-size:12.5px;color:#6b7280;display:block;margin:12px 0 6px}
+input{width:100%;border:1px solid #dfe3e8;border-radius:11px;padding:12px 14px;font-size:17px;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px;outline:0;text-transform:uppercase}
+input:focus{border-color:#15181c}
+button{width:100%;margin-top:14px;border:0;background:#15181c;color:#fff;border-radius:11px;padding:13px;font-size:15px;font-family:inherit;cursor:pointer}
+.out{margin-top:16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;letter-spacing:2px;background:#f2f5f9;border-radius:11px;padding:14px;text-align:center;user-select:all;min-height:56px;font-weight:600}
+.hint{font-size:12.5px;color:#8a919b;margin-top:16px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>发码器</h1>
+  <p class="sub">输入买家的设备码，生成激活码</p>
+  <label>买家设备码</label>
+  <input id="dev" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false">
+  <button id="go">生成激活码</button>
+  <div class="out" id="out">—</div>
+  <p class="hint">买家先把加密页面上的「本机设备码」发给你，你填在这里，把下面这串码发给他。<br>这串码只对他的那台设备有效。</p>
+</div>
+<script>
+
+var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function shaBytes(bytes){
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var len=bytes.length, pad=((len+9+63)>>6)<<6, m=new Uint8Array(pad);
+  m.set(bytes); m[len]=0x80;
+  var bits=len*8, dv=new DataView(m.buffer);
+  dv.setUint32(pad-4, bits>>>0); dv.setUint32(pad-8, Math.floor(bits/4294967296));
+  var w=new Uint32Array(64);
+  for(var off=0; off<pad; off+=64){
+    for(var i=0;i<16;i++) w[i]=dv.getUint32(off+i*4);
+    for(var i=16;i<64;i++){
+      var s0=((w[i-15]>>>7)|(w[i-15]<<25))^((w[i-15]>>>18)|(w[i-15]<<14))^(w[i-15]>>>3);
+      var s1=((w[i-2]>>>17)|(w[i-2]<<15))^((w[i-2]>>>19)|(w[i-2]<<13))^(w[i-2]>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(var j=0;j<64;j++){
+      var S1=((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7));
+      var ch=(e&f)^((~e)&g), t1=(h+S1+ch+K[j]+w[j])>>>0;
+      var S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10));
+      var mj=(a&b)^(a&c)^(b&c), t2=(S0+mj)>>>0;
+      h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;
+    H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+  }
+  var out='';for(var i=0;i<8;i++) out += ('00000000'+H[i].toString(16)).slice(-8);
+  return out;
+}
+function sha256hex(str){ return shaBytes(new TextEncoder().encode(str)); }
+
+var SEC="SZZZ-2026";
+function norm(s){return String(s||"").replace(/[^0-9A-Za-z]/g,"").toUpperCase();}
+function codeFor(dev){return sha256hex(SEC+"|"+norm(dev)).slice(0,12).toUpperCase();}
+document.getElementById("go").onclick=function(){
+  var v=norm(document.getElementById("dev").value);
+  if(v.length<6){document.getElementById("out").textContent="设备码太短";return;}
+  var c=codeFor(v);
+  document.getElementById("out").textContent=c.slice(0,4)+"-"+c.slice(4,8)+"-"+c.slice(8);
+};
+</script>
+</body>
+</html>
