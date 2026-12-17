@@ -79,6 +79,7 @@ function renderHome(){
   if(JT.length) h+=`<button class="big" data-v="jt"><b>解题模型</b><i>${JT.length} 个 ›</i></button>`;
   h+=`<a class="big" href="普物-答题格式.html"><b>答题格式</b><i>›</i></a>`;
   h+=`<a class="big" href="普物-易混与模板.html"><b>易混与模板</b><i>›</i></a>`;
+  h+=`<button class="big" data-v="units"><b>单位速查</b><i>›</i></button>`;
   h+=`<button class="big" data-v="font"><b>字号</b><i>${ZOOMS.find(z=>z[1]===zoom)[0]} ›</i></button>`;
   document.getElementById("main").innerHTML=h;
   document.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>{curK=el.dataset.k;view="kn";render()});
@@ -140,6 +141,15 @@ function renderJtd(){
   const l=document.getElementById("jtLnk");
   if(l) l.onclick=()=>{ curK=j.link.k; curM=j.link.m; view="model"; render(); };
 }
+function renderUnits(){
+  const seen=new Set(); const rows=[];
+  KN.forEach(k=>{(k.units||[]).forEach(u=>{const key=u[0]+"|"+u[1]; if(!seen.has(key)){seen.add(key); rows.push(u);}});});
+  document.getElementById("ttl").textContent="单位速查";
+  document.getElementById("main").innerHTML=
+    `<h1>${document.title} · 单位速查</h1><div class="unit">`+
+    rows.map(u=>`<div class="u"><span>${esc(u[0])}</span><em>${esc(u[1])}</em></div>`).join("")+
+    `</div>`;
+}
 function renderFont(){
   document.getElementById("ttl").textContent="字号";
   document.getElementById("main").innerHTML=
@@ -157,6 +167,7 @@ function render(){
   else if(view==="model")renderModel();
   else if(view==="jt")renderJt();
   else if(view==="jtd")renderJtd();
+  else if(view==="units")renderUnits();
   else if(view==="font")renderFont();
   try{ localStorage.setItem("phy_pos_"+PAGEKEY, JSON.stringify({view:view,k:curK,m:curM,j:curJ})); }catch(e){}
   if(view!==lastPushed){ lastPushed=view; try{ history.pushState({v:view}, ""); }catch(e){} }
