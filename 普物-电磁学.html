@@ -78,7 +78,7 @@ function renderHome(){
   h+=KN.map(k=>`<button class="big" data-k="${k.id}"><b>${esc(k.code)}　${esc(k.name)}</b><i>${k.models.length} 个模型 ›</i></button>`).join("");
   if(JT.length) h+=`<button class="big" data-v="jt"><b>解题模型</b><i>${JT.length} 个 ›</i></button>`;
   h+=`<a class="big" href="普物-答题格式.html"><b>答题格式</b><i>›</i></a>`;
-  h+=`<a class="big" href="普物-易混与模板.html"><b>易混与模板</b><i>›</i></a>`;
+  h+=`<a class="big" href="普物-电磁学-易混模板.html"><b>易混与模板</b><i>›</i></a>`;
   h+=`<button class="big" data-v="units"><b>单位速查</b><i>›</i></button>`;
   h+=`<button class="big" data-v="font"><b>字号</b><i>${ZOOMS.find(z=>z[1]===zoom)[0]} ›</i></button>`;
   document.getElementById("main").innerHTML=h;

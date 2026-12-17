@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>普物 · 近代物理 · 易混与模板</title>
+<style>
+:root{--ink:#15181c;--sub:#6b7280;--line:#e8eaed}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px;min-height:50px}
+.back{border:0;background:none;font-size:21px;line-height:1;color:var(--ink);cursor:pointer;padding:2px 10px 2px 0;font-family:inherit}
+.t-title{font-size:16px;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:0 16px}
+h1{margin:22px 0 18px;font-size:20px;font-weight:600}
+.big{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:15px;padding:20px 18px;margin-bottom:12px;cursor:pointer;font-family:inherit}
+.big:active{background:#fafbfc}
+.big b{font-size:18px;font-weight:600}
+.big i{font-style:normal;font-size:13px;color:#b6bcc5}
+.dtag{display:inline-block;font-size:11.5px;color:#5b6b7c;background:#eef2f7;border-radius:5px;padding:2px 8px;margin:16px 0 10px}
+h2.dtitle{font-size:20px;line-height:1.45;margin:0 0 14px;font-weight:600}
+.sech{font-size:15px;font-weight:600;margin:22px 0 10px;padding-left:10px;border-left:3px solid #cfd7e3}
+.ln{background:#f7f8fa;border-radius:12px;padding:12px 14px;margin-bottom:9px;font-size:15px;line-height:1.9}
+.fnt{display:flex;gap:10px;margin:18px 0 12px}
+.fbt{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 6px 10px;font-size:13px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--sub)}
+.fbt.on{border-color:var(--ink);color:var(--ink);font-weight:600;background:#f6f8fb}
+.fbt span{line-height:1;font-weight:600;color:var(--ink)}
+.fnote{font-size:13px;color:var(--sub);margin:0 0 14px}
+.fpre{border:1px solid var(--line);border-radius:12px;padding:14px 15px;font-size:15px;line-height:1.9;color:#2b323b}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <button class="back" id="back" style="display:none">‹</button>
+  <div class="t-title" id="ttl">普物 · 近代物理 · 易混与模板</div>
+</div></div>
+<main id="main"></main>
+<script>
+const ITEMS = [{"id": "n1", "name": "易混概念对照", "blocks": [{"h": "近代 6 组", "lines": ["<b>光子 vs 电子<\/b>：光子静质量为零、速度 c；电子有静质量、不能达 c", "<b>光电效应 vs 康普顿<\/b>：光电是整份光子被吸收；康普顿是部分能量，波长变长", "<b>光波 vs 物质波<\/b>：都 λ = h/p，但来源不同", "<b>不确定关系<\/b>：Δx·Δp ≥ ħ/2 说的是“固有不确定性”，不是测量误差", "<b>玻尔三条假设<\/b>：定态、跃迁、角动量量子化 L = nħ", "<b>能级与光谱<\/b>：Eₙ = −13.6/n² eV，n 越大能级越密"]}]}, {"id": "n2", "name": "典型题解法模板", "blocks": [{"h": "六条模板", "lines": ["① 光电效应：hν = A + Eₖ；红限 ν₀ = A/h；截止电压 eUₐ = Eₖ", "② 康普顿：Δλ = λ_C(1 − cosθ)，λ_C = 2.43×10⁻¹² m", "③ 德布罗意：λ = h/p = h/√(2mEₖ)", "④ 不确定关系：Δx·Δp ≥ ħ/2（数量级估算）", "⑤ 玻尔模型：Eₙ = −13.6/n² eV；hν = E₂ − E₁", "⑥ 氢光谱：1/λ = R(1/m² − 1/n²)"]}]}, {"id": "n3", "name": "例题演示", "blocks": [{"h": "四个标准算例", "lines": ["<b>光电效应<\/b>：A = 2.0 eV，λ = 400 nm ⇒ hν = 3.1 eV ⇒ Eₖ = 1.1 eV", "<b>康普顿<\/b>：θ = 90° ⇒ Δλ = λ_C = 2.43 pm", "<b>德布罗意<\/b>：电子 Eₖ = 100 eV ⇒ λ = h/√(2mEₖ) = 0.123 nm", "<b>氢光谱<\/b>：n = 2 → 1 ⇒ hν = 10.2 eV ⇒ λ = 121.6 nm"]}]}];
+const ZOOMS=[["小",0.9],["标准",1],["大",1.12],["特大",1.25]];
+let zoom=Number(localStorage.getItem("phymix_近代物理_zoom")||1);
+document.body.style.zoom=zoom;
+let view="home", cur=null, lastPushed=null;
+function renderHome(){
+  document.getElementById("ttl").textContent="普物 · 近代物理 · 易混与模板";
+  document.getElementById("main").innerHTML=`<h1>普物 · 近代物理 · 易混与模板</h1>`+
+    ITEMS.map(it=>`<button class="big" data-i="${it.id}"><b>${it.name}</b></button>`).join("")+
+    `<button class="big" data-v="font"><b>字号</b><i>${ZOOMS.find(z=>z[1]===zoom)[0]} ›</i></button>`;
+  document.querySelectorAll("[data-i]").forEach(el=>el.onclick=()=>{cur=el.dataset.i;view="detail";render()});
+  document.querySelectorAll("[data-v]").forEach(el=>el.onclick=()=>{view="font";render()});
+}
+function renderDetail(){
+  const it=ITEMS.find(x=>x.id===cur);
+  document.getElementById("ttl").textContent=it.name;
+  let h=`<div class="dtag">普物 · 近代物理 · 易混与模板</div><h2 class="dtitle">${it.name}</h2>`;
+  it.blocks.forEach(b=>{
+    h+=`<div class="sech">${b.h}</div>`;
+    b.lines.forEach(l=>{ h+=`<div class="ln">${l}</div>`; });
+  });
+  document.getElementById("main").innerHTML=h;
+}
+function renderFont(){
+  document.getElementById("ttl").textContent="字号";
+  document.getElementById("main").innerHTML=
+    `<div class="fnt">`+ZOOMS.map(([n,v])=>`<button class="fbt ${v===zoom?"on":""}" data-z="${v}"><span style="font-size:${16*v}px">考</span>${n}</button>`).join("")+
+    `</div><p class="fnote">点一下就改，所有页面一起变</p>
+     <div class="fpre">预览：等温 ΔE = 0、Q = W；绝热 Q = 0</div>`;
+  document.querySelectorAll("[data-z]").forEach(el=>el.onclick=()=>{
+    zoom=Number(el.dataset.z); localStorage.setItem("phymix_近代物理_zoom",zoom); document.body.style.zoom=zoom; render();
+  });
+}
+function render(){
+  document.getElementById("back").style.display = view==="home"?"none":"block";
+  if(view==="home")renderHome();
+  else if(view==="detail")renderDetail();
+  else if(view==="font")renderFont();
+  try{ localStorage.setItem("phymix_近代物理_pos", JSON.stringify({view:view,cur:cur})); }catch(e){}
+  if(view!==lastPushed){ lastPushed=view; try{ history.pushState({v:view}, ""); }catch(e){} }
+  window.scrollTo(0,0);
+}
+window.addEventListener("popstate",function(e){
+  var v=(e.state&&e.state.v)||"home"; lastPushed=v; view=v; render();
+});
+document.getElementById("back").onclick=()=>{ view="home"; render(); };
+try{
+  var POS=JSON.parse(localStorage.getItem("phymix_近代物理_pos")||"null");
+  if(POS && POS.view && POS.view!=="font"){ view=POS.view; cur=POS.cur; if(!ITEMS.find(x=>x.id===cur)) view="home"; }
+}catch(e){}
+try{ history.replaceState({v:view}, ""); }catch(e){}
+lastPushed=view;
+render();
+</script>
+</body>
+</html>

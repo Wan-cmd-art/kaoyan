@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>普物 · 力学 · 易混与模板</title>
+<style>
+:root{--ink:#15181c;--sub:#6b7280;--line:#e8eaed}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px;min-height:50px}
+.back{border:0;background:none;font-size:21px;line-height:1;color:var(--ink);cursor:pointer;padding:2px 10px 2px 0;font-family:inherit}
+.t-title{font-size:16px;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:0 16px}
+h1{margin:22px 0 18px;font-size:20px;font-weight:600}
+.big{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:15px;padding:20px 18px;margin-bottom:12px;cursor:pointer;font-family:inherit}
+.big:active{background:#fafbfc}
+.big b{font-size:18px;font-weight:600}
+.big i{font-style:normal;font-size:13px;color:#b6bcc5}
+.dtag{display:inline-block;font-size:11.5px;color:#5b6b7c;background:#eef2f7;border-radius:5px;padding:2px 8px;margin:16px 0 10px}
+h2.dtitle{font-size:20px;line-height:1.45;margin:0 0 14px;font-weight:600}
+.sech{font-size:15px;font-weight:600;margin:22px 0 10px;padding-left:10px;border-left:3px solid #cfd7e3}
+.ln{background:#f7f8fa;border-radius:12px;padding:12px 14px;margin-bottom:9px;font-size:15px;line-height:1.9}
+.fnt{display:flex;gap:10px;margin:18px 0 12px}
+.fbt{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 6px 10px;font-size:13px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--sub)}
+.fbt.on{border-color:var(--ink);color:var(--ink);font-weight:600;background:#f6f8fb}
+.fbt span{line-height:1;font-weight:600;color:var(--ink)}
+.fnote{font-size:13px;color:var(--sub);margin:0 0 14px}
+.fpre{border:1px solid var(--line);border-radius:12px;padding:14px 15px;font-size:15px;line-height:1.9;color:#2b323b}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <button class="back" id="back" style="display:none">‹</button>
+  <div class="t-title" id="ttl">普物 · 力学 · 易混与模板</div>
+</div></div>
+<main id="main"></main>
+<script>
+const ITEMS = [{"id": "m1", "name": "易混概念对照", "blocks": [{"h": "力学 8 组", "lines": ["<b>位移 vs 路程<\/b>：位移是矢量（只看初末位置），路程是标量（轨迹长度）", "<b>平均速度 vs 平均速率<\/b>：Δr/Δt（矢量） vs 路程/Δt（标量）", "<b>速度 vs 速率<\/b>：速度是矢量；速率是速度的大小", "<b>动量 vs 动能<\/b>：p = mv 是矢量；Eₖ = ½mv² 是标量", "<b>冲量 vs 功<\/b>：I = ∫F dt（N·s）是矢量；W = ∫F·dr（J）是标量", "<b>保守力 vs 非保守力<\/b>：做功与路径无关才有势能；摩擦力做功与路径有关", "<b>动量守恒条件<\/b>：合外力 = 0（某方向合外力为零，该方向守恒）", "<b>角动量守恒条件<\/b>：合外力矩 = 0（合外力为零不一定力矩为零）"]}]}, {"id": "m2", "name": "典型题解法模板", "blocks": [{"h": "六条模板", "lines": ["① 运动学两类：给 r(t) → 求导得 v、a；给 a → 积分，用初始条件定常数", "② 圆周运动：aₜ = dv/dt（切向），aₙ = v²/R（法向），a = √(aₜ²+aₙ²)", "③ 牛顿第二定律：选对象 → 受力分析 → 建坐标 → 列分量方程 → 解", "④ 动量：先判断哪一方向守恒 → 设正方向 → 列 Σmv = Σmv′", "⑤ 角动量：选同一参考点 → M = dL/dt；M = 0 ⇒ L = 常量", "⑥ 功与能：动能定理 W = ΔEₖ；判断只有保守力做功 ⇒ 机械能守恒"]}]}, {"id": "m3", "name": "例题演示", "blocks": [{"h": "四个标准算例", "lines": ["<b>碰撞<\/b>：m = 0.2 kg，v = 3 m/s，撞静止 M = 0.4 kg 粘在一起：0.2×3 = 0.6v′ ⇒ v′ = 1 m/s", "<b>圆周<\/b>：v = 3 m/s，R = 2 m：aₙ = v²/R = 4.5 m/s²", "<b>动能定理<\/b>：F = 10 N 沿 x 拉 2 kg，从 0 到 3 m：W = 30 J ⇒ v = √(2W/m) = 5.5 m/s", "<b>角动量守恒<\/b>：绳缩短到一半：L = mvr 守恒 ⇒ v 变 2 倍"]}]}];
+const ZOOMS=[["小",0.9],["标准",1],["大",1.12],["特大",1.25]];
+let zoom=Number(localStorage.getItem("phymix_力学_zoom")||1);
+document.body.style.zoom=zoom;
+let view="home", cur=null, lastPushed=null;
+function renderHome(){
+  document.getElementById("ttl").textContent="普物 · 力学 · 易混与模板";
+  document.getElementById("main").innerHTML=`<h1>普物 · 力学 · 易混与模板</h1>`+
+    ITEMS.map(it=>`<button class="big" data-i="${it.id}"><b>${it.name}</b></button>`).join("")+
+    `<button class="big" data-v="font"><b>字号</b><i>${ZOOMS.find(z=>z[1]===zoom)[0]} ›</i></button>`;
+  document.querySelectorAll("[data-i]").forEach(el=>el.onclick=()=>{cur=el.dataset.i;view="detail";render()});
+  document.querySelectorAll("[data-v]").forEach(el=>el.onclick=()=>{view="font";render()});
+}
+function renderDetail(){
+  const it=ITEMS.find(x=>x.id===cur);
+  document.getElementById("ttl").textContent=it.name;
+  let h=`<div class="dtag">普物 · 力学 · 易混与模板</div><h2 class="dtitle">${it.name}</h2>`;
+  it.blocks.forEach(b=>{
+    h+=`<div class="sech">${b.h}</div>`;
+    b.lines.forEach(l=>{ h+=`<div class="ln">${l}</div>`; });
+  });
+  document.getElementById("main").innerHTML=h;
+}
+function renderFont(){
+  document.getElementById("ttl").textContent="字号";
+  document.getElementById("main").innerHTML=
+    `<div class="fnt">`+ZOOMS.map(([n,v])=>`<button class="fbt ${v===zoom?"on":""}" data-z="${v}"><span style="font-size:${16*v}px">考</span>${n}</button>`).join("")+
+    `</div><p class="fnote">点一下就改，所有页面一起变</p>
+     <div class="fpre">预览：等温 ΔE = 0、Q = W；绝热 Q = 0</div>`;
+  document.querySelectorAll("[data-z]").forEach(el=>el.onclick=()=>{
+    zoom=Number(el.dataset.z); localStorage.setItem("phymix_力学_zoom",zoom); document.body.style.zoom=zoom; render();
+  });
+}
+function render(){
+  document.getElementById("back").style.display = view==="home"?"none":"block";
+  if(view==="home")renderHome();
+  else if(view==="detail")renderDetail();
+  else if(view==="font")renderFont();
+  try{ localStorage.setItem("phymix_力学_pos", JSON.stringify({view:view,cur:cur})); }catch(e){}
+  if(view!==lastPushed){ lastPushed=view; try{ history.pushState({v:view}, ""); }catch(e){} }
+  window.scrollTo(0,0);
+}
+window.addEventListener("popstate",function(e){
+  var v=(e.state&&e.state.v)||"home"; lastPushed=v; view=v; render();
+});
+document.getElementById("back").onclick=()=>{ view="home"; render(); };
+try{
+  var POS=JSON.parse(localStorage.getItem("phymix_力学_pos")||"null");
+  if(POS && POS.view && POS.view!=="font"){ view=POS.view; cur=POS.cur; if(!ITEMS.find(x=>x.id===cur)) view="home"; }
+}catch(e){}
+try{ history.replaceState({v:view}, ""); }catch(e){}
+lastPushed=view;
+render();
+</script>
+</body>
+</html>
