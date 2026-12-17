@@ -17,6 +17,7 @@ main{max-width:720px;margin:0 auto;padding:0 16px}
 h1{margin:22px 0 18px;font-size:20px;font-weight:600}
 .big{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:15px;padding:20px 18px;margin-bottom:12px;cursor:pointer;font-family:inherit}
 .big:active{background:#fafbfc}
+a.big{text-decoration:none;color:inherit}
 .big b{font-size:18px;font-weight:600}
 .big i{font-style:normal;font-size:13px;color:#b6bcc5}
 .row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:16px 2px;cursor:pointer;font-family:inherit}
@@ -138,7 +139,7 @@ function renderHome(){
   document.getElementById("ttl").textContent="普物 · 力学";
   document.getElementById("main").innerHTML=`<h1>普物 · 力学</h1>`+
     KN.map(k=>`<button class="big" data-k="${k.id}"><b>${esc(k.name)}</b><i>${k.models.length} 个模型 ›</i></button>`).join("")+
-    `<button class="big" data-v="font"><b>字号</b><i>${ZOOMS.find(z=>z[1]===zoom)[0]} ›</i></button>`;
+    `<a class="big" href="普物-答题格式.html"><b>答题格式</b><i>›</i></a><button class="big" data-v="font"><b>字号</b><i>${ZOOMS.find(z=>z[1]===zoom)[0]} ›</i></button>`;
   document.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>{curK=el.dataset.k;view="kn";render()});
   document.querySelectorAll("[data-v]").forEach(el=>el.onclick=()=>{view="font";render()});
 }

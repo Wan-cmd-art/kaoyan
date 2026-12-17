@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>普物 · 答题格式</title>
+<style>
+:root{--ink:#15181c;--sub:#6b7280;--line:#e8eaed}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px;min-height:50px}
+.back{border:0;background:none;font-size:21px;line-height:1;color:var(--ink);cursor:pointer;padding:2px 10px 2px 0;font-family:inherit}
+.t-title{font-size:16px;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:0 16px}
+h1{margin:22px 0 18px;font-size:20px;font-weight:600}
+.big{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:15px;padding:20px 18px;margin-bottom:12px;cursor:pointer;font-family:inherit}
+.big:active{background:#fafbfc}
+.big b{font-size:18px;font-weight:600}
+.big i{font-style:normal;font-size:13px;color:#b6bcc5}
+.dtag{display:inline-block;font-size:11.5px;color:#5b6b7c;background:#eef2f7;border-radius:5px;padding:2px 8px;margin:16px 0 10px}
+h2.dtitle{font-size:20px;line-height:1.45;margin:0 0 14px;font-weight:600}
+.sech{font-size:15px;font-weight:600;margin:22px 0 10px;padding-left:10px;border-left:3px solid #cfd7e3}
+.ln{background:#f7f8fa;border-radius:12px;padding:12px 14px;margin-bottom:9px;font-size:15px;line-height:1.9}
+.fnt{display:flex;gap:10px;margin:18px 0 12px}
+.fbt{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 6px 10px;font-size:13px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--sub)}
+.fbt.on{border-color:var(--ink);color:var(--ink);font-weight:600;background:#f6f8fb}
+.fbt span{line-height:1;font-weight:600;color:var(--ink)}
+.fnote{font-size:13px;color:var(--sub);margin:0 0 14px}
+.fpre{border:1px solid var(--line);border-radius:12px;padding:14px 15px;font-size:15px;line-height:1.9;color:#2b323b}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <button class="back" id="back" style="display:none">‹</button>
+  <div class="t-title" id="ttl">普物 · 答题格式</div>
+</div></div>
+<main id="main"></main>
+<script>
+const ITEMS = [{"id": "g1", "name": "五步格式", "blocks": [{"h": "按这五步写", "lines": ["① 定对象、定过程：取 m₁、m₂ 为系统，从碰前到碰后", "② 写依据：由动量守恒定律 / 由机械能守恒定律 / 由高斯定理", "③ 写原始方程（用符号，不代数字）", "④ 代入数据或条件", "⑤ 得结果 + 单位；矢量标方向"]}, {"h": "一句话口诀", "lines": ["先写“由……定律”，再写公式，再代数，最后答。"]}]}, {"id": "g2", "name": "常见依据句", "blocks": [{"h": "力学", "lines": ["由牛顿第二定律：F = ma（先隔离体、受力分析）", "由动量定理：I = Δp；系统动量守恒：Σmᵢvᵢ = 常量", "由角动量守恒：合外力矩 M = 0", "由动能定理：W = ΔEₖ；由机械能守恒（只有保守力做功）"]}, {"h": "热学", "lines": ["由理想气体状态方程：pV = νRT", "由热力学第一定律：Q = ΔE + W", "绝热过程：pVᵞ = 常量", "循环效率 η = W/Q₁；卡诺 η = 1 − T₂/T₁"]}, {"h": "电磁学", "lines": ["由高斯定理：∮E·dS = q/ε₀（对称场）", "由安培环路定理：∮B·dl = μ₀ΣI", "由毕奥-萨伐尔定律：dB = μ₀Idl×r̂/(4πr²)", "由法拉第电磁感应定律：ε = −dΦ/dt；方向由楞次定律"]}, {"h": "光学", "lines": ["由光程差公式：δ = n₂r₂ − n₁r₁", "由双缝干涉明纹条件：d·sinθ = kλ", "由单缝衍射暗纹条件：a·sinθ = kλ", "由马吕斯定律：I = I₀cos²θ"]}, {"h": "近代物理", "lines": ["由光电效应方程：hν = A + Eₖ", "由康普顿公式：Δλ = (h/m₀c)(1−cosθ)", "由德布罗意关系：λ = h/p；由不确定关系：ΔxΔp ≥ ħ/2", "由玻尔理论：hν = E₂ − E₁"]}]}, {"id": "g3", "name": "示范一段", "blocks": [{"h": "题目", "lines": ["质量 m 的小球以 v 与静止的 M 球正碰，碰后粘在一起，求碰后共同速度。"]}, {"h": "按格式写", "lines": ["（1）取两球为系统。碰撞过程水平方向合外力为零。", "（2）由动量守恒定律：mv = (m + M)v′", "（3）代入 m = 0.2 kg，v = 3 m/s，M = 0.4 kg：0.2×3 = 0.6v′", "（4）解得 v′ = 1 m/s，方向与原速度方向相同。"]}]}, {"id": "g4", "name": "扣分点", "blocks": [{"h": "最常丢分", "lines": ["只写公式，不写“由……定律”", "符号没先定义（m₁、v₁ 是什么）", "矢量不写方向", "结果不带单位", "跳过原始方程，直接代数"]}]}];
+const ZOOMS=[["小",0.9],["标准",1],["大",1.12],["特大",1.25]];
+let zoom=Number(localStorage.getItem("phyfmt_zoom")||1);
+document.body.style.zoom=zoom;
+let view="home", cur=null, lastPushed=null;
+function renderHome(){
+  document.getElementById("ttl").textContent="普物 · 答题格式";
+  document.getElementById("main").innerHTML=`<h1>普物 · 答题格式</h1>`+
+    ITEMS.map(it=>`<button class="big" data-i="${it.id}"><b>${it.name}</b></button>`).join("")+
+    `<button class="big" data-v="font"><b>字号</b><i>${ZOOMS.find(z=>z[1]===zoom)[0]} ›</i></button>`;
+  document.querySelectorAll("[data-i]").forEach(el=>el.onclick=()=>{cur=el.dataset.i;view="detail";render()});
+  document.querySelectorAll("[data-v]").forEach(el=>el.onclick=()=>{view="font";render()});
+}
+function renderDetail(){
+  const it=ITEMS.find(x=>x.id===cur);
+  document.getElementById("ttl").textContent=it.name;
+  let h=`<div class="dtag">普物 · 答题格式</div><h2 class="dtitle">${it.name}</h2>`;
+  it.blocks.forEach(b=>{
+    h+=`<div class="sech">${b.h}</div>`;
+    b.lines.forEach(l=>{ h+=`<div class="ln">${l}</div>`; });
+  });
+  document.getElementById("main").innerHTML=h;
+}
+function renderFont(){
+  document.getElementById("ttl").textContent="字号";
+  document.getElementById("main").innerHTML=
+    `<div class="fnt">`+ZOOMS.map(([n,v])=>`<button class="fbt ${v===zoom?"on":""}" data-z="${v}"><span style="font-size:${16*v}px">考</span>${n}</button>`).join("")+
+    `</div><p class="fnote">点一下就改，所有页面一起变</p>
+     <div class="fpre">预览：由动量守恒定律：mv = (m+M)v′</div>`;
+  document.querySelectorAll("[data-z]").forEach(el=>el.onclick=()=>{
+    zoom=Number(el.dataset.z); localStorage.setItem("phyfmt_zoom",zoom); document.body.style.zoom=zoom; render();
+  });
+}
+function render(){
+  document.getElementById("back").style.display = view==="home"?"none":"block";
+  if(view==="home")renderHome();
+  else if(view==="detail")renderDetail();
+  else if(view==="font")renderFont();
+  try{ localStorage.setItem("phyfmt_pos", JSON.stringify({view:view,cur:cur})); }catch(e){}
+  if(view!==lastPushed){ lastPushed=view; try{ history.pushState({v:view}, ""); }catch(e){} }
+  window.scrollTo(0,0);
+}
+window.addEventListener("popstate",function(e){
+  var v=(e.state&&e.state.v)||"home"; lastPushed=v; view=v; render();
+});
+document.getElementById("back").onclick=()=>{ view="home"; render(); };
+try{
+  var POS=JSON.parse(localStorage.getItem("phyfmt_pos")||"null");
+  if(POS && POS.view && POS.view!=="font"){ view=POS.view; cur=POS.cur; if(!ITEMS.find(x=>x.id===cur)) view="home"; }
+}catch(e){}
+try{ history.replaceState({v:view}, ""); }catch(e){}
+lastPushed=view;
+render();
+</script>
+</body>
+</html>
