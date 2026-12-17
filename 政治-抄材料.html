@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>政治 · 抄材料</title>
+<style>
+:root{--ink:#15181c;--sub:#6b7280;--line:#e8eaed;--soft:#f7f8fa}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px;min-height:50px}
+.back{border:0;background:none;font-size:21px;line-height:1;color:var(--ink);cursor:pointer;padding:2px 10px 2px 0;font-family:inherit}
+.t-title{font-size:16px;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:0 16px}
+h1{margin:22px 0 18px;font-size:20px;font-weight:600}
+.big{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:15px;padding:20px 18px;margin-bottom:12px;cursor:pointer;font-family:inherit}
+.big:active{background:#fafbfc}
+.big b{font-size:18px;font-weight:600}
+.big i{font-style:normal;font-size:13px;color:#b6bcc5}
+.dtag{display:inline-block;font-size:11.5px;color:#5b6b7c;background:#eef2f7;border-radius:5px;padding:2px 8px;margin:16px 0 10px}
+h2.dtitle{font-size:20px;line-height:1.45;margin:0 0 14px;font-weight:600}
+.sech{font-size:15px;font-weight:600;margin:22px 0 10px;padding-left:10px;border-left:3px solid #cfd7e3}
+.ln{background:#f7f8fa;border-radius:12px;padding:12px 14px;margin-bottom:9px;font-size:15px;line-height:1.9}
+.ln b{font-weight:600}
+.fnt{display:flex;gap:10px;margin:18px 0 12px}
+.fbt{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 6px 10px;font-size:13px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--sub)}
+.fbt.on{border-color:var(--ink);color:var(--ink);font-weight:600;background:#f6f8fb}
+.fbt span{line-height:1;font-weight:600;color:var(--ink)}
+.fnote{font-size:13px;color:var(--sub);margin:0 0 14px}
+.fpre{border:1px solid var(--line);border-radius:12px;padding:14px 15px;font-size:15px;line-height:1.9;color:#2b323b}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <button class="back" id="back" style="display:none">‹</button>
+  <div class="t-title" id="ttl">政治 · 抄材料</div>
+</div></div>
+<main id="main"></main>
+<script>
+const ITEMS = [{"id": "p1", "name": "阅卷标准", "blocks": [{"h": "注意事项", "lines": ["字数不能太少，也别太满，适可而止", "卷面整洁，让人看得舒服", "写字要快：别纠结写什么，笔不能停", "别只说空话喊口号：抄材料 + 凑字数"]}, {"h": "阅卷四条", "lines": ["初印象：卷面书写 → 人能看懂，不写歪，少打叉", "逻辑层次 → 分段不分点", "是否切题 → 每段第一句扣题，最后再点题（可再抄一遍题干）", "内容翔实 → 抄材料 + 凑字数"]}, {"h": "分数参考（2026 第34题）", "lines": ["抄材料答案：水区约 8 分 / 普通约 7 分 / 旱区约 6 分", "纯抄：水区 6—7 分 / 普通 5—6 分 / 旱区 3—4 分"]}]}, {"id": "p2", "name": "抄材料", "blocks": [{"h": "抄什么", "lines": ["材料 —— 不同题目的材料也能互抄", "题干 —— 题干分身之术", "选择题 —— 新思想和时政的选择题，好说法直接用"]}, {"h": "哪些不能抄", "lines": ["文学化表达、人名不要抄", "尽量避免具体数字"]}, {"h": "直接猛抄", "lines": ["删减冗余部分（无关的重复），剩下直接抄", "最符合材料的放前面，不太符合的往后凑字数", "字数实在不够再去抄选择题"]}, {"h": "换着花样抄（降重）", "lines": ["① 同义替换　② 句式变换　③ 拓展补充　④ 概括归纳"]}]}, {"id": "p3", "name": "13 个角度", "blocks": [{"h": "① 先戴帽子（A 是什么）", "lines": ["（重要）基础、保障、支撑、支柱、关键、精髓", "使命任务、应有之义", "必然要求、本质要求、重要需求、必要条件", "重要性、重要原因、重要力量、重要任务", "伟大复兴、现代化、时代要求、人民需求", "（顺应）发展规律、时代潮流……", "避开「根本」「首要」这种词"]}, {"h": "② 13 个角度（每格 3 句）", "lines": ["<b>党的领导<\/b>：最本质的特征、最大优势；最高政治领导力量，党中央集中统一领导是最高政治原则；根本所在、命脉所在、根本保证", "<b>理论 / 经验<\/b>：坚持“两个结合”，推进马克思主义中国化时代化；习近平新时代中国特色社会主义思想；总结百年奋斗历史经验，理论创新与实践创新良性互动", "<b>制度（优越）<\/b>：制度问题根本性、全局性、稳定性、长期性，制度稳则国家稳；集中力量办大事，转化为治理效能；治理体系和治理能力现代化", "<b>路线 / 道路<\/b>：中国特色社会主义是根本成就、根本方向、必由之路；坚持党的全面领导是必由之路；保持战略定力，不走封闭僵化老路、不走改旗易帜邪路", "<b>历史<\/b>：四个历史时期的伟大成就；历史和人民选择了中国共产党，党史是最生动、最有说服力的教科书；以史为鉴、开创未来", "<b>未来<\/b>：全面建成社会主义现代化强国、全面推进中华民族伟大复兴是中心任务；回答中国之问、世界之问、人民之问、时代之问；以中国式现代化推进民族复兴", "<b>人民<\/b>：全过程人民民主是本质属性，最广泛、最真实、最管用；发展为了人民、依靠人民、成果由人民共享；尊重人民主体地位，推动共同富裕", "<b>文化<\/b>：中华优秀传统文化是根和魂；坚持“两个结合”；文化自信是更基本、更深沉、更持久的力量", "<b>现实<\/b>：社会主义初级阶段是最大国情、最大实际；社会主要矛盾；坚持一切从实际出发", "<b>（国际）环境<\/b>：百年未有之大变局加速演进，进入新的动荡变革期；单边主义、保护主义抬头，但开放合作仍是历史潮流；践行真正的多边主义，推动构建人类命运共同体", "<b>问题<\/b>：发展不平衡不充分仍然突出，有卡点瓶颈；深层次矛盾，风险挑战长期性、复杂性、严峻性；坚持问题导向", "<b>社（会）经（济）<\/b>：经济稳中向好、长期向好的基本面没有改变；取得了……历史性成就；因地制宜发展新质生产力", "<b>需要<\/b>：中国式现代化是全体人民共同富裕的现代化；满足人民日益增长的美好生活需要，增强获得感、幸福感、安全感；物质文明和精神文明相协调"]}]}, {"id": "p4", "name": "怎么用", "blocks": [{"h": "用法", "lines": ["13 个角度 = 「A 为什么重要」的 13 种说法", "任选 2~3 个 + 材料细节，即可成段"]}, {"h": "顺序", "lines": ["先定性质（党 · 理 · 制 · 路）", "再讲历史与条件（史 · 未 · 人 · 文 · 现 · 环）", "最后落到需要（问 · 经 · 需）"]}, {"h": "写法", "lines": ["每句独立成段：段首扣题，段尾点题，必要时再抄一遍题干", "同一角度不要反复说，一句一个角度", "段与段之间不标序号"]}, {"h": "示范（A = 党的领导）", "lines": ["最本质的特征 → 四个伟大成就 → 人民根本利益 → 因此必须坚持党的全面领导"]}, {"h": "两个口头禅", "lines": ["怎么做：我们必须…… / 我们不可能不……", "出现两个东西：区别 · 联系 · 分割 · 发展 · 不能"]}]}, {"id": "p5", "name": "万能模板", "blocks": [{"h": "模板（把党换成题目里的 A）", "lines": ["中国共产党是中国特色社会主义事业的领导核心，也是各族人民最可靠的主心骨。", "我国制度的最大优势是中国共产党领导。坚持党的领导，是进一步全面深化改革、推进中国式现代化的根本保证，有利于发挥各方面优势，推动中国特色社会主义事业不断发展。", "只有坚持党的领导，才能更好发挥党和国家的各方面优势，更好推动中国特色社会主义事业不断向前发展。", "因此，要坚持党中央集中统一领导，确保党始终成为中国特色社会主义事业的坚强领导核心。"]}]}];
+const ZOOMS=[["小",0.9],["标准",1],["大",1.12],["特大",1.25]];
+let zoom=Number(localStorage.getItem("copy_zoom")||1);
+document.body.style.zoom=zoom;
+let view="home", cur=null, lastPushed=null;
+
+function renderHome(){
+  document.getElementById("ttl").textContent="政治 · 抄材料";
+  document.getElementById("main").innerHTML=`<h1>政治 · 抄材料</h1>`+
+    ITEMS.map(it=>`<button class="big" data-i="${it.id}"><b>${it.name}</b></button>`).join("")+
+    `<button class="big" data-v="font"><b>字号</b><i>${ZOOMS.find(z=>z[1]===zoom)[0]} ›</i></button>`;
+  document.querySelectorAll("[data-i]").forEach(el=>el.onclick=()=>{cur=el.dataset.i;view="detail";render()});
+  document.querySelectorAll("[data-v]").forEach(el=>el.onclick=()=>{view="font";render()});
+}
+function renderDetail(){
+  const it=ITEMS.find(x=>x.id===cur);
+  document.getElementById("ttl").textContent=it.name;
+  let h=`<div class="dtag">政治 · 抄材料</div><h2 class="dtitle">${it.name}</h2>`;
+  it.blocks.forEach(b=>{
+    h+=`<div class="sech">${b.h}</div>`;
+    b.lines.forEach(l=>{ h+=`<div class="ln">${l}</div>`; });
+  });
+  document.getElementById("main").innerHTML=h;
+}
+function renderFont(){
+  document.getElementById("ttl").textContent="字号";
+  document.getElementById("main").innerHTML=
+    `<div class="fnt">`+ZOOMS.map(([n,v])=>`<button class="fbt ${v===zoom?"on":""}" data-z="${v}"><span style="font-size:${16*v}px">考</span>${n}</button>`).join("")+
+    `</div><p class="fnote">点一下就改，所有页面一起变</p>
+     <div class="fpre">预览：党的领导是中国特色社会主义最本质的特征。</div>`;
+  document.querySelectorAll("[data-z]").forEach(el=>el.onclick=()=>{
+    zoom=Number(el.dataset.z); localStorage.setItem("copy_zoom",zoom); document.body.style.zoom=zoom; render();
+  });
+}
+function render(){
+  document.getElementById("back").style.display = view==="home"?"none":"block";
+  if(view==="home")renderHome();
+  else if(view==="detail")renderDetail();
+  else if(view==="font")renderFont();
+  try{ localStorage.setItem("copy_pos", JSON.stringify({view:view,cur:cur})); }catch(e){}
+  if(view!==lastPushed){ lastPushed=view; try{ history.pushState({v:view}, ""); }catch(e){} }
+  window.scrollTo(0,0);
+}
+window.addEventListener("popstate",function(e){
+  var v=(e.state&&e.state.v)||"home"; lastPushed=v; view=v; render();
+});
+document.getElementById("back").onclick=()=>{ view="home"; render(); };
+try{
+  var POS=JSON.parse(localStorage.getItem("copy_pos")||"null");
+  if(POS && POS.view && POS.view!=="font"){ view=POS.view; cur=POS.cur; if(!ITEMS.find(x=>x.id===cur)) view="home"; }
+}catch(e){}
+try{ history.replaceState({v:view}, ""); }catch(e){}
+lastPushed=view;
+render();
+</script>
+</body>
+</html>
