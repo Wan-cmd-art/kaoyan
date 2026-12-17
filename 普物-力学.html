@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>普物 · 力学</title>
+<style>
+:root{--ink:#15181c;--sub:#6b7280;--line:#e8eaed;--soft:#f7f8fa;--red:#b3261e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px;min-height:50px}
+.back{border:0;background:none;font-size:21px;line-height:1;color:var(--ink);cursor:pointer;padding:2px 10px 2px 0;font-family:inherit}
+.t-title{font-size:16px;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:0 16px}
+h1{margin:22px 0 18px;font-size:20px;font-weight:600}
+.big{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:15px;padding:20px 18px;margin-bottom:12px;cursor:pointer;font-family:inherit}
+.big:active{background:#fafbfc}
+.big b{font-size:18px;font-weight:600}
+.big i{font-style:normal;font-size:13px;color:#b6bcc5}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:16px 2px;cursor:pointer;font-family:inherit}
+.row:active{background:#fafbfc}
+.row .rt{flex:1;font-size:15.5px;font-weight:500;line-height:1.5}
+.row .go{color:#c9ced6;font-size:15px}
+.dtag{display:inline-block;font-size:11.5px;color:#5b6b7c;background:#eef2f7;border-radius:5px;padding:2px 8px;margin:16px 0 10px}
+h2.dtitle{font-size:20px;line-height:1.45;margin:0 0 14px;font-weight:600}
+.fig{background:#fbfcfe;border:1px solid #e9eef5;border-radius:14px;padding:12px 12px 8px;margin-bottom:14px;position:relative}
+.fig svg{display:block;width:100%;height:auto}
+.abtn{position:absolute;right:10px;top:10px;border:1px solid #dde4ee;background:#fff;color:#5b6b7c;border-radius:999px;padding:4px 11px;font-size:12px;font-family:inherit;cursor:pointer}
+.abtn.on{color:#2b6cb0;border-color:#c6dbf1;background:#f2f8ff}
+.when{background:#fbf6ee;border:1px solid #f0e6d6;border-radius:12px;padding:11px 13px;font-size:13.5px;color:#7a5a3a;line-height:1.8;margin-bottom:16px}
+.when b{color:#9a6a2a;margin-right:6px}
+.sech{font-size:15px;font-weight:600;margin:20px 0 10px;padding-left:10px;border-left:3px solid #cfd7e3}
+.ln{background:#f7f8fa;border-radius:12px;padding:12px 14px;margin-bottom:9px;font-size:15.5px;line-height:1.95}
+.tip{font-size:13.5px;color:#6b7280;line-height:1.8;padding-left:2px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.2;margin:0 .2em;position:relative;top:-.06em}
+.fr .n{display:block;border-bottom:1px solid currentColor;padding:0 .28em}
+.fr .d{display:block;padding:0 .28em}
+.fnt{display:flex;gap:10px;margin:18px 0 12px}
+.fbt{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 6px 10px;font-size:13px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--sub)}
+.fbt.on{border-color:var(--ink);color:var(--ink);font-weight:600;background:#f6f8fb}
+.fbt span{line-height:1;font-weight:600;color:var(--ink)}
+.fnote{font-size:13px;color:var(--sub);margin:0 0 14px}
+.fpre{border:1px solid var(--line);border-radius:12px;padding:14px 15px;font-size:15px;line-height:1.9;color:#2b323b}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <button class="back" id="back" style="display:none">‹</button>
+  <div class="t-title" id="ttl">普物 · 力学</div>
+</div></div>
+<main id="main"></main>
+<script>
+const KN = [{"id": "k1", "no": "1.1", "name": "质点运动学", "tag": "位矢 · 速度 · 加速度", "models": [{"id": "m1", "t": "正问题：给 r(t)，求 v、a", "when": "题目直接给运动方程 x(t) 或 r(t)", "fs": ["v = <span class=\"fr\"><span class=\"n\">dr<\/span><span class=\"d\">dt<\/span><\/span>", "a = <span class=\"fr\"><span class=\"n\">dv<\/span><span class=\"d\">dt<\/span><\/span> = <span class=\"fr\"><span class=\"n\">d²r<\/span><span class=\"d\">dt²<\/span><\/span>", "分量：vₓ = <span class=\"fr\"><span class=\"n\">dx<\/span><span class=\"d\">dt<\/span><\/span>，aₓ = <span class=\"fr\"><span class=\"n\">dvₓ<\/span><span class=\"d\">dt<\/span><\/span>"], "tip": "矢量求导，别丢方向的正负号", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs>\n<path id=\"p1\" d=\"M25 118 C 90 40, 170 46, 250 104\" fill=\"none\" stroke=\"#a8b3c0\" stroke-width=\"2\"/>\n<line id=\"rl\" x1=\"25\" y1=\"118\" x2=\"150\" y2=\"62\" stroke=\"#3b4652\" stroke-width=\"1.6\" marker-end=\"url(#ar)\"/>\n<text id=\"rlab\" x=\"72\" y=\"105\" font-size=\"13\" fill=\"#3b4652\">r<\/text>\n<line id=\"vl\" x1=\"150\" y1=\"62\" x2=\"205\" y2=\"48\" stroke=\"#3b4652\" stroke-width=\"1.6\" marker-end=\"url(#ar)\"/>\n<text id=\"vlab\" x=\"205\" y=\"42\" font-size=\"13\" fill=\"#3b4652\">v<\/text>\n<line id=\"al\" x1=\"150\" y1=\"62\" x2=\"178\" y2=\"96\" stroke=\"#b3261e\" stroke-width=\"1.6\" marker-end=\"url(#ar2)\"/>\n<text id=\"alab\" x=\"182\" y=\"108\" font-size=\"13\" fill=\"#b3261e\">a<\/text>\n<circle id=\"pt\" cx=\"150\" cy=\"62\" r=\"4\" fill=\"#15181c\"/>\n<text x=\"28\" y=\"138\" font-size=\"11.5\" fill=\"#8a95a3\">v 沿切线 · a 指向轨迹凹侧<\/text><\/svg>"}, {"id": "m2", "t": "反问题：给 a，积分求 v、r", "when": "给加速度，求速度 / 位置 / 轨迹", "fs": ["v = v₀ + ∫₀ᵗ a dt，r = r₀ + ∫₀ᵗ v dt", "a 为常量：v = v₀ + at，r = r₀ + v₀t + ½at²", "a 是 v 的函数：a = <span class=\"fr\"><span class=\"n\">dv<\/span><span class=\"d\">dt<\/span><\/span> ⇒ <span class=\"fr\"><span class=\"n\">dv<\/span><span class=\"d\">a(v)<\/span><\/span> = dt", "a 是 x 的函数：a = v·<span class=\"fr\"><span class=\"n\">dv<\/span><span class=\"d\">dx<\/span><\/span>"], "tip": "用初始条件定积分常数", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs>\n<line x1=\"40\" y1=\"120\" x2=\"250\" y2=\"120\" stroke=\"#c9d1db\" stroke-width=\"1.4\"/>\n<line x1=\"40\" y1=\"120\" x2=\"40\" y2=\"20\" stroke=\"#c9d1db\" stroke-width=\"1.4\"/>\n<text x=\"26\" y=\"18\" font-size=\"12\" fill=\"#8a95a3\">v<\/text><text x=\"250\" y=\"138\" font-size=\"12\" fill=\"#8a95a3\">t<\/text>\n<path id=\"area\" d=\"M40 120 L40 120 L40 120 Z\" fill=\"#dfe8f3\" opacity=\".9\"/>\n<line x1=\"40\" y1=\"120\" x2=\"230\" y2=\"34\" stroke=\"#3b4652\" stroke-width=\"2\"/>\n<circle id=\"pt2\" cx=\"40\" cy=\"120\" r=\"4\" fill=\"#15181c\"/>\n<line id=\"d2\" x1=\"40\" y1=\"120\" x2=\"40\" y2=\"120\" stroke=\"#b3261e\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/>\n<text x=\"138\" y=\"112\" font-size=\"11.5\" fill=\"#8a95a3\">面积 = 位移<\/text>\n<text x=\"150\" y=\"60\" font-size=\"12\" fill=\"#3b4652\">v = v₀ + at<\/text><\/svg>"}, {"id": "m3", "t": "圆周运动：切向 / 法向", "when": "转圈、曲率、角量（ω、α）", "fs": ["aₜ = <span class=\"fr\"><span class=\"n\">dv<\/span><span class=\"d\">dt<\/span><\/span>，aₙ = <span class=\"fr\"><span class=\"n\">v²<\/span><span class=\"d\">R<\/span><\/span>，a = √(aₜ² + aₙ²)", "ω = <span class=\"fr\"><span class=\"n\">dθ<\/span><span class=\"d\">dt<\/span><\/span>，α = <span class=\"fr\"><span class=\"n\">dω<\/span><span class=\"d\">dt<\/span><\/span>", "v = Rω，aₜ = Rα，aₙ = Rω²", "匀角加速：ω = ω₀ + αt，θ = θ₀ + ω₀t + ½αt²"], "tip": "切向改速度大小，法向改方向", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs>\n<circle cx=\"140\" cy=\"78\" r=\"52\" fill=\"none\" stroke=\"#c9d1db\" stroke-width=\"1.6\"/>\n<circle cx=\"140\" cy=\"78\" r=\"2.6\" fill=\"#8a95a3\"/>\n<text x=\"130\" y=\"86\" font-size=\"11\" fill=\"#8a95a3\">O<\/text>\n<line id=\"rv\" x1=\"140\" y1=\"26\" x2=\"140\" y2=\"78\" stroke=\"#cfd7e3\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>\n<line id=\"v3\" x1=\"140\" y1=\"26\" x2=\"188\" y2=\"26\" stroke=\"#3b4652\" stroke-width=\"1.6\" marker-end=\"url(#ar)\"/>\n<text id=\"v3t\" x=\"190\" y=\"22\" font-size=\"12.5\" fill=\"#3b4652\">v<\/text>\n<line id=\"a3\" x1=\"140\" y1=\"26\" x2=\"140\" y2=\"66\" stroke=\"#b3261e\" stroke-width=\"1.6\" marker-end=\"url(#ar2)\"/>\n<text id=\"a3t\" x=\"146\" y=\"52\" font-size=\"12\" fill=\"#b3261e\">aₙ<\/text>\n<circle id=\"pt3\" cx=\"140\" cy=\"26\" r=\"4\" fill=\"#15181c\"/>\n<text x=\"52\" y=\"22\" font-size=\"11.5\" fill=\"#8a95a3\">aₜ 沿切线<\/text><\/svg>"}]}, {"id": "k2", "no": "1.2", "name": "牛顿定律与守恒", "tag": "三大定律 · 动量 / 角动量 / 机械能守恒", "models": [{"id": "m4", "t": "牛顿第二定律 · 隔离体", "when": "求加速度、由力求运动", "fs": ["F = ma，F = <span class=\"fr\"><span class=\"n\">dp<\/span><span class=\"d\">dt<\/span><\/span>", "分量：ΣFₓ = maₓ，ΣF_y = ma_y", "常见力：重力 mg，弹力 kx，摩擦力 f = μN，引力 <span class=\"fr\"><span class=\"n\">GMm<\/span><span class=\"d\">r²<\/span><\/span>"], "tip": "先受力分析 → 建坐标 → 列方程 → 解", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs>\n<line x1=\"30\" y1=\"118\" x2=\"250\" y2=\"118\" stroke=\"#c9d1db\" stroke-width=\"1.5\"/>\n<line x1=\"30\" y1=\"118\" x2=\"240\" y2=\"42\" stroke=\"#c9d1db\" stroke-width=\"1.6\"/>\n<g id=\"blk\">\n  <path d=\"M96 76 L120 86 L104 104 L80 94 Z\" fill=\"#dfe8f3\" stroke=\"#3b4652\" stroke-width=\"1.5\"/>\n  <line x1=\"100\" y1=\"90\" x2=\"100\" y2=\"132\" stroke=\"#b3261e\" stroke-width=\"1.5\" marker-end=\"url(#ar2)\"/>\n  <text x=\"106\" y=\"132\" font-size=\"12\" fill=\"#b3261e\">mg<\/text>\n  <line x1=\"102\" y1=\"86\" x2=\"78\" y2=\"70\" stroke=\"#3b4652\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/>\n  <text x=\"52\" y=\"70\" font-size=\"12\" fill=\"#3b4652\">N<\/text>\n  <line x1=\"100\" y1=\"90\" x2=\"126\" y2=\"76\" stroke=\"#3b4652\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/>\n  <text x=\"128\" y=\"70\" font-size=\"12\" fill=\"#3b4652\">f<\/text>\n<\/g>\n<text x=\"30\" y=\"24\" font-size=\"11.5\" fill=\"#8a95a3\">隔离体 · 建沿斜面坐标<\/text><\/svg>"}, {"id": "m5", "t": "动量定理与动量守恒", "when": "碰撞、爆炸、反冲", "fs": ["I = ∫F dt = Δp = mv₂ − mv₁", "动量守恒：Σmᵢvᵢ = 常量（合外力为零）", "质心：r_c = <span class=\"fr\"><span class=\"n\">Σmᵢrᵢ<\/span><span class=\"d\">Σmᵢ<\/span><\/span>，v_c = <span class=\"fr\"><span class=\"n\">Σmᵢvᵢ<\/span><span class=\"d\">Σmᵢ<\/span><\/span>", "弹性碰撞：动能也守恒；完全非弹性：碰后共速"], "tip": "某方向合外力为零，该方向动量就守恒", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs>\n<g id=\"b1\"><circle cx=\"70\" cy=\"52\" r=\"16\" fill=\"#dfe8f3\" stroke=\"#3b4652\" stroke-width=\"1.5\"/>\n  <line x1=\"88\" y1=\"52\" x2=\"122\" y2=\"52\" stroke=\"#3b4652\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/>\n  <text x=\"92\" y=\"40\" font-size=\"12\" fill=\"#3b4652\">m₁v₁<\/text><\/g>\n<g id=\"b2\"><circle cx=\"170\" cy=\"52\" r=\"16\" fill=\"#dfe8f3\" stroke=\"#3b4652\" stroke-width=\"1.5\"/>\n  <line x1=\"188\" y1=\"52\" x2=\"222\" y2=\"52\" stroke=\"#3b4652\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/>\n  <text x=\"196\" y=\"40\" font-size=\"12\" fill=\"#3b4652\">m₂v₂<\/text><\/g>\n<text x=\"30\" y=\"96\" font-size=\"12\" fill=\"#8a95a3\">碰前<\/text>\n<g id=\"b3\"><circle cx=\"120\" cy=\"124\" r=\"14\" fill=\"#eef2f7\" stroke=\"#3b4652\" stroke-width=\"1.5\"/>\n  <circle cx=\"146\" cy=\"124\" r=\"14\" fill=\"#eef2f7\" stroke=\"#3b4652\" stroke-width=\"1.5\"/><\/g>\n<text x=\"30\" y=\"130\" font-size=\"12\" fill=\"#8a95a3\">碰后 · 共速<\/text><\/svg>"}, {"id": "m6", "t": "角动量定理与角动量守恒", "when": "有心力、绕定点转动", "fs": ["L = r × mv，|L| = mvr·sin θ", "M = r × F，M = <span class=\"fr\"><span class=\"n\">dL<\/span><span class=\"d\">dt<\/span><\/span>", "守恒：合外力矩 M = 0 ⇒ L = 常量"], "tip": "力矩和角动量要相对同一点", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs>\n<circle cx=\"140\" cy=\"80\" r=\"3\" fill=\"#8a95a3\"/>\n<text x=\"130\" y=\"74\" font-size=\"11\" fill=\"#8a95a3\">O<\/text>\n<line id=\"r6\" x1=\"140\" y1=\"80\" x2=\"212\" y2=\"34\" stroke=\"#3b4652\" stroke-width=\"1.6\" marker-end=\"url(#ar)\"/>\n<text id=\"r6t\" x=\"168\" y=\"46\" font-size=\"13\" fill=\"#3b4652\">r<\/text>\n<line id=\"v6\" x1=\"212\" y1=\"34\" x2=\"244\" y2=\"58\" stroke=\"#3b4652\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/>\n<text id=\"v6t\" x=\"238\" y=\"34\" font-size=\"12.5\" fill=\"#3b4652\">v<\/text>\n<line id=\"f6\" x1=\"212\" y1=\"34\" x2=\"150\" y2=\"74\" stroke=\"#b3261e\" stroke-width=\"1.5\" marker-end=\"url(#ar2)\"/>\n<text id=\"f6t\" x=\"176\" y=\"74\" font-size=\"12\" fill=\"#b3261e\">F<\/text>\n<circle id=\"pt6\" cx=\"212\" cy=\"34\" r=\"4\" fill=\"#15181c\"/>\n<text x=\"30\" y=\"138\" font-size=\"11.5\" fill=\"#8a95a3\">有心力：F 过 O ⇒ 角动量守恒<\/text><\/svg>"}, {"id": "m5b", "t": "功 · 动能定理 · 机械能守恒", "when": "求速度、求高度、看能量转化", "fs": ["W = ∫F·dr，W = ΔEₖ = ½mv² − ½mv₀²", "Eₚ：重力 mgh，弹性 ½kx²，引力 −<span class=\"fr\"><span class=\"n\">GMm<\/span><span class=\"d\">r<\/span><\/span>", "机械能守恒：Eₖ + Eₚ = 常量（只有保守力做功）", "功能原理：W_外 + W_非保内 = ΔE"], "tip": "先看有没有摩擦或外力做功", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs>\n<line x1=\"40\" y1=\"40\" x2=\"120\" y2=\"40\" stroke=\"#c9d1db\" stroke-width=\"2\"/>\n<line x1=\"40\" y1=\"108\" x2=\"240\" y2=\"108\" stroke=\"#c9d1db\" stroke-width=\"1.5\"/>\n<path id=\"spr\" d=\"M120 40 l8 20 l-8 20 l8 20 l-8 20\" fill=\"none\" stroke=\"#3b4652\" stroke-width=\"1.5\"/>\n<g id=\"mass\">\n  <rect x=\"150\" y=\"80\" width=\"42\" height=\"28\" fill=\"#dfe8f3\" stroke=\"#3b4652\" stroke-width=\"1.5\"/>\n  <line x1=\"108\" y1=\"94\" x2=\"70\" y2=\"94\" stroke=\"#3b4652\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/>\n  <text x=\"62\" y=\"86\" font-size=\"12\" fill=\"#3b4652\">v<\/text>\n<\/g>\n<text x=\"30\" y=\"132\" font-size=\"11.5\" fill=\"#8a95a3\">弹簧振子：Eₖ + Eₚ = 常量<\/text><\/svg>"}]}];
+const ZOOMS=[["小",0.9],["标准",1],["大",1.12],["特大",1.25]];
+let zoom=Number(localStorage.getItem("phy_zoom")||1);
+document.body.style.zoom=zoom;
+let view="home", curK=null, curM=null, lastPushed=null;
+let animOn = localStorage.getItem("phy_anim")!=="0";
+let raf=null;
+
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function setL(id,x1,y1,x2,y2){var e=document.getElementById(id); if(!e)return; e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);}
+function setT(id,x,y){var e=document.getElementById(id); if(e){e.setAttribute('x',x);e.setAttribute('y',y);}}
+
+const ANIM={
+ m1:function(t){
+   var p=document.getElementById('p1'); if(!p||!p.getTotalLength) return;
+   var L=p.getTotalLength(), s=(t*0.22)%1, pt=p.getPointAtLength(L*s);
+   var q1=p.getPointAtLength(Math.max(0,L*s-3)), q2=p.getPointAtLength(Math.min(L,L*s+3));
+   var dot=document.getElementById('pt'); dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y);
+   setL('rl',25,118,pt.x,pt.y);
+   var dx=q2.x-q1.x, dy=q2.y-q1.y, n=Math.hypot(dx,dy)||1; dx/=n; dy/=n;
+   setL('vl',pt.x,pt.y,pt.x+dx*46,pt.y+dy*46); setT('vlab',pt.x+dx*50,pt.y+dy*50-4);
+   var ax=q2.x+q1.x-2*pt.x, ay=q2.y+q1.y-2*pt.y, an=Math.hypot(ax,ay)||1;
+   setL('al',pt.x,pt.y,pt.x+ax/an*34,pt.y+ay/an*34); setT('alab',pt.x+ax/an*38+4,pt.y+ay/an*38+6);
+ },
+ m2:function(t){
+   var s=(t*0.28)%1, x=40+190*s, y=120-86*s;
+   var d=document.getElementById('d2'); if(d){d.setAttribute('x1',x);d.setAttribute('y1',120);d.setAttribute('x2',x);d.setAttribute('y2',y);}
+   var a=document.getElementById('area'); if(a) a.setAttribute('d','M40 120 L '+x+' 120 L '+x+' '+y+' Z');
+   var c=document.getElementById('pt2'); if(c){c.setAttribute('cx',x);c.setAttribute('cy',y);}
+ },
+ m3:function(t){
+   var th=Math.PI*2*((t*0.3)%1)-Math.PI/2;
+   var cx=140, cy=78, R=52, x=cx+R*Math.cos(th), y=cy+R*Math.sin(th);
+   var dot=document.getElementById('pt3'); dot.setAttribute('cx',x); dot.setAttribute('cy',y);
+   var rv=document.getElementById('rv'); if(rv){rv.setAttribute('x1',cx);rv.setAttribute('y1',cy);rv.setAttribute('x2',x);rv.setAttribute('y2',y);}
+   var tx=-Math.sin(th), ty=Math.cos(th);
+   setL('v3',x,y,x+tx*40,y+ty*40); setT('v3t',x+tx*46,y+ty*46);
+   setL('a3',x,y,x-Math.cos(th)*30,y-Math.sin(th)*30); setT('a3t',x-Math.cos(th)*38-4,y-Math.sin(th)*38);
+ },
+ m4:function(t){
+   var s=26*Math.sin(Math.PI*2*(t*0.3));
+   var g=document.getElementById('blk'); if(g) g.setAttribute('transform','translate('+(-0.94*s)+','+(0.34*s)+')');
+ },
+ m5:function(t){
+   var c=(t*0.35)%1, x1,x2;
+   if(c<0.45){ x1=40+ (104-40)*(c/0.45); x2=200-(200-136)*(c/0.45); }
+   else { var k=(c-0.45)/0.55; x1=104+86*k; x2=x1+32; }
+   var b1=document.getElementById('b1'), b2=document.getElementById('b2');
+   if(b1) b1.setAttribute('transform','translate('+(x1-70)+',0)');
+   if(b2) b2.setAttribute('transform','translate('+(x2-170)+',0)');
+ },
+ m6:function(t){
+   var th=Math.PI*2*((t*0.25)%1);
+   var cx=140, cy=80, R=72, x=cx+R*Math.cos(th), y=cy+R*Math.sin(th);
+   var dot=document.getElementById('pt6'); dot.setAttribute('cx',x); dot.setAttribute('cy',y);
+   setL('r6',cx,cy,x,y); setT('r6t',(cx+x)/2-4,(cy+y)/2-6);
+   var tx=-Math.sin(th), ty=Math.cos(th);
+   setL('v6',x,y,x+tx*30,y+ty*30); setT('v6t',x+tx*34,y+ty*34-6);
+   setL('f6',x,y,cx+(x-cx)*0.45,cy+(y-cy)*0.45); setT('f6t',cx+(x-cx)*0.55+4,cy+(y-cy)*0.55);
+ },
+ m5b:function(t){
+   var dx=22*Math.sin(Math.PI*2*(t*0.5));
+   var g=document.getElementById('mass'); if(g) g.setAttribute('transform','translate('+dx+',0)');
+   var spr=document.getElementById('spr'); if(spr){
+     var x0=120, x1=150+dx, n=6, amp=10, d='M'+x0+' 40';
+     for(var i=1;i<=n;i++){ d+=' L'+(x0+(x1-x0)*i/n)+' '+(40+(i%2?amp:-amp)); }
+     spr.setAttribute('d',d);
+   }
+ }
+};
+function stopAnim(){ if(raf){ cancelAnimationFrame(raf); raf=null; } }
+function startAnim(){
+  stopAnim();
+  var svg=document.querySelector('.fig svg'); if(!svg) return;
+  var fn=ANIM[curM]; if(!fn) return;
+  fn(0);
+  if(!animOn) return;
+  var t0=performance.now();
+  var loop=function(now){ try{ fn((now-t0)/1000); }catch(e){} raf=requestAnimationFrame(loop); };
+  raf=requestAnimationFrame(loop);
+}
+
+function renderHome(){
+  document.getElementById("ttl").textContent="普物 · 力学";
+  document.getElementById("main").innerHTML=`<h1>普物 · 力学</h1>`+
+    KN.map(k=>`<button class="big" data-k="${k.id}"><b>${esc(k.name)}</b><i>${k.models.length} 个模型 ›</i></button>`).join("")+
+    `<button class="big" data-v="font"><b>字号</b><i>${ZOOMS.find(z=>z[1]===zoom)[0]} ›</i></button>`;
+  document.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>{curK=el.dataset.k;view="kn";render()});
+  document.querySelectorAll("[data-v]").forEach(el=>el.onclick=()=>{view="font";render()});
+}
+function renderKn(){
+  const k=KN.find(x=>x.id===curK);
+  document.getElementById("ttl").textContent=k.name;
+  document.getElementById("main").innerHTML=
+    k.models.map(m=>`<button class="row" data-m="${m.id}"><span class="rt">${esc(m.t)}</span><span class="go">›</span></button>`).join("");
+  document.querySelectorAll("[data-m]").forEach(el=>el.onclick=()=>{curM=el.dataset.m;view="model";render()});
+}
+function renderModel(){
+  const k=KN.find(x=>x.id===curK);
+  const m=k.models.find(x=>x.id===curM);
+  document.getElementById("ttl").textContent=k.name;
+  document.getElementById("main").innerHTML=`
+    <div class="dtag">${esc(k.name)}</div>
+    <h2 class="dtitle">${esc(m.t)}</h2>
+    <div class="fig">${m.svg||""}<button class="abtn ${animOn?"on":""}" id="animBtn">动效 ${animOn?"开":"关"}</button></div>
+    <div class="when"><b>什么时候用</b>${esc(m.when)}</div>
+    <div class="sech">公式</div>
+    ${m.fs.map(f=>`<div class="ln">${f}</div>`).join("")}
+    <div class="sech">注意</div>
+    <div class="tip">${esc(m.tip)}</div>`;
+  var b=document.getElementById("animBtn");
+  if(b) b.onclick=function(){
+    animOn=!animOn; localStorage.setItem("phy_anim", animOn?"1":"0");
+    b.textContent="动效 "+(animOn?"开":"关"); b.classList.toggle("on",animOn);
+    startAnim();
+  };
+  startAnim();
+}
+function renderFont(){
+  document.getElementById("ttl").textContent="字号";
+  document.getElementById("main").innerHTML=
+    `<div class="fnt">`+ZOOMS.map(([n,v])=>`<button class="fbt ${v===zoom?"on":""}" data-z="${v}"><span style="font-size:${16*v}px">考</span>${n}</button>`).join("")+
+    `</div><p class="fnote">点一下就改，所有页面一起变</p>
+     <div class="fpre">预览：牛顿第二定律 F = ma，动量守恒 Σmᵢvᵢ = 常量。</div>`;
+  document.querySelectorAll("[data-z]").forEach(el=>el.onclick=()=>{
+    zoom=Number(el.dataset.z); localStorage.setItem("phy_zoom",zoom); document.body.style.zoom=zoom; render();
+  });
+}
+function render(){
+  document.getElementById("back").style.display = view==="home"?"none":"block";
+  stopAnim();
+  if(view==="home")renderHome();
+  else if(view==="kn")renderKn();
+  else if(view==="model")renderModel();
+  else if(view==="font")renderFont();
+  try{ localStorage.setItem("phy_pos", JSON.stringify({view:view,k:curK,m:curM})); }catch(e){}
+  if(view!==lastPushed){ lastPushed=view; try{ history.pushState({v:view}, ""); }catch(e){} }
+  window.scrollTo(0,0);
+}
+window.addEventListener("popstate",function(e){
+  var v=(e.state&&e.state.v)||"home"; lastPushed=v; view=v; render();
+});
+document.getElementById("back").onclick=()=>{
+  if(view==="model"){view="kn";render()} else {view="home";render()}
+};
+try{
+  var POS=JSON.parse(localStorage.getItem("phy_pos")||"null");
+  if(POS && POS.view && POS.view!=="font"){ view=POS.view; curK=POS.k; curM=POS.m; if(!KN.find(x=>x.id===curK)) view="home"; }
+}catch(e){}
+try{ history.replaceState({v:view}, ""); }catch(e){}
+lastPushed=view;
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>普物 · 光学</title>
+<style>
+:root{--ink:#15181c;--sub:#6b7280;--line:#e8eaed;--soft:#f7f8fa;--red:#b3261e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px;min-height:50px}
+.back{border:0;background:none;font-size:21px;line-height:1;color:var(--ink);cursor:pointer;padding:2px 10px 2px 0;font-family:inherit}
+.t-title{font-size:16px;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:0 16px}
+h1{margin:22px 0 18px;font-size:20px;font-weight:600}
+.big{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:15px;padding:20px 18px;margin-bottom:12px;cursor:pointer;font-family:inherit}
+.big:active{background:#fafbfc}
+.big b{font-size:18px;font-weight:600}
+.big i{font-style:normal;font-size:13px;color:#b6bcc5}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:16px 2px;cursor:pointer;font-family:inherit}
+.row:active{background:#fafbfc}
+.row .rt{flex:1;font-size:15.5px;font-weight:500;line-height:1.5}
+.row .go{color:#c9ced6;font-size:15px}
+.dtag{display:inline-block;font-size:11.5px;color:#5b6b7c;background:#eef2f7;border-radius:5px;padding:2px 8px;margin:16px 0 10px}
+h2.dtitle{font-size:20px;line-height:1.45;margin:0 0 14px;font-weight:600}
+.fig{background:#fbfcfe;border:1px solid #e9eef5;border-radius:14px;padding:12px;margin-bottom:14px}
+.fig svg{display:block;width:100%;height:auto}
+.when{background:#fbf6ee;border:1px solid #f0e6d6;border-radius:12px;padding:11px 13px;font-size:13.5px;color:#7a5a3a;line-height:1.8;margin-bottom:16px}
+.when b{color:#9a6a2a;margin-right:6px}
+.sech{font-size:15px;font-weight:600;margin:20px 0 10px;padding-left:10px;border-left:3px solid #cfd7e3}
+.ln{background:#f7f8fa;border-radius:12px;padding:12px 14px;margin-bottom:9px;font-size:15.5px;line-height:1.95}
+.step{background:#f7f8fa;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-size:15px;line-height:1.85}
+.step b{color:#5b6b7c;margin-right:8px;font-weight:600}
+.tip{font-size:13.5px;color:#6b7280;line-height:1.8;padding-left:2px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.2;margin:0 .2em;position:relative;top:-.06em}
+.fr .n{display:block;border-bottom:1px solid currentColor;padding:0 .28em}
+.fr .d{display:block;padding:0 .28em}
+.qcard{border:1px solid var(--line);border-radius:13px;padding:14px 15px;margin-bottom:10px}
+.qq{font-size:15.5px;line-height:1.8;margin-bottom:10px}
+.cta{margin-top:4px;border:1px solid var(--ink);background:#fff;border-radius:9px;padding:8px 15px;font-size:14px;cursor:pointer;font-family:inherit}
+.ans{margin-top:10px;border-left:3px solid #9ed3b4;background:#f1faf4;border-radius:0 10px 10px 0;padding:12px 14px;font-size:14.5px;line-height:1.95}
+.ans .k{display:block;font-size:12.5px;color:#177245;font-weight:600;margin-bottom:4px}
+.lnk{display:inline-block;margin-top:10px;font-size:13px;color:#2b6cb0;background:#f2f8ff;border:1px solid #c6dbf1;border-radius:999px;padding:5px 12px;cursor:pointer;font-family:inherit}
+.fnt{display:flex;gap:10px;margin:18px 0 12px}
+.fbt{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 6px 10px;font-size:13px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--sub)}
+.fbt.on{border-color:var(--ink);color:var(--ink);font-weight:600;background:#f6f8fb}
+.fbt span{line-height:1;font-weight:600;color:var(--ink)}
+.fnote{font-size:13px;color:var(--sub);margin:0 0 14px}
+.fpre{border:1px solid var(--line);border-radius:12px;padding:14px 15px;font-size:15px;line-height:1.9;color:#2b323b}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <button class="back" id="back" style="display:none">‹</button>
+  <div class="t-title" id="ttl">普物 · 光学</div>
+</div></div>
+<main id="main"></main>
+<script>
+const KN = [{"id": "o1", "name": "光的干涉", "models": [{"id": "m1", "t": "相干条件与光程", "when": "判断能不能干涉、算光程差", "fs": ["相干条件：同频率、振动方向相同、相位差恒定", "光程 L = n·r，光程差 δ = n₂r₂ − n₁r₁", "相位差 Δφ = <span class=\"fr\"><span class=\"n\">2π<\/span><span class=\"d\">λ<\/span><\/span>·δ"], "tip": "反射有半波损失时，δ 再加 λ/2", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs><line x1=\"40\" y1=\"76\" x2=\"150\" y2=\"76\" stroke=\"#3b4652\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/>\n     <rect x=\"150\" y=\"40\" width=\"14\" height=\"72\" fill=\"#dfe8f3\" stroke=\"#3b4652\" stroke-width=\"1.2\"/>\n     <line x1=\"164\" y1=\"76\" x2=\"250\" y2=\"76\" stroke=\"#3b4652\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/>\n     <text x=\"60\" y=\"66\" font-size=\"12\" fill=\"#8a95a3\">入射光<\/text><\/svg>"}, {"id": "m2", "t": "杨氏双缝干涉", "when": "双缝干涉条纹位置、间距", "fs": ["光程差 δ = d·sinθ ≈ d·<span class=\"fr\"><span class=\"n\">x<\/span><span class=\"d\">D<\/span><\/span>", "明纹：δ = ±kλ；暗纹：δ = ±(2k+1)<span class=\"fr\"><span class=\"n\">λ<\/span><span class=\"d\">2<\/span><\/span>", "条纹间距 Δx = <span class=\"fr\"><span class=\"n\">Dλ<\/span><span class=\"d\">d<\/span><\/span>"], "tip": "Δx 与 d 成反比、与 D 成正比", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs><line x1=\"60\" y1=\"30\" x2=\"60\" y2=\"120\" stroke=\"#c9d1db\" stroke-width=\"2\"/>\n     <circle cx=\"60\" cy=\"56\" r=\"3\" fill=\"#3b4652\"/><circle cx=\"60\" cy=\"94\" r=\"3\" fill=\"#3b4652\"/>\n     <line x1=\"60\" y1=\"56\" x2=\"200\" y2=\"76\" stroke=\"#3b4652\" stroke-width=\"1.1\"/>\n     <line x1=\"60\" y1=\"94\" x2=\"200\" y2=\"76\" stroke=\"#3b4652\" stroke-width=\"1.1\"/>\n     <line x1=\"200\" y1=\"24\" x2=\"200\" y2=\"126\" stroke=\"#3b4652\" stroke-width=\"1.6\"/>\n     <text x=\"210\" y=\"76\" font-size=\"12\" fill=\"#8a95a3\">屏<\/text><\/svg>"}, {"id": "m3", "t": "薄膜干涉", "when": "劈尖、增透膜、上下表面反射", "fs": ["光程差：δ = 2n·d + <span class=\"fr\"><span class=\"n\">λ<\/span><span class=\"d\">2<\/span><\/span>（反射有半波损失时）", "明纹：δ = kλ；暗纹：δ = (2k+1)<span class=\"fr\"><span class=\"n\">λ<\/span><span class=\"d\">2<\/span><\/span>", "增透膜：2nd = <span class=\"fr\"><span class=\"n\">λ<\/span><span class=\"d\">2<\/span><\/span>（最小厚度 d = <span class=\"fr\"><span class=\"n\">λ<\/span><span class=\"d\">4n<\/span><\/span>）"], "tip": "看清光在哪个表面反射、有没有半波损失", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs><rect x=\"40\" y=\"50\" width=\"200\" height=\"44\" fill=\"#f1f6fb\" stroke=\"#3b4652\" stroke-width=\"1.3\"/>\n     <line x1=\"100\" y1=\"30\" x2=\"100\" y2=\"50\" stroke=\"#b3261e\" stroke-width=\"1.3\" marker-end=\"url(#ar2)\"/>\n     <line x1=\"118\" y1=\"30\" x2=\"118\" y2=\"50\" stroke=\"#b3261e\" stroke-width=\"1.3\" marker-end=\"url(#ar2)\"/>\n     <line x1=\"136\" y1=\"30\" x2=\"136\" y2=\"50\" stroke=\"#b3261e\" stroke-width=\"1.3\" marker-end=\"url(#ar2)\"/>\n     <text x=\"60\" y=\"112\" font-size=\"12\" fill=\"#8a95a3\">薄膜 d，折射率 n<\/text><\/svg>"}]}, {"id": "o2", "name": "光的衍射", "models": [{"id": "m1", "t": "单缝衍射", "when": "单缝暗纹位置、中央明纹宽度", "fs": ["暗纹：a·sinθ = ±kλ（k = 1, 2, …）", "中央明纹半角宽 ≈ <span class=\"fr\"><span class=\"n\">λ<\/span><span class=\"d\">a<\/span><\/span>，宽度 ≈ <span class=\"fr\"><span class=\"n\">2λ<\/span><span class=\"d\">a<\/span><\/span>", "a 越小、λ 越大，衍射越明显"], "tip": "明纹是 (2k+1)λ/2，别和暗纹搞反", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs><line x1=\"50\" y1=\"30\" x2=\"50\" y2=\"60\" stroke=\"#3b4652\" stroke-width=\"2\"/>\n     <line x1=\"50\" y1=\"90\" x2=\"50\" y2=\"120\" stroke=\"#3b4652\" stroke-width=\"2\"/>\n     <line x1=\"50\" y1=\"60\" x2=\"220\" y2=\"40\" stroke=\"#3b4652\" stroke-width=\"1\"/>\n     <line x1=\"50\" y1=\"90\" x2=\"220\" y2=\"110\" stroke=\"#3b4652\" stroke-width=\"1\"/>\n     <line x1=\"220\" y1=\"24\" x2=\"220\" y2=\"126\" stroke=\"#3b4652\" stroke-width=\"1.6\"/>\n     <text x=\"26\" y=\"78\" font-size=\"12\" fill=\"#8a95a3\">a<\/text><\/svg>"}, {"id": "m2", "t": "圆孔衍射与分辨本领", "when": "望远镜/显微镜分辨率、爱里斑", "fs": ["爱里斑半角宽 θ = 1.22·<span class=\"fr\"><span class=\"n\">λ<\/span><span class=\"d\">D<\/span><\/span>", "瑞利判据：θ_min = 1.22·<span class=\"fr\"><span class=\"n\">λ<\/span><span class=\"d\">D<\/span><\/span>", "最小分辨距离 = L·θ_min"], "tip": "D 是孔径，λ 越小、D 越大越清楚", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs><circle cx=\"140\" cy=\"76\" r=\"20\" fill=\"#eef2f7\" stroke=\"#3b4652\" stroke-width=\"1.2\"/>\n     <circle cx=\"140\" cy=\"76\" r=\"46\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"1.1\" stroke-dasharray=\"4 3\"/>\n     <text x=\"200\" y=\"120\" font-size=\"11.5\" fill=\"#8a95a3\">爱里斑<\/text><\/svg>"}, {"id": "m3", "t": "光栅方程与缺级", "when": "光栅衍射主极大、缺级", "fs": ["(a + b)·sinθ = ±kλ（光栅方程）", "缺级：同时满足 <span class=\"fr\"><span class=\"n\">k<\/span><span class=\"d\">k′<\/span><\/span> = <span class=\"fr\"><span class=\"n\">a+b<\/span><span class=\"d\">a<\/span><\/span>", "衍射角 sinθ ≤ 1 ⇒ k_max = <span class=\"fr\"><span class=\"n\">a+b<\/span><span class=\"d\">λ<\/span><\/span>"], "tip": "先算光栅方程的主极大，再剔掉缺级", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs><line x1=\"50\" y1=\"30\" x2=\"50\" y2=\"120\" stroke=\"#3b4652\" stroke-width=\"2\"/>\n     <path d=\"M50 46 h10 M50 62 h10 M50 78 h10 M50 94 h10 M50 110 h10\" stroke=\"#3b4652\" stroke-width=\"2\"/>\n     <line x1=\"50\" y1=\"76\" x2=\"230\" y2=\"76\" stroke=\"#2b6cb0\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/>\n     <text x=\"120\" y=\"132\" font-size=\"11.5\" fill=\"#8a95a3\">d = a + b<\/text><\/svg>"}]}, {"id": "o3", "name": "光的偏振", "models": [{"id": "m1", "t": "马吕斯定律与布儒斯特角", "when": "偏振片、反射起偏", "fs": ["马吕斯：I = I₀·cos²θ", "布儒斯特角：tan i₀ = <span class=\"fr\"><span class=\"n\">n₂<\/span><span class=\"d\">n₁<\/span><\/span>", "反射光为线偏振（垂直入射面），折射光部分偏振"], "tip": "过偏振片后强度减半（自然光）；再 cos²θ", "svg": "<svg viewBox=\"0 0 280 150\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#3b4652\"/><\/marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#b3261e\"/><\/marker><\/defs><line x1=\"40\" y1=\"76\" x2=\"150\" y2=\"76\" stroke=\"#3b4652\" stroke-width=\"1.4\"/>\n     <rect x=\"150\" y=\"40\" width=\"12\" height=\"72\" fill=\"#dfe8f3\" stroke=\"#3b4652\"/>\n     <line x1=\"162\" y1=\"76\" x2=\"250\" y2=\"76\" stroke=\"#3b4652\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/>\n     <text x=\"66\" y=\"66\" font-size=\"12\" fill=\"#8a95a3\">自然光 → 偏振片<\/text><\/svg>"}]}];
+const JT = [];
+const ZOOMS=[["小",0.9],["标准",1],["大",1.12],["特大",1.25]];
+let zoom=Number(localStorage.getItem("phy_zoom")||1);
+document.body.style.zoom=zoom;
+let view="home", curK=null, curM=null, curJ=null, lastPushed=null;
+
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function renderHome(){
+  document.getElementById("ttl").textContent=document.title;
+  let h=`<h1>${document.title}</h1>`;
+  h+=KN.map(k=>`<button class="big" data-k="${k.id}"><b>${esc(k.name)}</b><i>${k.models.length} 个模型 ›</i></button>`).join("");
+  if(JT.length) h+=`<button class="big" data-v="jt"><b>解题模型</b><i>${JT.length} 个 ›</i></button>`;
+  h+=`<button class="big" data-v="font"><b>字号</b><i>${ZOOMS.find(z=>z[1]===zoom)[0]} ›</i></button>`;
+  document.getElementById("main").innerHTML=h;
+  document.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>{curK=el.dataset.k;view="kn";render()});
+  document.querySelectorAll("[data-v]").forEach(el=>el.onclick=()=>{view=el.dataset.v;render()});
+}
+function renderKn(){
+  const k=KN.find(x=>x.id===curK);
+  document.getElementById("ttl").textContent=k.name;
+  document.getElementById("main").innerHTML=k.models.map(m=>`<button class="row" data-m="${m.id}"><span class="rt">${esc(m.t)}</span><span class="go">›</span></button>`).join("");
+  document.querySelectorAll("[data-m]").forEach(el=>el.onclick=()=>{curM=el.dataset.m;view="model";render()});
+}
+function renderModel(){
+  const k=KN.find(x=>x.id===curK);
+  const m=k.models.find(x=>x.id===curM);
+  document.getElementById("ttl").textContent=k.name;
+  document.getElementById("main").innerHTML=`
+    <div class="dtag">${esc(k.name)}</div>
+    <h2 class="dtitle">${esc(m.t)}</h2>
+    <div class="fig">${m.svg||""}</div>
+    <div class="when"><b>什么时候用</b>${esc(m.when)}</div>
+    <div class="sech">公式</div>
+    ${m.fs.map(f=>`<div class="ln">${f}</div>`).join("")}
+    <div class="sech">注意</div>
+    <div class="tip">${esc(m.tip)}</div>`;
+}
+function renderJt(){
+  document.getElementById("ttl").textContent="解题模型";
+  document.getElementById("main").innerHTML=JT.map(j=>`<button class="row" data-j="${j.id}"><span class="rt">${esc(j.name)}</span><span class="go">›</span></button>`).join("");
+  document.querySelectorAll("[data-j]").forEach(el=>el.onclick=()=>{curJ=el.dataset.j;view="jtd";render()});
+}
+function renderJtd(){
+  const j=JT.find(x=>x.id===curJ);
+  document.getElementById("ttl").textContent="解题模型";
+  document.getElementById("main").innerHTML=`
+    <div class="dtag">解题模型</div>
+    <h2 class="dtitle">${esc(j.name)}</h2>
+    <div class="when"><b>什么时候用</b>${esc(j.when)}</div>
+    <div class="sech">解题步骤</div>
+    ${j.steps.map((s,i)=>`<div class="step"><b>${i+1}</b>${esc(s)}</div>`).join("")}
+    <div class="sech">例题</div>
+    <div class="qcard">
+      <div class="qq">${esc(j.ex.q)}</div>
+      <button class="cta" id="jtBtn">看答案</button>
+      <div class="ans" id="jtAns" hidden>
+        <span class="k">答案</span>${esc(j.ex.a)}
+        <div style="margin-top:8px">${esc(j.ex.e)}</div>
+        <button class="lnk" id="jtLnk">相关知识点：${esc(KN.find(k=>k.id===j.link.k).name)} ›</button>
+      </div>
+    </div>`;
+  const b=document.getElementById("jtBtn");
+  b.onclick=()=>{ const a=document.getElementById("jtAns"); a.hidden=!a.hidden; b.textContent=a.hidden?"看答案":"收起"; };
+  const l=document.getElementById("jtLnk");
+  if(l) l.onclick=()=>{ curK=j.link.k; curM=j.link.m; view="model"; render(); };
+}
+function renderFont(){
+  document.getElementById("ttl").textContent="字号";
+  document.getElementById("main").innerHTML=
+    `<div class="fnt">`+ZOOMS.map(([n,v])=>`<button class="fbt ${v===zoom?"on":""}" data-z="${v}"><span style="font-size:${16*v}px">考</span>${n}</button>`).join("")+
+    `</div><p class="fnote">点一下就改，所有页面一起变</p>
+     <div class="fpre">预览：∮E·dS = q/ε₀，B = μ₀I/(2πa)。</div>`;
+  document.querySelectorAll("[data-z]").forEach(el=>el.onclick=()=>{
+    zoom=Number(el.dataset.z); localStorage.setItem("phy_zoom",zoom); document.body.style.zoom=zoom; render();
+  });
+}
+function render(){
+  document.getElementById("back").style.display = view==="home"?"none":"block";
+  if(view==="home")renderHome();
+  else if(view==="kn")renderKn();
+  else if(view==="model")renderModel();
+  else if(view==="jt")renderJt();
+  else if(view==="jtd")renderJtd();
+  else if(view==="font")renderFont();
+  try{ localStorage.setItem("phy_pos_"+location.pathname.split("/").pop(), JSON.stringify({view:view,k:curK,m:curM,j:curJ})); }catch(e){}
+  if(view!==lastPushed){ lastPushed=view; try{ history.pushState({v:view}, ""); }catch(e){} }
+  window.scrollTo(0,0);
+}
+window.addEventListener("popstate",function(e){
+  var v=(e.state&&e.state.v)||"home"; lastPushed=v; view=v; render();
+});
+document.getElementById("back").onclick=()=>{
+  if(view==="model"){view="kn";render()}
+  else if(view==="jtd"){view="jt";render()}
+  else {view="home";render()}
+};
+try{
+  var POS=JSON.parse(localStorage.getItem("phy_pos_"+location.pathname.split("/").pop())||"null");
+  if(POS && POS.view && POS.view!=="font"){ view=POS.view; curK=POS.k; curM=POS.m; curJ=POS.j; if(curK && !KN.find(x=>x.id===curK)) view="home"; }
+}catch(e){}
+try{ history.replaceState({v:view}, ""); }catch(e){}
+lastPushed=view;
+render();
+</script>
+</body>
+</html>
