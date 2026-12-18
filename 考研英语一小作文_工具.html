@@ -177,6 +177,11 @@ h2.sec2{font-family:var(--serif);font-size:16.5px;margin:26px 0 8px;letter-spaci
     <p>书信、通知、纪要其实是同一套：<b>提要 → 分点 → 收尾</b>。变的只有格式和第一段。</p>
   </div>
   <div class="cards">
+    <button class="card" onclick="go('tpl')">
+      <span class="stripe"></span>
+      <div class="body"><h2>万能模板</h2><p>两套模板 · 替换词带中文 · 字数不够可塞句</p></div>
+      <span class="arrow">›</span>
+    </button>
     <button class="card" onclick="go('essays')">
       <span class="stripe"></span>
       <div class="body"><h2>范文库</h2><p>10 篇：书信 8 · 通知 1 · 纪要 1，含格式行</p></div>
@@ -271,6 +276,85 @@ h2.sec2{font-family:var(--serif);font-size:16.5px;margin:26px 0 8px;letter-spaci
     <p><span class="k">检查 2 分钟</span>　称呼、落款、署名、字数、有没有写题目没给的信息。</p>
   </div>
   <footer>骨架默写 · 信息填空 · 格式别丢</footer>
+</section>
+
+
+<!-- 万能模板 -->
+<section class="screen" id="s-tpl">
+  <h2 class="sec2">套一 · 主动写信</h2>
+  <p class="hint">建议信 / 邀请信 / 推荐信 / 申请信 / 投诉信。括号里换成题目给的词。</p>
+  <div class="steps">
+    <p><span class="k">开头</span> I am Li Ming, a student of our university.（我是李明，本校学生）</p>
+    <p>I am writing to <b class="t">give you some advice on</b> ____.（就……给你提一些建议）</p>
+    <p>I am writing to <b class="t">invite you to</b> ____.（邀请你参加……）</p>
+    <p>I am writing to <b class="t">recommend</b> ____ <b class="t">to you</b>.（向你推荐……）</p>
+    <p>I am writing to <b class="t">apply for</b> ____.（申请……）</p>
+    <p>I am writing to <b class="t">complain about</b> ____.（投诉……）</p>
+  </div>
+
+  <div class="steps">
+    <p><span class="k">中间</span> <b class="t">To begin with</b>, ____.（首先）</p>
+    <p><b class="t">What is more</b>, ____.（而且）</p>
+    <p><b class="t">In addition</b>, ____.（此外）</p>
+    <p>It will be <b class="t">of great benefit to you</b>.（这对你大有好处）</p>
+    <p>It can <b class="t">help you to</b> ____.（它能帮你……）</p>
+    <p><b class="t">It is advisable for you to</b> ____.（建议你……）</p>
+    <p><b class="t">You had better</b> ____.（你最好……）</p>
+    <p><b class="t">There is no doubt that</b> ____.（毫无疑问）</p>
+    <p><b class="t">As far as I am concerned</b>, ____.（就我而言）</p>
+  </div>
+
+  <div class="steps">
+    <p><span class="k">结尾</span> I hope these suggestions will <b class="t">be helpful to you</b>.（希望这些建议对你有用）</p>
+    <p><b class="t">I would appreciate it if you could</b> ____.（如果你能……我将不胜感激）</p>
+    <p><b class="t">Looking forward to your reply</b>.（期待回复）</p>
+    <p><b class="t">Thank you for your time</b>.（感谢你花时间）</p>
+  </div>
+
+  <h2 class="sec2">套二 · 回信</h2>
+  <p class="hint">题目里已经有一封来信，让你回复（感谢 / 回答 / 道歉 / 建议）。</p>
+  <div class="steps">
+    <p><span class="k">开头</span> <b class="t">Thank you for your email</b>.（感谢来信）</p>
+    <p>I am <b class="t">glad to hear that</b> ____.（很高兴听说……）</p>
+    <p>I am writing to <b class="t">answer your question about</b> ____.（回答你关于……的问题）</p>
+    <p>I am <b class="t">sorry to hear that</b> ____.（很遗憾听说……）</p>
+  </div>
+  <div class="steps">
+    <p><span class="k">中间</span> 同套一：To begin with, ____. / What is more, ____. / In addition, ____.</p>
+  </div>
+  <div class="steps">
+    <p><span class="k">结尾</span> <b class="t">Please feel free to contact me</b> if you have any questions.（有问题随时联系我）</p>
+    <p><b class="t">Looking forward to your reply</b>.（期待回复）</p>
+  </div>
+
+  <h2 class="sec2">字数不够时往里塞</h2>
+  <div class="steps">
+    <p><b class="t">It goes without saying that</b> ____.（不言而喻）</p>
+    <p><b class="t">It is generally accepted that</b> ____.（人们普遍认为）</p>
+    <p><b class="t">As is known to all</b>, ____.（众所周知）</p>
+    <p><b class="t">In addition to that</b>, ____.（除此之外）</p>
+    <p><b class="t">First and foremost</b>, ____.（首先）</p>
+    <p><b class="t">Last but not least</b>, ____.（最后同样重要）</p>
+    <p><b class="t">I am more than glad to tell you that</b> ____.（很乐意告诉你……）</p>
+    <p><b class="t">It would be a great pleasure for me to</b> ____.（我很乐意……）</p>
+  </div>
+
+  <h2 class="sec2">换词：普通 → 升级</h2>
+  <div class="steps">
+    <p>important → <b class="t">vital / crucial</b>（至关重要的）</p>
+    <p>good → <b class="t">beneficial / rewarding</b>（有益的）</p>
+    <p>many → <b class="t">a large number of</b>（大量的）</p>
+    <p>help → <b class="t">assist</b>（帮助）</p>
+    <p>think → <b class="t">hold the view that</b>（认为）</p>
+    <p>get → <b class="t">obtain</b>（获得）</p>
+    <p>show → <b class="t">demonstrate</b>（表明）</p>
+    <p>more and more → <b class="t">an increasing number of</b>（越来越多）</p>
+    <p>because of → <b class="t">owing to</b>（由于）</p>
+    <p>so → <b class="t">therefore</b>（因此）</p>
+    <p>very → <b class="t">extremely</b>（非常）</p>
+    <p>I hope → <b class="t">It is my hope that</b>（我希望）</p>
+  </div>
+  <footer>两套套着用 · 括号换词 · 结尾别忘 Looking forward to your reply.</footer>
 </section>
 
 </main>
@@ -693,7 +777,7 @@ const P={
 };
 
 /* ================== 路由 ================== */
-const titles={home:"小作文工具",essays:"范文库",phrases:"句型库",format:"格式卡",check:"检查清单"};
+const titles={home:"小作文工具",tpl:"万能模板",essays:"范文库",phrases:"句型库",format:"格式卡",check:"检查清单"};
 function go(id){
   document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
   document.getElementById("s-"+id).classList.add("on");
